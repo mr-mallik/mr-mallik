@@ -45,7 +45,7 @@ export function ArticleAside({ toc, url, title }: { toc: TocItem[]; url: string;
     "flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:text-accent-text";
 
   return (
-    <aside className="flex flex-col gap-8 lg:sticky lg:top-8">
+    <div className="flex flex-col gap-8 lg:sticky lg:top-8">
       {toc.length > 1 && (
         <nav aria-label="On this page" className="hidden flex-col lg:flex">
           <span className="mb-2.5 text-xs font-bold tracking-[0.14em] text-muted uppercase">On this page</span>
@@ -90,6 +90,6 @@ export function ArticleAside({ toc, url, title }: { toc: TocItem[]; url: string;
         </div>
         <span role="status" className="sr-only">{copied ? "Link copied" : ""}</span>
       </div>
-    </aside>
+    </div>
   );
 }

@@ -94,6 +94,14 @@ function buildRobots(noIndex = false) {
   return noIndex ? NO_INDEX_ROBOTS : BASE_ROBOTS;
 }
 
+/** Keep meta descriptions within the ~160 characters search results show, ending on a whole word. */
+export function clampDescription(text: string, max = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "")}…`;
+}
+
 export function absoluteUrl(path = "/"): string {
   return new URL(path, SITE_URL).toString();
 }
@@ -144,10 +152,14 @@ export function createPageMetadata({
   tags,
 }: PageMetadataInput): Metadata {
   const ogImage = buildOgImage(image, imageAlt ?? title);
+  description = clampDescription(description);
+  // Search results show about 60 characters, so drop the name suffix when a
+  // title is already long enough to be cut off.
+  const pageTitle = title.length + SITE.ownerName.length + 3 > 60 ? { absolute: title } : title;
 
   return {
     metadataBase: SITE_URL,
-    title,
+    title: pageTitle,
     description,
     keywords: [...SITE_KEYWORDS, ...keywords],
     alternates: {

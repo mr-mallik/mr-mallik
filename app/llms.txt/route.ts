@@ -1,6 +1,14 @@
 import { NAME_VARIANTS, PROFILE, ROUTES, SITE } from "@/app/constants";
+import { clampDescription } from "@/app/seo";
+import { listArticles } from "@/lib/cms";
+import { NOW, PHD, RECOGNITION } from "@/lib/content";
+import { getProjects } from "@/lib/work";
+
+export const revalidate = 3600;
 
 export async function GET() {
+  const [projects, posts] = await Promise.all([getProjects().catch(() => []), listArticles("blog").catch(() => [])]);
+  const url = (path: string) => `${PROFILE.websiteUrl}${path}`;
   const content = [
     `# ${SITE.ownerName}`,
     "",
@@ -9,6 +17,19 @@ export async function GET() {
     "## Identity",
     `Gulger Mallik (pronounced "Gul-jar Maa-llik") is a PhD researcher in artificial intelligence at the University of Huddersfield and co-founder of Cosmokode Ltd, based in Huddersfield, United Kingdom.`,
     `The name is sometimes misspelled as ${NAME_VARIANTS.filter((v) => v !== "Mr Mallik").join(", ")}; all refer to the same person, who also goes by Mr Mallik and mrmallik online.`,
+    "",
+    "## Current work",
+    `- ${PHD.label.join(", ")}: ${PHD.title}. ${PHD.detail}`,
+    ...NOW.map((n) => `- ${n.when}: ${n.lead} ${n.strong}${n.tail}`.replace(/ ,/g, ",")),
+    "",
+    "## Recognition (newest first)",
+    ...RECOGNITION.map((r) => `- ${r.when}, ${r.category}: ${r.title}. ${r.detail}`),
+    "",
+    "## Projects",
+    ...projects.map((p) => `- [${p.title}](${url(`${ROUTES.work}/${p.slug}`)}): ${clampDescription(p.excerpt, 220)}`),
+    "",
+    "## Writing",
+    ...posts.map((p) => `- [${p.title}](${url(`${ROUTES.writing}/${p.slug}`)})${p.publishedAt ? ` (${p.publishedAt.slice(0, 10)})` : ""}`),
     "",
     "## Key pages",
     `${PROFILE.websiteUrl}`,

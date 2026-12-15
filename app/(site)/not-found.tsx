@@ -6,6 +6,7 @@ import { PageIntro, Container } from "@/components/ui";
 export default function NotFound() {
   return (
     <>
+      <title>Page not found | Gulger Mallik</title>
       <PageIntro
         eyebrow="404"
         title="This page took a different decision."

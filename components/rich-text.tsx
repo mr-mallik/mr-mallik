@@ -10,7 +10,24 @@ import type { RichDoc, RichMark, RichNode } from "@/lib/cms";
  */
 export function RichText({ doc, className = "" }: { doc: RichDoc | null; className?: string }) {
   if (!doc || doc.content.length === 0) return null;
-  return <div className={`flex flex-col gap-6 ${className}`}>{doc.content.map((node, i) => renderBlock(node, i))}</div>;
+  return <div className={`flex flex-col gap-6 ${className}`}>{fixHeadingOrder(doc.content).map((node, i) => renderBlock(node, i))}</div>;
+}
+
+/**
+ * The page title is the only h1, so body headings must start at h2. A sub-heading
+ * that comes before any section heading is promoted, so levels never skip.
+ */
+function fixHeadingOrder(nodes: RichNode[]): RichNode[] {
+  let seenSection = false;
+  return nodes.map((node) => {
+    if (node.type !== "heading") return node;
+    const level = Number(node.attrs?.level ?? 2);
+    if (level <= 2) {
+      seenSection = true;
+      return node;
+    }
+    return seenSection ? node : { ...node, attrs: { ...node.attrs, level: 2 } };
+  });
 }
 
 function safeHref(href: unknown): string | null {
@@ -138,7 +155,7 @@ function renderBlock(node: RichNode, key: number): ReactNode {
     case "codeBlock":
     case "code_block":
       return (
-        <pre key={key} className="m-0 overflow-x-auto rounded-2xl bg-navy p-6 font-mono text-[14px] leading-relaxed text-[#e4e7ec]">
+        <pre key={key} tabIndex={0} className="m-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-2xl bg-navy p-6 font-mono text-[14px] leading-relaxed text-[#e4e7ec]">
           <code>{node.content?.map((c) => c.text ?? "").join("")}</code>
         </pre>
       );

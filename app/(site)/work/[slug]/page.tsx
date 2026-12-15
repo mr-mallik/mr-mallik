@@ -125,7 +125,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </Container>
 
       <Container className={`flex flex-wrap items-start gap-10 md:gap-16 ${SECTION_GAP}`}>
-        <aside className="flex flex-[1_1_260px] flex-col lg:sticky lg:top-8">
+        <div className="flex flex-[1_1_260px] flex-col lg:sticky lg:top-8">
           <div className="grid grid-cols-2 gap-x-5 border-t border-line lg:grid-cols-1 lg:border-t-0">
             {facts.map((fact) => (
               <div key={fact.label} className="flex min-w-0 flex-col gap-1 border-b border-line py-3.5 sm:py-4">
@@ -149,7 +149,7 @@ export default async function CaseStudyPage({ params }: Props) {
               ))}
             </div>
           )}
-        </aside>
+        </div>
 
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-14">
           <RichText doc={doc} className="case-body" />
