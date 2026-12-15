@@ -3,7 +3,7 @@ import Image from "next/image";
 import { PROFILE, ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
 import { Icon } from "@/components/icons";
-import { Container, JsonLd, SectionTitle } from "@/components/ui";
+import { Container, DotList, HEADING_GAP, JsonLd, SECTION_GAP, SectionTitle } from "@/components/ui";
 import { BEYOND, FACTS, PATH } from "@/lib/content";
 import { TESTIMONIALS } from "@/lib/work";
 
@@ -27,20 +27,20 @@ export default function AboutPage() {
         )}
       />
 
-      <Container className="flex flex-wrap items-center gap-10 pt-8 sm:gap-16 sm:pt-14">
+      <Container className="flex flex-wrap items-center gap-10 pt-8 md:gap-16 md:pt-12">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[22px]">
           <p className="m-0 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.16em] text-accent-text uppercase">
             <Icon name="pin" size={16} />
-            About · Huddersfield, UK
+            <DotList items={["About", "Huddersfield, UK"]} />
           </p>
           <h1 className="m-0 text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
             From Goa to Huddersfield, one decision at a time.
           </h1>
-          <p className="m-0 text-[17px] leading-[1.65] sm:text-[19px] text-body">
+          <p className="m-0 text-[17px] leading-[1.65] md:text-[19px] text-body">
             I grew up in Goa, studied computer applications at St. Xavier’s, and spent three years shipping software before
             moving to the UK for an MSc in Computing. I stayed for the research.
           </p>
-          <p className="m-0 text-[17px] leading-[1.65] sm:text-[19px] text-body">
+          <p className="m-0 text-[17px] leading-[1.65] md:text-[19px] text-body">
             Today I split my time between a PhD in explainable AI, applied research with housing and energy partners, and
             Cosmokode, the studio I co-founded. The common thread: helping people make better decisions with data they can
             trust.
@@ -70,13 +70,13 @@ export default function AboutPage() {
             height={760}
             priority
             sizes="(min-width: 640px) 380px, 90vw"
-            className="h-auto w-[300px] max-w-full sm:w-[380px]"
+            className="h-auto w-[300px] max-w-full md:w-[360px]"
           />
         </div>
       </Container>
 
       {/* Quick facts */}
-      <Container className="pt-14 sm:pt-20">
+      <Container className={SECTION_GAP}>
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 border-t-2 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-x-10 md:gap-y-12 border-ink">
           {FACTS.map((fact) => (
             <div key={fact.label} className="flex flex-col gap-2.5 pt-8">
@@ -92,7 +92,7 @@ export default function AboutPage() {
       </Container>
 
       {/* Path */}
-      <Container className="flex flex-wrap gap-6 pt-14 sm:gap-14 sm:pt-20">
+      <Container className={`flex flex-wrap gap-6 md:gap-14 ${SECTION_GAP}`}>
         <div className="flex-[1_1_280px]">
           <SectionTitle className="mb-3">Path</SectionTitle>
           <p className="m-0 text-base leading-relaxed text-muted">Education and roles, newest first.</p>
@@ -112,13 +112,13 @@ export default function AboutPage() {
       </Container>
 
       {/* Beyond the work */}
-      <Container className="flex flex-wrap gap-6 pt-14 sm:gap-14 sm:pt-20">
+      <Container className={`flex flex-wrap gap-6 md:gap-14 ${SECTION_GAP}`}>
         <div className="flex-[1_1_280px]">
           <SectionTitle>Beyond the work</SectionTitle>
         </div>
         <div className="grid flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
           {BEYOND.map((item) => (
-            <div key={item.title} className="flex flex-col gap-2 rounded-[20px] border border-line p-6 sm:p-7">
+            <div key={item.title} className="flex flex-col gap-2 rounded-[20px] border border-line p-6 md:p-8">
               <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent-tint text-accent">
                 <Icon name={item.icon} size={22} />
               </span>
@@ -130,21 +130,21 @@ export default function AboutPage() {
       </Container>
 
       {/* Recommendations */}
-      <Container className="pt-14 sm:pt-20">
-        <SectionTitle id="recommendations" className="mb-7 scroll-mt-8">Recommendations</SectionTitle>
+      <Container className={SECTION_GAP}>
+        <SectionTitle id="recommendations" className={`scroll-mt-8 ${HEADING_GAP}`}>Recommendations</SectionTitle>
         <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[20px] bg-surface p-6 sm:p-7">
+            <figure key={t.name} className="m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[20px] bg-surface p-6 md:p-8">
               <blockquote className="m-0 text-[18px] leading-normal">“{t.quote}”</blockquote>
-              <figcaption className="text-sm text-muted">
+              <figcaption className="flex flex-col gap-0.5 text-sm text-muted">
                 {t.linkedin ? (
                   <a href={t.linkedin} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-accent-text">
                     {t.name}
                   </a>
                 ) : (
                   <strong className="font-semibold text-ink">{t.name}</strong>
-                )}{" "}
-                · {t.role}, {t.organization}
+                )}
+                <span>{t.role}, {t.organization}</span>
               </figcaption>
             </figure>
           ))}

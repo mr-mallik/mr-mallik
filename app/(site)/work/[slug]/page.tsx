@@ -10,7 +10,7 @@ import {
   sanitizeJsonLd,
 } from "@/app/seo";
 import { RichText } from "@/components/rich-text";
-import { Container, Cover, Eyebrow, IconLabel, JsonLd } from "@/components/ui";
+import { Container, Cover, DotList, Eyebrow, IconLabel, JsonLd, SECTION_GAP } from "@/components/ui";
 import { formatDate, getArticle, getArticleAssets, withHeadingIds } from "@/lib/cms";
 import { PROJECT_NOTES } from "@/lib/content";
 import { findTestimonial, getProjects } from "@/lib/work";
@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const facts =
     note?.facts ??
     [
-      project.tags.length > 0 && { label: "Stack", value: project.tags.map((t) => t.name).join(" · ") },
+      project.tags.length > 0 && { label: "Stack", value: project.tags.map((t) => t.name).join(", ") },
       project.publishedAt && { label: "Published", value: formatDate(project.publishedAt, "long") },
     ].filter((fact): fact is { label: string; value: string } => Boolean(fact));
 
@@ -100,16 +100,16 @@ export default async function CaseStudyPage({ params }: Props) {
         )}
       />
 
-      <Container className="pt-6">
+      <Container className="pt-6 md:pt-8">
         <Link href={ROUTES.work} className="text-[15px] text-muted hover:text-ink"><IconLabel icon="arrowLeft" before>All work</IconLabel></Link>
       </Container>
 
-      <Container className="flex flex-col gap-4 pt-8 pb-10 sm:gap-5 sm:pt-12 sm:pb-12">
-        <Eyebrow>Case study · {note?.eyebrow ?? project.tags.slice(0, 2).map((t) => t.name).join(" · ")}</Eyebrow>
+      <Container className="flex flex-col gap-4 pt-6 pb-10 md:gap-5 md:pt-8 md:pb-12">
+        <Eyebrow><DotList items={["Case study", ...(note?.eyebrow ?? project.tags.slice(0, 2).map((t) => t.name))]} /></Eyebrow>
         <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
           {note?.headline ?? project.title}
         </h1>
-        <p className="m-0 max-w-[680px] text-[17px] sm:text-[19px] leading-relaxed text-body">{project.excerpt}</p>
+        <p className="m-0 max-w-[680px] text-[17px] md:text-[19px] leading-relaxed text-body">{project.excerpt}</p>
       </Container>
 
       <Container>
@@ -123,7 +123,7 @@ export default async function CaseStudyPage({ params }: Props) {
         />
       </Container>
 
-      <Container className="flex flex-wrap items-start gap-10 pt-12 sm:gap-16 sm:pt-18">
+      <Container className={`flex flex-wrap items-start gap-10 md:gap-16 ${SECTION_GAP}`}>
         <aside className="flex flex-[1_1_260px] flex-col lg:sticky lg:top-8">
           <div className="grid grid-cols-2 gap-x-5 border-t border-line lg:grid-cols-1 lg:border-t-0">
             {facts.map((fact) => (
@@ -172,10 +172,11 @@ export default async function CaseStudyPage({ params }: Props) {
           )}
 
           {quote && (
-            <figure className="m-0 flex flex-col gap-[18px] rounded-3xl bg-surface p-6 sm:p-10">
+            <figure className="m-0 flex flex-col gap-[18px] rounded-3xl bg-surface p-6 md:p-10">
               <blockquote className="m-0 text-[clamp(22px,2.4vw,28px)] leading-[1.35]">“{quote.quote}”</blockquote>
-              <figcaption className="text-[15px] text-muted">
-                <strong className="font-semibold text-ink">{quote.name}</strong> · {quote.role}, {quote.organization}
+              <figcaption className="flex flex-col gap-0.5 text-[15px] text-muted">
+                <strong className="font-semibold text-ink">{quote.name}</strong>
+                <span>{quote.role}, {quote.organization}</span>
               </figcaption>
             </figure>
           )}
@@ -183,7 +184,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </Container>
 
       {next && next.slug !== slug && (
-        <Container className="pt-16 sm:pt-24">
+        <Container className={SECTION_GAP}>
           <Link
             href={`${ROUTES.work}/${next.slug}`}
             className="group flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-7"

@@ -54,6 +54,7 @@ export const ROUTES = {
   research: "/research",
   writing: "/writing",
   about: "/about",
+  hallOfFame: "/hall-of-fame",
   contact: "/#contact",
   links: "/links",
   contactCard: "/links/contact.vcf",

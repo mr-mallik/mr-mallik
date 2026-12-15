@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.websiteUrl),
   title: {
-    default: `${SITE.ownerName} · Explainable AI researcher and engineer`,
+    default: `${SITE.ownerName} | Explainable AI researcher and engineer`,
     template: `%s | ${SITE.ownerName}`,
   },
   description: SITE_DESCRIPTION,

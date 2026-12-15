@@ -16,6 +16,7 @@ export async function GET() {
     `${PROFILE.websiteUrl}${ROUTES.work}`,
     `${PROFILE.websiteUrl}${ROUTES.research}`,
     `${PROFILE.websiteUrl}${ROUTES.writing}`,
+    `${PROFILE.websiteUrl}${ROUTES.hallOfFame}`,
     `${PROFILE.websiteUrl}${ROUTES.cv}`,
     "",
     "## Topics",

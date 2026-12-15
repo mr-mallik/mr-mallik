@@ -9,7 +9,7 @@ export const DEFAULT_OG_IMAGE_URL = new URL(DEFAULT_OG_IMAGE_PATH, SITE_URL).toS
 export const DEFAULT_OG_IMAGE_ALT = `${SITE.ownerName} portfolio, research, and software engineering profile`;
 
 export const SITE_DESCRIPTION =
-  "Gulger Mallik (mrmallik) – PhD researcher at the University of Huddersfield and co-founder of Cosmokode Ltd, working on applied and explainable AI.";
+  "Gulger Mallik (mrmallik) is a PhD researcher at the University of Huddersfield and co-founder of Cosmokode Ltd, working on applied and explainable AI.";
 
 export const SITE_KEYWORDS = [
   "Gulger Mallik",

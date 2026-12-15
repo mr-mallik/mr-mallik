@@ -7,7 +7,7 @@ export type Project = ArticleSummary & { note: ProjectNote };
 const NOTE_ORDER = Object.keys(PROJECT_NOTES);
 
 function fallbackNote(project: ArticleSummary): ProjectNote {
-  return { eyebrow: project.tags.slice(0, 3).map((t) => t.name).join(" · "), groups: [] };
+  return { eyebrow: project.tags.slice(0, 3).map((t) => t.name), groups: [] };
 }
 
 /** CMS One projects in the order set by PROJECT_NOTES, then any others newest first. */

@@ -13,7 +13,7 @@ import {
 } from "@/app/seo";
 import { ArticleAside } from "@/components/article-aside";
 import { RichText } from "@/components/rich-text";
-import { Container, Cover, Eyebrow, IconLabel, JsonLd, Kicker } from "@/components/ui";
+import { Container, Cover, DotList, Eyebrow, IconLabel, JsonLd, Kicker, SECTION_GAP } from "@/components/ui";
 import { formatDate, getArticle, listArticles, withHeadingIds, type ArticleSummary } from "@/lib/cms";
 
 export const revalidate = 600;
@@ -93,11 +93,11 @@ export default async function ArticlePage({ params }: Props) {
       />
 
       <article>
-        <Container className="pt-6 sm:pt-10">
+        <Container className="pt-6 md:pt-8">
           <header className="mx-auto flex max-w-[860px] flex-col items-center gap-[22px] text-center">
             <Link href={ROUTES.writing} className="text-[15px] text-muted hover:text-ink"><IconLabel icon="arrowLeft" before>All writing</IconLabel></Link>
             {post.tags.length > 0 && (
-              <Eyebrow className="font-bold">{post.tags.slice(0, 3).map((t) => t.name).join(" · ")}</Eyebrow>
+              <Eyebrow className="font-bold"><DotList items={post.tags.slice(0, 3).map((t) => t.name)} className="justify-center" /></Eyebrow>
             )}
             <h1 className="m-0 text-[clamp(36px,5.4vw,68px)] leading-[1.05] font-bold tracking-[-0.025em]">{post.title}</h1>
             {post.excerpt && <p className="m-0 max-w-[700px] text-[17px] leading-relaxed text-body sm:text-[21px]">{post.excerpt}</p>}
@@ -106,23 +106,20 @@ export default async function ArticlePage({ params }: Props) {
                 <Image src={PROFILE.headshot} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
                 <strong className="font-semibold text-ink">{SITE.ownerName}</strong>
               </span>
-              <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-5">
-                {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
-                {post.publishedAt && <span aria-hidden="true">·</span>}
-                <span>{post.readingMinutes} min read</span>
-                {post.readCount ? (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{post.readCount.toLocaleString("en-GB")} reads</span>
-                  </>
-                ) : null}
-              </span>
+              <DotList
+                className="justify-center"
+                items={[
+                  post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>,
+                  `${post.readingMinutes} min read`,
+                  post.readCount ? `${post.readCount.toLocaleString("en-GB")} reads` : null,
+                ]}
+              />
             </div>
           </header>
         </Container>
 
         {post.featuredImage && (
-          <Container className="pt-12">
+          <Container className="pt-10 md:pt-12">
             <Cover
               src={post.featuredImage}
               alt={post.featuredImageAlt || post.title}
@@ -134,7 +131,7 @@ export default async function ArticlePage({ params }: Props) {
           </Container>
         )}
 
-        <Container className="flex flex-col-reverse items-start gap-10 pt-10 sm:pt-16 lg:flex-row lg:gap-14">
+        <Container className="flex flex-col-reverse items-start gap-10 pt-10 md:pt-16 lg:flex-row lg:gap-14">
           <div className="w-full lg:w-[240px] lg:shrink-0 lg:self-stretch">
             <ArticleAside toc={toc} url={url} title={post.title} />
           </div>
@@ -155,7 +152,7 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-6 rounded-3xl bg-surface p-6 sm:p-7">
+            <div className="flex flex-wrap items-center gap-6 rounded-3xl bg-surface p-6 md:p-8">
               <Image src={PROFILE.headshot} alt={SITE.ownerName} width={84} height={84} className="size-[84px] rounded-full object-cover" />
               <div className="flex flex-[1_1_300px] flex-col gap-1.5">
                 <span className="text-lg font-bold">{SITE.ownerName}</span>
@@ -172,16 +169,16 @@ export default async function ArticlePage({ params }: Props) {
       </article>
 
       {related.length > 0 && (
-        <Container className="pt-16 sm:pt-24">
+        <Container className={SECTION_GAP}>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-t-2 border-ink pt-8">
-            <h2 className="m-0 text-[30px] font-bold sm:text-[36px] tracking-[-0.02em]">Keep reading</h2>
+            <h2 className="m-0 text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-bold tracking-[-0.02em]">Keep reading</h2>
             <Link href={ROUTES.writing} className="text-[15px] font-semibold text-accent-text hover:underline"><IconLabel>All writing</IconLabel></Link>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">
             {related.map((item) => (
               <Link key={item.slug} href={`${ROUTES.writing}/${item.slug}`} className="group flex flex-col gap-3">
                 <Cover src={item.featuredImage} alt={item.featuredImageAlt || item.title} sizes="(min-width: 1024px) 360px, 100vw" />
-                {item.tags.length > 0 && <Kicker className="font-bold">{item.tags.slice(0, 2).map((t) => t.name).join(" · ")}</Kicker>}
+                {item.tags.length > 0 && <Kicker className="font-bold"><DotList items={item.tags.slice(0, 2).map((t) => t.name)} /></Kicker>}
                 <h3 className="m-0 text-[21px] leading-[1.3] font-bold group-hover:text-accent-text">{item.title}</h3>
                 <span className="text-sm text-muted">{formatDate(item.publishedAt)}</span>
               </Link>

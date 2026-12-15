@@ -1,7 +1,7 @@
 import { PROFILE, ROUTES } from "@/app/constants";
 import { buildScholarlyArticlesJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
 import { Icon } from "@/components/icons";
-import { Container, IconLabel, JsonLd, Kicker, PageIntro, SectionTitle } from "@/components/ui";
+import { Container, DotList, HEADING_GAP, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP, SectionTitle } from "@/components/ui";
 import { EVENTS, PHD, RESEARCH_THEMES } from "@/lib/content";
 import publications from "@/data/publications.json";
 
@@ -30,18 +30,18 @@ export default function ResearchPage() {
       />
 
       <Container>
-        <div className="flex flex-col gap-4 rounded-[28px] bg-navy p-6 text-white sm:p-12">
-          <span className="text-xs font-semibold tracking-[0.14em] text-on-dark uppercase">{PHD.label}</span>
+        <div className="flex flex-col gap-4 rounded-[28px] bg-navy p-6 text-white md:p-12">
+          <DotList items={PHD.label} className="text-xs font-semibold tracking-[0.14em] text-on-dark uppercase" />
           <h2 className="m-0 max-w-[880px] text-[clamp(28px,3.4vw,38px)] leading-[1.15] font-semibold tracking-[-0.02em]">{PHD.title}</h2>
           <p className="m-0 max-w-[720px] text-base leading-relaxed text-line-strong">{PHD.detail}</p>
         </div>
       </Container>
 
-      <Container className="pt-14 sm:pt-18">
-        <SectionTitle className="mb-7">Themes</SectionTitle>
+      <Container className={SECTION_GAP}>
+        <SectionTitle className={HEADING_GAP}>Themes</SectionTitle>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
           {RESEARCH_THEMES.map((theme) => (
-            <div key={theme.title} className="flex flex-col gap-2.5 rounded-[20px] bg-surface p-6 sm:p-8">
+            <div key={theme.title} className="flex flex-col gap-2.5 rounded-[20px] bg-surface p-6 md:p-8">
               <h3 className="m-0 text-xl font-semibold">{theme.title}</h3>
               <p className="m-0 text-[15px] leading-relaxed text-body">{theme.body}</p>
             </div>
@@ -49,7 +49,7 @@ export default function ResearchPage() {
         </div>
       </Container>
 
-      <Container className="pt-14 sm:pt-18">
+      <Container className={SECTION_GAP}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle id="publications" className="scroll-mt-8">Publications</SectionTitle>
           <a href={PROFILE.orcidUrl} target="_blank" rel="noreferrer" className="text-[15px] font-semibold text-accent-text hover:underline">
@@ -74,7 +74,7 @@ export default function ResearchPage() {
                     pub.title
                   )}
                 </h3>
-                <span className="text-sm text-muted">{pub.domains.join(" · ")}</span>
+                <DotList items={pub.domains} className="text-sm text-muted" />
                 <details className="group mt-2">
                   <summary className="cursor-pointer list-none text-[15px] font-semibold text-accent-text marker:hidden hover:underline [&::-webkit-details-marker]:hidden">
                     <span className="inline-flex items-center gap-1.5">
@@ -91,15 +91,15 @@ export default function ResearchPage() {
         </ol>
       </Container>
 
-      <Container className="pt-14 sm:pt-18">
-        <SectionTitle className="mb-7">Events &amp; talks</SectionTitle>
+      <Container className={SECTION_GAP}>
+        <SectionTitle className={HEADING_GAP}>Events &amp; talks</SectionTitle>
         {EVENTS.map((event) => (
           <a
             key={event.title}
             href={event.href}
             target="_blank"
             rel="noreferrer"
-            className="group flex flex-wrap items-center gap-6 rounded-3xl border sm:gap-8 border-line p-5 transition-colors hover:border-line-strong sm:p-6"
+            className="group flex flex-wrap items-center gap-6 rounded-3xl border border-line p-5 transition-colors hover:border-line-strong md:gap-8 md:p-6"
           >
             <div
               aria-hidden="true"
@@ -114,10 +114,10 @@ export default function ResearchPage() {
                 <path d="M226 100 H 340" stroke="#afc0ff" strokeWidth="2.5" />
                 <circle cx="340" cy="100" r="6" fill="#afc0ff" />
               </svg>
-              <span className="relative font-mono text-sm text-on-dark">data · model · decision</span>
+              <DotList items={["data", "model", "decision"]} className="relative font-mono text-sm text-on-dark" />
             </div>
             <div className="flex flex-[1_1_420px] flex-col gap-3">
-              <Kicker>{event.label}</Kicker>
+              <Kicker><DotList items={event.label} /></Kicker>
               <h3 className="m-0 text-[clamp(28px,3vw,34px)] font-semibold tracking-[-0.02em]">{event.title}</h3>
               <p className="m-0 text-base leading-relaxed text-body">{event.body}</p>
               <span className="font-semibold text-accent-text group-hover:underline"><IconLabel icon="arrowUpRight">{event.linkLabel}</IconLabel></span>

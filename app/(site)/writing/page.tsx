@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { ROUTES } from "@/app/constants";
 import { buildCollectionPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
-import { Container, Cover, FilterChip, JsonLd, Kicker, PageIntro } from "@/components/ui";
+import { Container, Cover, DotList, FilterChip, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
 import { formatDate, listArticles, topTags } from "@/lib/cms";
 
 export const revalidate = 600;
@@ -47,7 +47,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
         lede="On PhD life, applied AI and shipping software. Written for people who have to make it work on Monday."
       />
 
-      <Container className="flex flex-wrap gap-2.5 pb-8">
+      <Container className="flex flex-wrap gap-2.5 pb-8 md:pb-10">
         <FilterChip href={ROUTES.writing} active={!active}>All</FilterChip>
         {chips.map((name) => (
           <FilterChip key={name} href={`${ROUTES.writing}?tag=${encodeURIComponent(name)}`} active={active === name}>
@@ -66,7 +66,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
 
       {lead && (
         <Container>
-          <Link href={`${ROUTES.writing}/${lead.slug}`} className="group flex flex-wrap items-center gap-6 border-t-2 border-ink pt-9 sm:gap-10">
+          <Link href={`${ROUTES.writing}/${lead.slug}`} className="group flex flex-wrap items-center gap-6 border-t-2 border-ink pt-8 md:gap-10 md:pt-10">
             <Cover
               src={lead.featuredImage}
               alt={lead.featuredImageAlt || lead.title}
@@ -76,7 +76,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
               className="min-w-0 flex-[1_1_460px]"
             />
             <div className="flex flex-[1_1_400px] flex-col gap-3.5">
-              <Kicker>{["Latest", ...lead.tags.slice(0, 2).map((t) => t.name)].join(" · ")}</Kicker>
+              <Kicker><DotList items={["Latest", ...lead.tags.slice(0, 2).map((t) => t.name)]} /></Kicker>
               <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] group-hover:text-accent-text">
                 {lead.title}
               </h2>
@@ -88,13 +88,13 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
       )}
 
       {rest.length > 0 && (
-        <Container className="pt-12 sm:pt-16">
+        <Container className={SECTION_GAP}>
           <ol className="m-0 list-none border-t border-line p-0">
             {rest.map((post) => (
               <li key={post.slug}>
                 <Link
                   href={`${ROUTES.writing}/${post.slug}`}
-                  className="group flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-line py-5 sm:py-[26px]"
+                  className="group flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-line py-5 md:py-6"
                 >
                   <span className="flex-[0_0_120px] text-sm text-muted">{formatDate(post.publishedAt)}</span>
                   <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-1.5">
@@ -103,7 +103,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
                   </div>
                   {post.tags.length > 0 && (
                     <span className="flex-[0_0_auto] text-[13px] font-semibold text-accent-text">
-                      {post.tags.slice(0, 2).map((t) => t.name).join(" · ")}
+                      <DotList items={post.tags.slice(0, 2).map((t) => t.name)} />
                     </span>
                   )}
                 </Link>

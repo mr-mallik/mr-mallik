@@ -33,7 +33,7 @@ export default function LinksPage() {
     <main className="flex min-h-dvh justify-center bg-white px-5 py-12 sm:py-16">
       <JsonLd
         data={sanitizeJsonLd(
-          buildWebPageJsonLd({ title: `Links – ${SITE.ownerName}`, description: DESCRIPTION, path: ROUTES.links, image: DEFAULT_OG_IMAGE_PATH, type: "ProfilePage" }),
+          buildWebPageJsonLd({ title: `Links | ${SITE.ownerName}`, description: DESCRIPTION, path: ROUTES.links, image: DEFAULT_OG_IMAGE_PATH, type: "ProfilePage" }),
         )}
       />
       <div className="flex w-full max-w-md flex-col items-center">
@@ -50,7 +50,9 @@ export default function LinksPage() {
           <span className="text-accent">.</span>
         </h1>
         <p className="mt-2 mb-0 text-center text-[15px] text-muted">
-          PhD researcher · {PROFILE.affiliationName} · Co-founder, Cosmokode
+          PhD researcher at the {PROFILE.affiliationName}
+          <br />
+          Co-founder of Cosmokode
         </p>
 
         <a

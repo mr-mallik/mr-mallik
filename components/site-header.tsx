@@ -50,7 +50,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="relative z-40 mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-5 py-5 sm:px-8 md:py-7">
+    <header className="relative z-40 mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-5 py-4 sm:px-8 md:py-6">
       <Link href={ROUTES.home} className="text-[22px] font-semibold tracking-[-0.01em] md:text-2xl">
         {SITE.ownerName}
         <span className="text-accent">.</span>
