@@ -8,6 +8,9 @@ const STRAP = 40;
 const REEL = 64;
 /** The cord starts this far inside the reel's exit, so no gap shows. */
 const TUCK = 6;
+/** Where the reel hangs from its belt clip, and how far it can swing either way. */
+const PIVOT = 8;
+const MAX_SWIVEL = 1.1;
 /** Spring pull back to rest, and how quickly the bounce dies away. */
 const STIFFNESS = 60;
 const DAMPING = 7;
@@ -55,17 +58,26 @@ export function Lanyard({ children }: { children: ReactNode }) {
 
   function paint() {
     const m = motion.current;
-    const length = Math.hypot(m.x, STRAP + TUCK + m.y);
-    const angle = Math.atan2(m.x, STRAP + TUCK + m.y);
+    // Everything is measured from the top centre of the lanyard. The card's
+    // clip sits at (ax, ay); the reel hangs from its belt clip at (0, PIVOT).
+    const ax = m.x;
+    const ay = REEL + STRAP + m.y;
+    // The reel swings on its clip to point at the card, within a natural range.
+    const swivel = Math.max(-MAX_SWIVEL, Math.min(MAX_SWIVEL, Math.atan2(ax, ay - PIVOT)));
+    // The cord leaves from the reel's exit, which moves as the reel swings.
+    const reach = REEL - TUCK - PIVOT;
+    const ex = reach * Math.sin(swivel);
+    const ey = PIVOT + reach * Math.cos(swivel);
+    const length = Math.hypot(ax - ex, ay - ey);
+    const angle = Math.atan2(ax - ex, ay - ey);
     // A little extra tilt from sideways speed makes the card feel like it has weight.
     const tilt = Math.max(-0.35, Math.min(0.35, -m.vx * 0.00012));
+    if (reelRef.current) {
+      reelRef.current.style.transform = `rotate(${-swivel}rad)`;
+    }
     if (strapRef.current) {
       strapRef.current.style.height = `${length}px`;
-      strapRef.current.style.transform = `rotate(${-angle}rad)`;
-    }
-    if (reelRef.current) {
-      // The reel swivels a little towards the card, as a real one does on its clip.
-      reelRef.current.style.transform = `rotate(${-angle * 0.35}rad)`;
+      strapRef.current.style.transform = `translate(${ex}px, ${ey - (REEL - TUCK)}px) rotate(${-angle}rad)`;
     }
     if (cardRef.current) {
       cardRef.current.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${-angle + tilt}rad)`;
