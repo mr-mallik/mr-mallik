@@ -104,12 +104,12 @@ export default async function CaseStudyPage({ params }: Props) {
         <Link href={ROUTES.work} className="text-[15px] text-muted hover:text-ink"><IconLabel icon="arrowLeft" before>All work</IconLabel></Link>
       </Container>
 
-      <Container className="flex flex-col gap-5 pt-12 pb-12">
+      <Container className="flex flex-col gap-4 pt-8 pb-10 sm:gap-5 sm:pt-12 sm:pb-12">
         <Eyebrow>Case study · {note?.eyebrow ?? project.tags.slice(0, 2).map((t) => t.name).join(" · ")}</Eyebrow>
         <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
           {note?.headline ?? project.title}
         </h1>
-        <p className="m-0 max-w-[680px] text-[19px] leading-relaxed text-body">{project.excerpt}</p>
+        <p className="m-0 max-w-[680px] text-[17px] sm:text-[19px] leading-relaxed text-body">{project.excerpt}</p>
       </Container>
 
       <Container>
@@ -123,14 +123,16 @@ export default async function CaseStudyPage({ params }: Props) {
         />
       </Container>
 
-      <Container className="flex flex-wrap items-start gap-16 pt-18">
+      <Container className="flex flex-wrap items-start gap-10 pt-12 sm:gap-16 sm:pt-18">
         <aside className="flex flex-[1_1_260px] flex-col lg:sticky lg:top-8">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-1 border-b border-line py-4">
-              <span className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">{fact.label}</span>
-              <span className="text-base">{fact.value}</span>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 gap-x-5 border-t border-line lg:grid-cols-1 lg:border-t-0">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex min-w-0 flex-col gap-1 border-b border-line py-3.5 sm:py-4">
+                <span className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">{fact.label}</span>
+                <span className="text-[15px] sm:text-base">{fact.value}</span>
+              </div>
+            ))}
+          </div>
           {project.addonLinks.length > 0 && (
             <div className="flex flex-col gap-2 pt-6">
               {project.addonLinks.map((link) => (
@@ -170,7 +172,7 @@ export default async function CaseStudyPage({ params }: Props) {
           )}
 
           {quote && (
-            <figure className="m-0 flex flex-col gap-[18px] rounded-3xl bg-surface p-8 sm:p-10">
+            <figure className="m-0 flex flex-col gap-[18px] rounded-3xl bg-surface p-6 sm:p-10">
               <blockquote className="m-0 text-[clamp(22px,2.4vw,28px)] leading-[1.35]">“{quote.quote}”</blockquote>
               <figcaption className="text-[15px] text-muted">
                 <strong className="font-semibold text-ink">{quote.name}</strong> · {quote.role}, {quote.organization}
@@ -181,7 +183,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </Container>
 
       {next && next.slug !== slug && (
-        <Container className="pt-24">
+        <Container className="pt-16 sm:pt-24">
           <Link
             href={`${ROUTES.work}/${next.slug}`}
             className="group flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-7"

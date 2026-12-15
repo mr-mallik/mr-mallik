@@ -174,8 +174,8 @@ export const FACTS = [
 ] as const;
 
 export const PATH = [
-  { when: "2026 –", icon: "degree", title: "PhD in Artificial Intelligence", where: "University of Huddersfield" },
-  { when: "2023 –", icon: "lab", title: "Research roles: R&D Engineer, UKRI Research Assistant, Research Technician", where: "University of Huddersfield" },
+  { when: "2026 – now", icon: "degree", title: "PhD in Artificial Intelligence", where: "University of Huddersfield" },
+  { when: "2023 – now", icon: "lab", title: "Research roles: R&D Engineer, UKRI Research Assistant, Research Technician", where: "University of Huddersfield" },
   { when: "2022 – 23", icon: "degree", title: "MSc Computing, Distinction", where: "University of Huddersfield" },
   { when: "2022", icon: "job", title: "Software Engineer", where: "Trellissoft Inc." },
   { when: "2019 – 22", icon: "job", title: "Software Engineer", where: "Teaminertia Technologies" },

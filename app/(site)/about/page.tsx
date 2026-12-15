@@ -27,7 +27,7 @@ export default function AboutPage() {
         )}
       />
 
-      <Container className="flex flex-wrap items-center gap-16 pt-10 sm:pt-14">
+      <Container className="flex flex-wrap items-center gap-10 pt-8 sm:gap-16 sm:pt-14">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[22px]">
           <p className="m-0 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.16em] text-accent-text uppercase">
             <Icon name="pin" size={16} />
@@ -36,11 +36,11 @@ export default function AboutPage() {
           <h1 className="m-0 text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
             From Goa to Huddersfield, one decision at a time.
           </h1>
-          <p className="m-0 text-[19px] leading-[1.65] text-body">
+          <p className="m-0 text-[17px] leading-[1.65] sm:text-[19px] text-body">
             I grew up in Goa, studied computer applications at St. Xavier’s, and spent three years shipping software before
             moving to the UK for an MSc in Computing. I stayed for the research.
           </p>
-          <p className="m-0 text-[19px] leading-[1.65] text-body">
+          <p className="m-0 text-[17px] leading-[1.65] sm:text-[19px] text-body">
             Today I split my time between a PhD in explainable AI, applied research with housing and energy partners, and
             Cosmokode, the studio I co-founded. The common thread: helping people make better decisions with data they can
             trust.
@@ -70,20 +70,20 @@ export default function AboutPage() {
             height={760}
             priority
             sizes="(min-width: 640px) 380px, 90vw"
-            className="h-auto w-[380px] max-w-full"
+            className="h-auto w-[300px] max-w-full sm:w-[380px]"
           />
         </div>
       </Container>
 
       {/* Quick facts */}
-      <Container className="pt-20">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-12 border-t-2 border-ink">
+      <Container className="pt-14 sm:pt-20">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 border-t-2 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-x-10 md:gap-y-12 border-ink">
           {FACTS.map((fact) => (
             <div key={fact.label} className="flex flex-col gap-2.5 pt-8">
               <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent-tint text-accent">
                 <Icon name={fact.icon} size={22} />
               </span>
-              <span className="mt-2 text-[clamp(80px,8vw,120px)] leading-[0.9] font-semibold tracking-[-0.04em] text-accent">{fact.value}</span>
+              <span className="mt-2 text-[clamp(64px,8vw,120px)] leading-[0.9] font-semibold tracking-[-0.04em] text-accent">{fact.value}</span>
               <span className="mt-3 text-lg font-semibold">{fact.label}</span>
               <span className="text-sm leading-normal text-muted">{fact.detail}</span>
             </div>
@@ -92,7 +92,7 @@ export default function AboutPage() {
       </Container>
 
       {/* Path */}
-      <Container className="flex flex-wrap gap-14 pt-20">
+      <Container className="flex flex-wrap gap-6 pt-14 sm:gap-14 sm:pt-20">
         <div className="flex-[1_1_280px]">
           <SectionTitle className="mb-3">Path</SectionTitle>
           <p className="m-0 text-base leading-relaxed text-muted">Education and roles, newest first.</p>
@@ -112,13 +112,13 @@ export default function AboutPage() {
       </Container>
 
       {/* Beyond the work */}
-      <Container className="flex flex-wrap gap-14 pt-20">
+      <Container className="flex flex-wrap gap-6 pt-14 sm:gap-14 sm:pt-20">
         <div className="flex-[1_1_280px]">
           <SectionTitle>Beyond the work</SectionTitle>
         </div>
         <div className="grid flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
           {BEYOND.map((item) => (
-            <div key={item.title} className="flex flex-col gap-2 rounded-[20px] border border-line p-7">
+            <div key={item.title} className="flex flex-col gap-2 rounded-[20px] border border-line p-6 sm:p-7">
               <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent-tint text-accent">
                 <Icon name={item.icon} size={22} />
               </span>
@@ -130,11 +130,11 @@ export default function AboutPage() {
       </Container>
 
       {/* Recommendations */}
-      <Container className="pt-20">
+      <Container className="pt-14 sm:pt-20">
         <SectionTitle id="recommendations" className="mb-7 scroll-mt-8">Recommendations</SectionTitle>
         <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
           {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[20px] bg-surface p-7">
+            <figure key={t.name} className="m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[20px] bg-surface p-6 sm:p-7">
               <blockquote className="m-0 text-[18px] leading-normal">“{t.quote}”</blockquote>
               <figcaption className="text-sm text-muted">
                 {t.linkedin ? (

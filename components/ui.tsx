@@ -27,12 +27,12 @@ export function Kicker({ className = "", children }: { className?: string; child
 /** Eyebrow, big headline and lede that open every inner page. */
 export function PageIntro({ eyebrow, title, lede }: { eyebrow: ReactNode; title: ReactNode; lede?: ReactNode }) {
   return (
-    <Container className="flex flex-col gap-5 pt-10 pb-12 sm:pt-14">
+    <Container className="flex flex-col gap-4 pt-8 pb-10 sm:gap-5 sm:pt-14 sm:pb-12">
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
         {title}
       </h1>
-      {lede && <p className="m-0 max-w-[640px] text-[19px] leading-relaxed text-body">{lede}</p>}
+      {lede && <p className="m-0 max-w-[640px] text-[17px] sm:text-[19px] leading-relaxed text-body">{lede}</p>}
     </Container>
   );
 }

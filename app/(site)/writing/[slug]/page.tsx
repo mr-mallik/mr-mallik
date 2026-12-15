@@ -100,21 +100,23 @@ export default async function ArticlePage({ params }: Props) {
               <Eyebrow className="font-bold">{post.tags.slice(0, 3).map((t) => t.name).join(" · ")}</Eyebrow>
             )}
             <h1 className="m-0 text-[clamp(36px,5.4vw,68px)] leading-[1.05] font-bold tracking-[-0.025em]">{post.title}</h1>
-            {post.excerpt && <p className="m-0 max-w-[700px] text-[19px] leading-relaxed text-body sm:text-[21px]">{post.excerpt}</p>}
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-[15px] text-muted">
+            {post.excerpt && <p className="m-0 max-w-[700px] text-[17px] leading-relaxed text-body sm:text-[21px]">{post.excerpt}</p>}
+            <div className="flex flex-col items-center gap-3 text-[15px] text-muted sm:flex-row sm:gap-5">
               <span className="flex items-center gap-2.5">
                 <Image src={PROFILE.headshot} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
                 <strong className="font-semibold text-ink">{SITE.ownerName}</strong>
               </span>
-              {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
-              <span aria-hidden="true">·</span>
-              <span>{post.readingMinutes} min read</span>
-              {post.readCount ? (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readCount.toLocaleString("en-GB")} reads</span>
-                </>
-              ) : null}
+              <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-5">
+                {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>}
+                {post.publishedAt && <span aria-hidden="true">·</span>}
+                <span>{post.readingMinutes} min read</span>
+                {post.readCount ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{post.readCount.toLocaleString("en-GB")} reads</span>
+                  </>
+                ) : null}
+              </span>
             </div>
           </header>
         </Container>
@@ -132,7 +134,7 @@ export default async function ArticlePage({ params }: Props) {
           </Container>
         )}
 
-        <Container className="flex flex-col-reverse items-start gap-14 pt-16 lg:flex-row">
+        <Container className="flex flex-col-reverse items-start gap-10 pt-10 sm:pt-16 lg:flex-row lg:gap-14">
           <div className="w-full lg:w-[240px] lg:shrink-0 lg:self-stretch">
             <ArticleAside toc={toc} url={url} title={post.title} />
           </div>
@@ -153,7 +155,7 @@ export default async function ArticlePage({ params }: Props) {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-6 rounded-3xl bg-surface p-7">
+            <div className="flex flex-wrap items-center gap-6 rounded-3xl bg-surface p-6 sm:p-7">
               <Image src={PROFILE.headshot} alt={SITE.ownerName} width={84} height={84} className="size-[84px] rounded-full object-cover" />
               <div className="flex flex-[1_1_300px] flex-col gap-1.5">
                 <span className="text-lg font-bold">{SITE.ownerName}</span>
@@ -170,9 +172,9 @@ export default async function ArticlePage({ params }: Props) {
       </article>
 
       {related.length > 0 && (
-        <Container className="pt-24">
+        <Container className="pt-16 sm:pt-24">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-t-2 border-ink pt-8">
-            <h2 className="m-0 text-[36px] font-bold tracking-[-0.02em]">Keep reading</h2>
+            <h2 className="m-0 text-[30px] font-bold sm:text-[36px] tracking-[-0.02em]">Keep reading</h2>
             <Link href={ROUTES.writing} className="text-[15px] font-semibold text-accent-text hover:underline"><IconLabel>All writing</IconLabel></Link>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">

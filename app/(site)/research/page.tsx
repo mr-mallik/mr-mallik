@@ -30,18 +30,18 @@ export default function ResearchPage() {
       />
 
       <Container>
-        <div className="flex flex-col gap-4 rounded-[28px] bg-navy p-8 text-white sm:p-12">
+        <div className="flex flex-col gap-4 rounded-[28px] bg-navy p-6 text-white sm:p-12">
           <span className="text-xs font-semibold tracking-[0.14em] text-on-dark uppercase">{PHD.label}</span>
           <h2 className="m-0 max-w-[880px] text-[clamp(28px,3.4vw,38px)] leading-[1.15] font-semibold tracking-[-0.02em]">{PHD.title}</h2>
           <p className="m-0 max-w-[720px] text-base leading-relaxed text-line-strong">{PHD.detail}</p>
         </div>
       </Container>
 
-      <Container className="pt-18">
+      <Container className="pt-14 sm:pt-18">
         <SectionTitle className="mb-7">Themes</SectionTitle>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
           {RESEARCH_THEMES.map((theme) => (
-            <div key={theme.title} className="flex flex-col gap-2.5 rounded-[20px] bg-surface p-8">
+            <div key={theme.title} className="flex flex-col gap-2.5 rounded-[20px] bg-surface p-6 sm:p-8">
               <h3 className="m-0 text-xl font-semibold">{theme.title}</h3>
               <p className="m-0 text-[15px] leading-relaxed text-body">{theme.body}</p>
             </div>
@@ -49,7 +49,7 @@ export default function ResearchPage() {
         </div>
       </Container>
 
-      <Container className="pt-18">
+      <Container className="pt-14 sm:pt-18">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle id="publications" className="scroll-mt-8">Publications</SectionTitle>
           <a href={PROFILE.orcidUrl} target="_blank" rel="noreferrer" className="text-[15px] font-semibold text-accent-text hover:underline">
@@ -91,7 +91,7 @@ export default function ResearchPage() {
         </ol>
       </Container>
 
-      <Container className="pt-18">
+      <Container className="pt-14 sm:pt-18">
         <SectionTitle className="mb-7">Events &amp; talks</SectionTitle>
         {EVENTS.map((event) => (
           <a
@@ -99,7 +99,7 @@ export default function ResearchPage() {
             href={event.href}
             target="_blank"
             rel="noreferrer"
-            className="group flex flex-wrap items-center gap-8 rounded-3xl border border-line p-5 transition-colors hover:border-line-strong sm:p-6"
+            className="group flex flex-wrap items-center gap-6 rounded-3xl border sm:gap-8 border-line p-5 transition-colors hover:border-line-strong sm:p-6"
           >
             <div
               aria-hidden="true"

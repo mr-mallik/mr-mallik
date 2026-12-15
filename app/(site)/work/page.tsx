@@ -62,7 +62,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         <Container>
           <Link
             href={`${ROUTES.work}/${featured.slug}`}
-            className="group flex flex-wrap items-center gap-10 rounded-[28px] bg-surface p-5 sm:p-7"
+            className="group flex flex-wrap items-center gap-6 rounded-[28px] sm:gap-10 bg-surface p-5 sm:p-7"
           >
             <Cover
               src={featured.featuredImage}
@@ -76,14 +76,14 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <Kicker>Featured case study · {featured.note.eyebrow}</Kicker>
               <h2 className="m-0 text-[clamp(32px,4vw,42px)] leading-[1.05] font-semibold tracking-[-0.02em]">{featured.title}</h2>
               <p className="m-0 text-[17px] leading-relaxed text-body">{featured.excerpt}</p>
-              {featured.note.outcome && <p className="m-0 text-[28px] text-accent">{featured.note.outcome}</p>}
+              {featured.note.outcome && <p className="m-0 text-2xl text-accent sm:text-[28px]">{featured.note.outcome}</p>}
               <span className="font-semibold text-accent-text group-hover:underline"><IconLabel>Read the case study</IconLabel></span>
             </div>
           </Link>
         </Container>
       )}
 
-      <Container className={`grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-14 ${featured ? "pt-18" : ""}`}>
+      <Container className={`grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-10 sm:gap-y-14 ${featured ? "pt-12 sm:pt-18" : ""}`}>
         {grid.map((project, index) => (
           <Link key={project.slug} href={`${ROUTES.work}/${project.slug}`} className="group flex flex-col gap-3.5">
             <Cover
@@ -98,7 +98,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <Kicker>{project.note.eyebrow}</Kicker>
               {project.note.status && <span className="shrink-0 text-[13px] text-muted">{project.note.status}</span>}
             </div>
-            <h3 className="m-0 text-[26px] font-semibold tracking-[-0.01em] group-hover:text-accent-text">{project.title}</h3>
+            <h3 className="m-0 text-[22px] font-semibold sm:text-[26px] tracking-[-0.01em] group-hover:text-accent-text">{project.title}</h3>
             <p className="m-0 text-[15px] leading-relaxed text-body">{project.excerpt}</p>
           </Link>
         ))}

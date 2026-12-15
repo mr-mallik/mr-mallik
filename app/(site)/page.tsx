@@ -25,31 +25,31 @@ export default async function HomePage() {
       />
 
       {/* Hero */}
-      <Container className="flex flex-wrap items-center gap-14 pt-8 pb-18 sm:pt-12">
-        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+      <Container className="flex flex-wrap items-center gap-10 pt-6 pb-14 sm:gap-14 sm:pt-12 sm:pb-18">
+        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-6 sm:gap-7">
           <p className="m-0 text-[13px] font-semibold tracking-[0.16em] text-muted uppercase">
             PhD researcher · Founder · Engineer
           </p>
-          <h1 className="m-0 text-[clamp(44px,6vw,84px)] leading-[1.02] font-semibold tracking-[-0.025em]">
+          <h1 className="m-0 text-[clamp(40px,6vw,84px)] leading-[1.02] font-semibold tracking-[-0.025em]">
             I build AI people can trust with <em className="text-accent not-italic">real decisions</em>.
           </h1>
-          <p className="m-0 max-w-[580px] text-[19px] leading-relaxed text-body">
+          <p className="m-0 max-w-[580px] text-[17px] sm:text-[19px] leading-relaxed text-body">
             I’m a PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode. I turn
             messy data into decisions organisations can defend, in housing, energy and supply chains.
           </p>
-          <div className="flex flex-wrap items-center gap-3.5">
-            <Link href="#work" className="rounded-full bg-navy px-[26px] py-4 text-[15px] font-medium text-white transition-opacity hover:opacity-90">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+            <Link href="#work" className="rounded-full bg-navy px-5 py-3.5 sm:px-[26px] sm:py-4 text-[15px] font-medium text-white transition-opacity hover:opacity-90">
               See selected work
             </Link>
-            <Link href={ROUTES.contact} className="rounded-full border border-line-strong px-[26px] py-4 text-[15px] font-medium transition-colors hover:border-ink">
+            <Link href={ROUTES.contact} className="rounded-full border border-line-strong px-5 py-3.5 sm:px-[26px] sm:py-4 text-[15px] font-medium transition-colors hover:border-ink">
               Work with me
             </Link>
           </div>
         </div>
 
         <div className="flex flex-[1_1_360px] justify-center">
-          <div className="lanyard flex w-[340px] max-w-full flex-col items-center">
-            <div aria-hidden="true" className="h-[120px] w-7 border-x-2 border-dashed border-accent bg-navy" />
+          <div className="lanyard flex w-[300px] max-w-full sm:w-[340px] flex-col items-center">
+            <div aria-hidden="true" className="h-16 w-7 sm:h-[120px] border-x-2 border-dashed border-accent bg-navy" />
             <div aria-hidden="true" className="relative z-10 -mt-1 -mb-2.5 h-7 w-10 rounded-[8px_8px_14px_14px] border-4 border-[#98a0ac]" />
             <div className="flex w-full flex-col gap-4 rounded-[22px] bg-white px-[18px] pt-[18px] pb-6 shadow-[0_24px_50px_rgba(14,17,22,0.14)]">
               <div aria-hidden="true" className="h-2 w-14 self-center rounded-full bg-line" />
@@ -91,14 +91,14 @@ export default async function HomePage() {
       </section>
 
       {/* Three hats */}
-      <Container className="pt-28 pb-12">
-        <h2 className="m-0 mb-12 max-w-[760px] text-[clamp(32px,4vw,52px)] leading-tight font-semibold tracking-[-0.02em]">
+      <Container className="pt-16 pb-6 sm:pt-28 sm:pb-12">
+        <h2 className="m-0 mb-8 max-w-[760px] sm:mb-12 text-[clamp(32px,4vw,52px)] leading-tight font-semibold tracking-[-0.02em]">
           Three hats, one question: how do we make better decisions with data?
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
           {ROLES.map((role, index) => (
-            <article key={role.title} className="flex flex-col gap-3.5 rounded-[20px] bg-surface p-9">
-              <span className="text-[44px] text-accent">{String(index + 1).padStart(2, "0")}</span>
+            <article key={role.title} className="flex flex-col gap-3.5 rounded-[20px] bg-surface p-6 sm:p-9">
+              <span className="text-[36px] text-accent sm:text-[44px]">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="m-0 text-[22px] font-semibold">{role.title}</h3>
               <p className="m-0 text-base leading-relaxed text-body">{role.body}</p>
               <Link
@@ -114,9 +114,9 @@ export default async function HomePage() {
       </Container>
 
       {/* Selected work (CMS One) */}
-      <Container className="scroll-mt-6 py-18" >
+      <Container className="scroll-mt-6 py-12 sm:py-18">
         <section id="work" aria-labelledby="work-title" className="scroll-mt-6">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-8 flex flex-wrap items-end sm:mb-10 justify-between gap-4">
             <h2 id="work-title" className="m-0 text-[clamp(32px,4vw,52px)] font-semibold tracking-[-0.02em]">Selected work</h2>
             <Link href={ROUTES.work} className="text-[15px] font-semibold hover:text-accent-text"><IconLabel>All projects</IconLabel></Link>
           </div>
@@ -125,7 +125,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-5">
               <Link
                 href={`${ROUTES.work}/${featured.slug}`}
-                className="group flex flex-wrap items-center gap-8 rounded-3xl bg-navy p-5 text-white sm:p-7"
+                className="group flex flex-wrap items-center gap-6 rounded-3xl bg-navy sm:gap-8 p-5 text-white sm:p-7"
               >
                 <Cover
                   src={featured.featuredImage}
@@ -171,10 +171,10 @@ export default async function HomePage() {
       </Container>
 
       {/* Kind words */}
-      <Container className="py-18">
+      <Container className="py-12 sm:py-18">
         {lead && (
-          <figure className="m-0 flex flex-wrap gap-10 border-t-2 border-ink pt-12">
-            <span aria-hidden="true" className="text-[120px] leading-[0.7] text-accent">“</span>
+          <figure className="m-0 flex flex-wrap gap-4 border-t-2 border-ink pt-8 sm:gap-10 sm:pt-12">
+            <span aria-hidden="true" className="text-[80px] leading-[0.7] text-accent sm:text-[120px]">“</span>
             <div className="flex flex-[1_1_600px] flex-col gap-6">
               <blockquote className="m-0 text-[clamp(24px,3vw,38px)] leading-[1.3] tracking-[-0.01em]">{lead.quote}</blockquote>
               <figcaption className="text-[15px] text-muted">
@@ -183,11 +183,11 @@ export default async function HomePage() {
             </div>
           </figure>
         )}
-        <div className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+        <div className="mt-8 grid sm:mt-12 grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
           {supporting.map((t) =>
             t ? (
-              <figure key={t.name} className="m-0 flex flex-col gap-5 rounded-[20px] bg-surface p-9">
-                <blockquote className="m-0 text-[22px] leading-[1.4]">“{t.quote}”</blockquote>
+              <figure key={t.name} className="m-0 flex flex-col gap-5 rounded-[20px] bg-surface p-6 sm:p-9">
+                <blockquote className="m-0 text-[19px] leading-[1.4] sm:text-[22px]">“{t.quote}”</blockquote>
                 <figcaption className="mt-auto text-[15px] text-muted">
                   <strong className="font-semibold text-ink">{t.name}</strong> · {t.role}, {t.organization}
                 </figcaption>
@@ -201,16 +201,16 @@ export default async function HomePage() {
       </Container>
 
       {/* Recognition */}
-      <Container className="flex flex-wrap gap-14 py-18">
+      <Container className="flex flex-wrap gap-8 py-12 sm:gap-14 sm:py-18">
         <div id="recognition" className="flex-[1_1_320px] scroll-mt-8">
-          <h2 className="m-0 mb-3 text-[40px] font-semibold tracking-[-0.02em]">Recognition</h2>
+          <h2 className="m-0 mb-3 text-[32px] sm:text-[40px] font-semibold tracking-[-0.02em]">Recognition</h2>
           <p className="m-0 text-base leading-relaxed text-muted">Awards, elected roles and committees.</p>
         </div>
         <ol className="m-0 flex flex-[999_1_560px] list-none flex-col p-0">
           {RECOGNITION.map((item) => (
-            <li key={item.title} className="flex gap-6 border-b border-line py-5">
-              <span className="w-[72px] shrink-0 pt-0.5 text-sm text-muted sm:w-[90px]">{item.year}</span>
-              <span className="text-[17px]">
+            <li key={item.title} className="flex gap-4 border-b border-line py-5 sm:gap-6">
+              <span className="w-[60px] shrink-0 pt-0.5 text-sm text-muted sm:w-[90px]">{item.year}</span>
+              <span className="text-base sm:text-[17px]">
                 <strong className="font-semibold">{item.title}</strong> · {item.detail}
               </span>
             </li>
