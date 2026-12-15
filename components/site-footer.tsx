@@ -1,3 +1,5 @@
+import { Ms_Madi } from "next/font/google";
+
 import { Icon } from "@/components/icons";
 import { EXTERNAL_LINKS, MAILTO_HREF, PROFILE, ROUTES, SITE } from "@/app/constants";
 
@@ -9,13 +11,27 @@ const FOOTER_LINKS = [
   { label: "ORCID", href: PROFILE.orcidUrl },
 ];
 
+/**
+ * Signature script for the "signed" mark behind the call to action. Ms Madi is
+ * a free stand-in for Brittany Signature; to use Brittany, swap this for
+ * next/font/local pointing at a licensed font file. Not preloaded, since it
+ * only appears at the bottom of the page.
+ */
+const signature = Ms_Madi({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
+
 /** The dark "Let's talk" band that closes every page. */
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contact" className="mt-16 scroll-mt-4 md:mt-24 bg-navy text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pt-16 pb-24 sm:px-8 md:pt-24 md:pb-28">
+    <footer id="contact" className="relative mt-16 scroll-mt-4 overflow-hidden bg-navy text-white md:mt-24">
+      <span
+        aria-hidden="true"
+        className={`${signature.className} pointer-events-none absolute right-[-6%] bottom-[34%] -rotate-[12deg] text-[clamp(110px,22vw,320px)] leading-none whitespace-nowrap text-on-dark/15 select-none md:right-[2%] md:bottom-[22%]`}
+      >
+        mrmallik
+      </span>
+      <div className="relative mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pt-16 pb-24 sm:px-8 md:pt-24 md:pb-28">
         <h2 className="max-w-[900px] text-[clamp(40px,6vw,88px)] leading-none font-semibold tracking-[-0.03em]">
           Have a decision worth getting right?
         </h2>
