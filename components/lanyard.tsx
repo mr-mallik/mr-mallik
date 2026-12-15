@@ -13,9 +13,27 @@ const PIVOT = 8;
 const MAX_SWIVEL = 1.1;
 /** Spring pull back to rest, and how quickly the bounce dies away. */
 const STIFFNESS = 60;
-const DAMPING = 7;
+const DAMPING = 11;
 /** Fastest throw we keep, in px per second. */
-const MAX_SPEED = 4200;
+const MAX_SPEED = 2600;
+/** How far the card can be pulled from rest before the cord resists, in px. */
+const MAX_PULL = 240;
+/** The card's clip never rises above this point, just under the reel. */
+const MIN_Y = -(STRAP - 12);
+/** The card never turns further than this, so it can't flip over. */
+const MAX_TURN = 1.1;
+
+/** Keep the card within reach of the reel and below it. */
+function constrain(m: { x: number; y: number }) {
+  const d = Math.hypot(m.x, m.y);
+  if (d > MAX_PULL) {
+    // Past the limit the cord stretches only a little, like elastic near its end.
+    const eased = Math.min(MAX_PULL + 40, MAX_PULL + (d - MAX_PULL) * 0.15);
+    m.x *= eased / d;
+    m.y *= eased / d;
+  }
+  if (m.y < MIN_Y) m.y = MIN_Y;
+}
 
 type Motion = {
   x: number;
@@ -80,7 +98,7 @@ export function Lanyard({ children }: { children: ReactNode }) {
       strapRef.current.style.transform = `translate(${ex}px, ${ey - (REEL - TUCK)}px) rotate(${-angle}rad)`;
     }
     if (cardRef.current) {
-      cardRef.current.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${-angle + tilt}rad)`;
+      cardRef.current.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${Math.max(-MAX_TURN, Math.min(MAX_TURN, -angle + tilt))}rad)`;
     }
   }
 
@@ -94,6 +112,11 @@ export function Lanyard({ children }: { children: ReactNode }) {
       m.vy += (-STIFFNESS * m.y - damping * m.vy) * dt;
       m.x += m.vx * dt;
       m.y += m.vy * dt;
+      if (m.y < MIN_Y) {
+        // Bump softly against the reel instead of flying over it.
+        m.y = MIN_Y;
+        if (m.vy < 0) m.vy *= -0.2;
+      }
       if (Math.abs(m.x) + Math.abs(m.y) < 0.3 && Math.abs(m.vx) + Math.abs(m.vy) < 3) {
         m.x = m.y = m.vx = m.vy = 0;
         paint();
@@ -141,14 +164,18 @@ export function Lanyard({ children }: { children: ReactNode }) {
     if (!m.dragging) return;
     const now = performance.now();
     const dt = Math.max(0.001, (now - m.lastT) / 1000);
-    // Smooth the release speed over the last few moves.
-    m.vx = m.vx * 0.6 + ((event.clientX - m.lastX) / dt) * 0.4;
-    m.vy = m.vy * 0.6 + ((event.clientY - m.lastY) / dt) * 0.4;
+    const px = m.x;
+    const py = m.y;
     m.lastX = event.clientX;
     m.lastY = event.clientY;
     m.lastT = now;
     m.x = event.clientX - m.grabX;
     m.y = event.clientY - m.grabY;
+    constrain(m);
+    // Release speed comes from how the card actually moved, not the pointer,
+    // so pulling hard against the cord's limit doesn't fling it on release.
+    m.vx = m.vx * 0.6 + ((m.x - px) / dt) * 0.4;
+    m.vy = m.vy * 0.6 + ((m.y - py) / dt) * 0.4;
     paint();
   }
 
