@@ -286,7 +286,7 @@ export const PATH: Array<{ year: string; steps: PathStep[] }> = [
     year: "2026",
     steps: [
       { icon: "degree", title: "PhD in Artificial Intelligence", when: "Oct 2026 to now", where: "University of Huddersfield" },
-      { icon: "lab", title: "Research Technician in Applied AI", when: "Mar 2026 to now", where: "University of Huddersfield" },
+      { icon: "lab", title: "Research Technician in Applied AI", when: "Mar 2026 to Dec 2026", where: "University of Huddersfield" },
     ],
   },
   {
