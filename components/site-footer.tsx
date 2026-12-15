@@ -39,7 +39,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-4 md:mt-14 border-t border-navy-line pt-6 text-sm text-on-dark-muted">
           <span>
-            © {year} {SITE.ownerName}. Based in Huddersfield, UK, and from Goa, India.
+            © {year} {SITE.ownerName}
           </span>
           <nav aria-label="Elsewhere" className="flex flex-wrap gap-x-5 gap-y-2">
             {FOOTER_LINKS.map((link) => (

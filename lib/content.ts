@@ -65,7 +65,7 @@ export const RECOGNITION: Recognition[] = ([
   },
   {
     date: "2026-09",
-    when: "2026",
+    when: "Sep 2026",
     icon: "mic",
     category: "Talk",
     title: "Presented my work at AI-Ready Yorkshire",
@@ -128,6 +128,14 @@ export const RECOGNITION: Recognition[] = ([
     category: "Academic",
     title: "MSc Computing with Distinction",
     detail: "Graduated from the University of Huddersfield with Distinction.",
+  },
+  {
+    date: "2019-02",
+    when: "2019",
+    icon: "people",
+    category: "Event",
+    title: "Organised Techlipse 2019",
+    detail: "I organised Techlipse 2019 as a student coordinator in my final year of the BCA at St. Xavier’s College, Goa.",
   },
   {
     date: "2019-06",

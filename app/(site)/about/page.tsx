@@ -29,12 +29,9 @@ export default function AboutPage() {
 
       <Container className="flex flex-wrap items-center gap-10 pt-8 md:gap-16 md:pt-12">
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[22px]">
-          <p className="m-0 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.16em] text-accent-text uppercase">
-            <Icon name="pin" size={16} />
-            <DotList items={["About", "Huddersfield, UK"]} />
-          </p>
+          <p className="m-0 text-[13px] font-semibold tracking-[0.16em] text-accent-text uppercase">About</p>
           <h1 className="m-0 text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
-            From Goa to Huddersfield, one decision at a time.
+            Researcher, founder and engineer, one decision at a time.
           </h1>
           <p className="m-0 text-[17px] leading-[1.65] md:text-[19px] text-body">
             I grew up in Goa, studied computer applications at St. Xavier’s, and spent three years shipping software before
