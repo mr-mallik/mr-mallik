@@ -126,6 +126,17 @@ export const RECOGNITION: Recognition[] = ([
     detail: "I served as a general member of the School of Computing and Engineering’s Research Ethics Committee.",
   },
   {
+    date: "2026-03",
+    when: "2026",
+    icon: "lab",
+    category: "Funding",
+    title: "Built PAIR, an EPSRC IAA-funded research platform",
+    detail:
+      "As Research Assistant and Platform Developer, I built PAIR, which helps housing associations decide which homes to retrofit first. It is funded by an EPSRC Impact Acceleration Account and co-created with Together Housing Group.",
+    href: "/work/pair",
+    linkLabel: "Read about PAIR",
+  },
+  {
     date: "2024-10",
     when: "2024 to 2025",
     icon: "lab",
@@ -217,6 +228,18 @@ export const PROJECT_NOTES: Record<string, ProjectNote> = {
     ],
     testimonial: "Kristian",
     featured: true,
+  },
+  pair: {
+    eyebrow: ["Research", "EPSRC IAA", "Explainable AI"],
+    status: "EPSRC IAA research project",
+    cardTitle: "Which homes to retrofit first, and why",
+    groups: ["research", "ai"],
+    facts: [
+      { label: "Partners", value: "University of Huddersfield and Together Housing Group" },
+      { label: "Funding", value: "EPSRC Impact Acceleration Account (UKRI)" },
+      { label: "Role", value: "Research Assistant and Platform Developer" },
+      { label: "Stack", value: "Django, XGBoost, Prophet and LLMs" },
+    ],
   },
   "ml-for-carbon-capture-and-storage": {
     eyebrow: ["Research", "UKRI", "Python"],
