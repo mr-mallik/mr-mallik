@@ -64,7 +64,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         <Container>
           <Link
             href={`${ROUTES.work}/${featured.slug}`}
-            className="group flex flex-wrap items-center gap-6 rounded-[28px] bg-surface p-5 md:gap-10 md:p-6"
+            className="group flex flex-wrap items-center gap-6 rounded-[28px] bg-surface p-5 md:gap-10 md:p-6 reveal transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_-20px_rgba(12,22,51,0.35)]"
           >
             <Cover
               src={featured.featuredImage}
@@ -87,7 +87,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
       <Container className={`grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-14 ${featured ? SECTION_GAP : ""}`}>
         {grid.map((project, index) => (
-          <Link key={project.slug} href={`${ROUTES.work}/${project.slug}`} className="group flex flex-col gap-3.5">
+          <Link key={project.slug} href={`${ROUTES.work}/${project.slug}`} className="group flex flex-col gap-3.5 reveal">
             <Cover
               src={project.featuredImage}
               alt={project.featuredImageAlt || `${project.title} screenshot`}

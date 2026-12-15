@@ -31,13 +31,13 @@ export default async function HomePage() {
 
       {/* Hero: copy and both buttons sit above the fold at every size. */}
       <Container className="grid items-start gap-12 pt-8 pb-16 md:pt-12 md:pb-24 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
-        <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6 stagger">
           <DotList
             items={["PhD researcher", "Founder", "Engineer"]}
             className="text-xs font-semibold tracking-[0.14em] text-muted uppercase md:text-[13px] md:tracking-[0.16em]"
           />
           <h1 className="m-0 text-[clamp(40px,5.4vw,76px)] leading-[1.04] font-semibold tracking-[-0.025em]">
-            I build AI people can trust with <em className="text-accent not-italic">real decisions</em>.
+            I build AI people can trust with <em className="highlight text-accent not-italic">real decisions</em>.
           </h1>
           <p className="m-0 max-w-[600px] text-[17px] leading-relaxed text-body md:text-[19px]">
             I’m a PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode. I turn
@@ -46,7 +46,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="#work"
-              className="rounded-full bg-navy px-5 py-3.5 text-[15px] font-medium text-white transition-opacity hover:opacity-90 md:px-6 md:py-4"
+              className="rounded-full bg-navy px-5 py-3.5 text-[15px] font-medium text-white transition-[opacity,scale] duration-150 hover:opacity-90 active:scale-[0.97] md:px-6 md:py-4"
             >
               See selected work
             </Link>
@@ -108,7 +108,7 @@ export default async function HomePage() {
         </SectionTitle>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5 md:gap-6">
           {ROLES.map((role, index) => (
-            <article key={role.title} className="flex flex-col gap-3 rounded-[20px] bg-surface p-6 md:p-8">
+            <article key={role.title} className="flex flex-col gap-3 rounded-[20px] bg-surface p-6 md:p-8 reveal">
               <span className="text-4xl text-accent">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="m-0 text-[22px] font-semibold">{role.title}</h3>
               <p className="m-0 text-base leading-relaxed text-body">{role.body}</p>
@@ -138,7 +138,7 @@ export default async function HomePage() {
             <div className="flex flex-col gap-5 md:gap-6">
               <Link
                 href={`${ROUTES.work}/${featured.slug}`}
-                className="group flex flex-wrap items-center gap-6 rounded-3xl bg-navy p-5 text-white md:gap-8 md:p-6"
+                className="group flex flex-wrap items-center gap-6 rounded-3xl bg-navy p-5 text-white md:gap-8 md:p-6 reveal transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_-20px_rgba(12,22,51,0.35)]"
               >
                 <Cover
                   src={featured.featuredImage}
@@ -161,7 +161,7 @@ export default async function HomePage() {
                   <Link
                     key={project.slug}
                     href={`${ROUTES.work}/${project.slug}`}
-                    className="group flex flex-col gap-3 rounded-3xl bg-surface p-5 md:p-6"
+                    className="group flex flex-col gap-3 rounded-3xl bg-surface p-5 md:p-6 reveal transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_-20px_rgba(12,22,51,0.35)]"
                   >
                     <Cover
                       src={project.featuredImage}

@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
+  experimental: {
+    // Crossfade between pages with the browser View Transitions API.
+    viewTransition: true,
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
   },

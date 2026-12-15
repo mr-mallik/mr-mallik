@@ -57,7 +57,7 @@ export default function LinksPage() {
 
         <a
           href={ROUTES.contactCard}
-          className="mt-9 flex w-full items-center justify-center gap-2.5 rounded-full bg-navy px-6 py-4 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+          className="mt-9 flex w-full items-center justify-center gap-2.5 rounded-full bg-navy px-6 py-4 text-[15px] font-medium text-white transition-[opacity,scale] duration-150 hover:opacity-90 active:scale-[0.97]"
         >
           <Icon name="card" size={18} />
           Save contact

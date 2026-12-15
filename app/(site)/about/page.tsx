@@ -45,7 +45,7 @@ export default function AboutPage() {
           <div className="mt-2 flex flex-wrap gap-3">
             <a
               href={ROUTES.cv}
-              className="inline-flex items-center gap-2.5 rounded-full bg-navy px-6 py-[15px] text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2.5 rounded-full bg-navy px-6 py-[15px] text-[15px] font-medium text-white transition-[opacity,scale] duration-150 hover:opacity-90 active:scale-[0.97]"
             >
               <Icon name="download" size={18} />
               Download CV (PDF)

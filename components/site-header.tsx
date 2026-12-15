@@ -75,7 +75,7 @@ export function SiteHeader() {
         })}
         <Link
           href={ROUTES.contact}
-          className="rounded-full bg-navy px-5 py-3 font-medium text-white transition-opacity hover:opacity-90"
+          className="rounded-full bg-navy px-5 py-3 font-medium text-white transition-[opacity,scale] duration-150 hover:opacity-90 active:scale-[0.97]"
         >
           Let’s talk
         </Link>

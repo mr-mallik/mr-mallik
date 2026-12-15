@@ -68,7 +68,7 @@ export default function HallOfFamePage() {
           </h2>
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5 p-0 md:gap-6">
             {items.map((item) => (
-              <li key={item.title} className="flex flex-col gap-3 rounded-[20px] bg-surface p-6 md:p-8">
+              <li key={item.title} className="flex flex-col gap-3 rounded-[20px] bg-surface p-6 md:p-8 reveal">
                 {item.image ? (
                   <Cover
                     src={item.image}

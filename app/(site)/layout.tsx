@@ -1,3 +1,5 @@
+import { ViewTransition } from "react";
+
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -11,7 +13,9 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main" className="overflow-x-clip">{children}</main>
+      <main id="main" className="overflow-x-clip">
+        <ViewTransition>{children}</ViewTransition>
+      </main>
       <SiteFooter />
     </>
   );

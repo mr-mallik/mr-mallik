@@ -66,7 +66,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
 
       {lead && (
         <Container>
-          <Link href={`${ROUTES.writing}/${lead.slug}`} className="group flex flex-wrap items-center gap-6 border-t-2 border-ink pt-8 md:gap-10 md:pt-10">
+          <Link href={`${ROUTES.writing}/${lead.slug}`} className="group flex flex-wrap items-center gap-6 border-t-2 border-ink pt-8 md:gap-10 md:pt-10 reveal">
             <Cover
               src={lead.featuredImage}
               alt={lead.featuredImageAlt || lead.title}
@@ -94,7 +94,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
               <li key={post.slug}>
                 <Link
                   href={`${ROUTES.writing}/${post.slug}`}
-                  className="group flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-line py-5 md:py-6"
+                  className="group flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-line py-5 md:py-6 reveal"
                 >
                   <span className="flex-[0_0_120px] text-sm text-muted">{formatDate(post.publishedAt)}</span>
                   <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-1.5">

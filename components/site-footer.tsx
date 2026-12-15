@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-3.5">
           <a
             href={MAILTO_HREF}
-            className="inline-flex items-center gap-2.5 rounded-full bg-on-dark px-6 py-4 text-base font-semibold text-ink transition-opacity hover:opacity-90 md:px-7 md:py-[18px]"
+            className="inline-flex items-center gap-2.5 rounded-full bg-on-dark px-6 py-4 text-base font-semibold text-ink transition-[opacity,scale] duration-150 hover:opacity-90 active:scale-[0.97] md:px-7 md:py-[18px]"
           >
             <Icon name="mail" size={20} />
             {PROFILE.primaryEmail}

@@ -99,7 +99,7 @@ export default function ResearchPage() {
             href={event.href}
             target="_blank"
             rel="noreferrer"
-            className="group flex flex-wrap items-center gap-6 rounded-3xl border border-line p-5 transition-colors hover:border-line-strong md:gap-8 md:p-6"
+            className="group flex flex-wrap items-center gap-6 rounded-3xl border border-line p-5 reveal transition-[border-color,translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_16px_40px_-20px_rgba(12,22,51,0.35)] md:gap-8 md:p-6"
           >
             <div
               aria-hidden="true"

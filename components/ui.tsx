@@ -59,7 +59,7 @@ export function DotList({ items, className = "" }: { items: ReactNode[]; classNa
 /** Eyebrow, big headline and lede that open every inner page. */
 export function PageIntro({ eyebrow, title, lede }: { eyebrow: ReactNode; title: ReactNode; lede?: ReactNode }) {
   return (
-    <Container className="flex flex-col gap-4 pt-8 pb-10 md:gap-5 md:pt-12 md:pb-12">
+    <Container className="flex flex-col gap-4 pt-8 pb-10 md:gap-5 md:pt-12 md:pb-12 stagger">
       <Eyebrow>{eyebrow}</Eyebrow>
       <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
         {title}
@@ -71,7 +71,7 @@ export function PageIntro({ eyebrow, title, lede }: { eyebrow: ReactNode; title:
 
 export function SectionTitle({ className = "", children, id }: { className?: string; children: ReactNode; id?: string }) {
   return (
-    <h2 id={id} className={`m-0 text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em] ${className}`}>
+    <h2 id={id} className={`reveal m-0 text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em] ${className}`}>
       {children}
     </h2>
   );
@@ -130,7 +130,7 @@ export function Cover({
           fill
           sizes={sizes}
           priority={priority}
-          className={fit === "contain" ? "object-contain" : "object-cover"}
+          className={`transition-[scale] duration-500 ease-out group-hover:scale-[1.03] ${fit === "contain" ? "object-contain" : "object-cover"}`}
         />
       ) : (
         <span
