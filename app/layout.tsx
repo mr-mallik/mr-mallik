@@ -3,6 +3,7 @@ import { JetBrains_Mono, Raleway } from "next/font/google";
 
 import "./globals.css";
 import { PROFILE, SITE } from "@/app/constants";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import {
   buildCosmokodeJsonLd,
   buildPersonJsonLd,
@@ -85,7 +86,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(data) }} />
         ))}
       </head>
-      <body className="min-h-dvh bg-white text-ink">{children}</body>
+      <body className="min-h-dvh bg-white text-ink">
+        {children}
+        <ScrollToTop />
+      </body>
     </html>
   );
 }

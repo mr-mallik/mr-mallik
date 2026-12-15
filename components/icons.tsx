@@ -29,6 +29,7 @@ const PATHS: Record<string, ReactNode> = {
   arrowRight: (<><line x1="4" y1="12" x2="20" y2="12" /><polyline points="14 6 20 12 14 18" /></>),
   arrowLeft: (<><line x1="20" y1="12" x2="4" y2="12" /><polyline points="10 6 4 12 10 18" /></>),
   chevronDown: (<polyline points="6 9 12 15 18 9" />),
+  arrowUp: (<><line x1="12" y1="20" x2="12" y2="4" /><polyline points="6 10 12 4 18 10" /></>),
   arrowUpRight: (<><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></>),
 };
 

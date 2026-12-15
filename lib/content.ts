@@ -108,6 +108,8 @@ export const RECOGNITION: Recognition[] = ([
     category: "Award",
     title: "1st place at HudHackHer 2026",
     detail: "My team won the University of Huddersfield hackathon with Ripple.",
+    href: "https://hudhackher.devpost.com/project-gallery",
+    linkLabel: "See the project gallery",
   },
   {
     date: "2026-10",
