@@ -172,7 +172,7 @@ export function Lanyard({ children }: { children: ReactNode }) {
         onPointerCancel={onPointerUp}
         className="relative flex origin-top cursor-grab touch-pan-y flex-col items-center select-none data-[dragging=true]:cursor-grabbing"
       >
-        <div aria-hidden="true" className="relative z-10 -mt-1 -mb-2.5 h-7 w-10 rounded-[8px_8px_14px_14px] border-4 border-[#98a0ac]" />
+        <div aria-hidden="true" className="relative z-10 -mt-1 -mb-2.5 h-7 w-10 rounded-[8px_8px_14px_14px] border-4 border-line-strong" />
         {children}
       </div>
     </div>

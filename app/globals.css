@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 /*
- * Editorial Ink · cobalt palette.
- * Text colours on white: ink 18.9:1, body 10.6:1, muted 6.3:1, accent-text 7.6:1.
- * --color-accent (#2348D8, 6.2:1) is for large type, rules and icons.
+ * Neutral palette: #ffffff #f3f4f6 #d1d5db #9aa3af #111827.
+ * Contrast on white: ink #111827 17.7:1, body #374151 10.3:1, muted #4b5563 7.6:1 (all AAA).
+ * body and muted are darker shades of the same grey family, used only for text,
+ * because #9aa3af (2.5:1) is too light for text and is kept for borders and decoration.
+ * On the dark #111827 sections: #f3f4f6 16.1:1, #d1d5db 12.0:1, #9aa3af 6.9:1.
  */
 @theme {
-  --color-ink: #0e1116;
-  --color-body: #394150;
-  --color-muted: #5a6170;
-  --color-line: #e4e7ec;
-  --color-line-strong: #c7cdd6;
-  --color-surface: #f5f6f8;
-  --color-slot: #e9ecf1;
-  --color-accent: #2348d8;
-  --color-accent-text: #1d3cb8;
-  --color-accent-tint: #e8edff;
-  --color-navy: #0c1633;
-  --color-navy-raised: #1a2230;
-  --color-navy-line: #27303c;
-  --color-on-dark: #afc0ff;
-  --color-on-dark-muted: #98a0ac;
+  --color-ink: #111827;
+  --color-body: #374151;
+  --color-muted: #4b5563;
+  --color-line: #d1d5db;
+  --color-line-strong: #9aa3af;
+  --color-surface: #f3f4f6;
+  --color-slot: #d1d5db;
+  --color-accent: #111827;
+  --color-accent-text: #111827;
+  --color-accent-tint: #d1d5db;
+  --color-navy: #111827;
+  --color-navy-raised: #1f2937;
+  --color-navy-line: #374151;
+  --color-on-dark: #f3f4f6;
+  --color-on-dark-muted: #9aa3af;
 
   --font-sans: var(--font-raleway), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -46,13 +48,19 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
+  /* Dark sections get a light focus ring so it stays visible (WCAG 2.4.7). */
+  .bg-navy :focus-visible,
+  .bg-ink :focus-visible {
+    outline-color: var(--color-on-dark);
+  }
+
   ::selection {
-    background: var(--color-accent-tint);
+    background: var(--color-line);
     color: var(--color-ink);
   }
 }

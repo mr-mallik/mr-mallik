@@ -69,16 +69,16 @@ export default function LinksPage() {
               <a
                 href={link.href}
                 {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="group flex items-center gap-4 rounded-2xl border border-line px-4 py-3.5 transition-colors hover:border-accent hover:bg-accent-tint/50"
+                className="group flex items-center gap-4 rounded-2xl border border-line px-4 py-3.5 transition-colors hover:border-ink hover:bg-accent-tint/50"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface text-ink group-hover:text-accent">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface text-ink group-hover:text-muted">
                   <Icon name={link.icon} />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="text-[15px] font-semibold">{link.label}</span>
                   <span className="truncate text-sm text-muted">{link.detail}</span>
                 </span>
-                <Icon name="arrowUpRight" size={16} className="shrink-0 text-muted group-hover:text-accent" />
+                <Icon name="arrowUpRight" size={16} className="shrink-0 text-muted group-hover:text-muted" />
               </a>
             </li>
           ))}
@@ -86,7 +86,7 @@ export default function LinksPage() {
 
         <figure className="m-0 mt-10 flex flex-col items-center gap-3">
           <div className="rounded-2xl border border-line p-4">
-            <QRCodeSVG value={qrVcard} size={148} fgColor="#0c1633" level="M" title={`Contact card for ${SITE.ownerName}`} />
+            <QRCodeSVG value={qrVcard} size={148} fgColor="#111827" level="M" title={`Contact card for ${SITE.ownerName}`} />
           </div>
           <figcaption className="text-sm text-muted">Scan to save my contact</figcaption>
         </figure>

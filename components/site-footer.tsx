@@ -15,7 +15,7 @@ export function SiteFooter() {
 
   return (
     <footer id="contact" className="mt-16 scroll-mt-4 md:mt-24 bg-navy text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pt-16 pb-10 sm:px-8 md:pt-24 md:pb-12">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pt-16 pb-24 sm:px-8 md:pt-24 md:pb-28">
         <h2 className="max-w-[900px] text-[clamp(40px,6vw,88px)] leading-none font-semibold tracking-[-0.03em]">
           Have a decision worth getting right?
         </h2>
@@ -31,7 +31,7 @@ export function SiteFooter() {
             href={PROFILE.linkedInUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#3a4352] px-6 py-4 text-base font-medium text-white transition-colors hover:border-on-dark md:px-7 md:py-[18px]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-navy-line px-6 py-4 text-base font-medium text-white transition-colors hover:border-on-dark md:px-7 md:py-[18px]"
           >
             <Icon name="linkedin" size={20} />
             LinkedIn

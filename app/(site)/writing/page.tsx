@@ -77,7 +77,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
             />
             <div className="flex flex-[1_1_400px] flex-col gap-3.5">
               <Kicker><DotList items={["Latest", ...lead.tags.slice(0, 2).map((t) => t.name)]} /></Kicker>
-              <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] group-hover:text-accent-text">
+              <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] group-hover:text-muted">
                 {lead.title}
               </h2>
               <p className="m-0 text-[17px] leading-relaxed text-body">{lead.excerpt}</p>
@@ -98,7 +98,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
                 >
                   <span className="flex-[0_0_120px] text-sm text-muted">{formatDate(post.publishedAt)}</span>
                   <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-1.5">
-                    <h3 className="m-0 text-[clamp(20px,2vw,24px)] leading-[1.25] font-semibold group-hover:text-accent-text">{post.title}</h3>
+                    <h3 className="m-0 text-[clamp(20px,2vw,24px)] leading-[1.25] font-semibold group-hover:text-muted">{post.title}</h3>
                     {post.excerpt && <p className="m-0 text-[15px] leading-normal text-body">{post.excerpt}</p>}
                   </div>
                   {post.tags.length > 0 && (

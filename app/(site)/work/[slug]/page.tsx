@@ -190,7 +190,7 @@ export default async function CaseStudyPage({ params }: Props) {
             className="group flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-7"
           >
             <span className="text-sm text-muted">Next case study</span>
-            <span className="text-[clamp(26px,3vw,36px)] tracking-[-0.02em] group-hover:text-accent-text"><IconLabel size={30} className="gap-3">{next.title}</IconLabel></span>
+            <span className="text-[clamp(26px,3vw,36px)] tracking-[-0.02em] group-hover:text-muted"><IconLabel size={30} className="gap-3">{next.title}</IconLabel></span>
           </Link>
         </Container>
       )}

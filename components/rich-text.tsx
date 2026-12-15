@@ -34,7 +34,7 @@ function applyMark(mark: RichMark, child: ReactNode, key: number): ReactNode {
       return <s key={key}>{child}</s>;
     case "code":
       return (
-        <code key={key} className="rounded-md bg-accent-tint px-2 py-0.5 font-mono text-[0.82em] text-accent-text">
+        <code key={key} className="rounded-md bg-surface px-2 py-0.5 font-mono text-[0.82em] text-accent-text">
           {child}
         </code>
       );
@@ -138,7 +138,7 @@ function renderBlock(node: RichNode, key: number): ReactNode {
     case "codeBlock":
     case "code_block":
       return (
-        <pre key={key} className="m-0 overflow-x-auto rounded-2xl bg-navy p-6 font-mono text-[14px] leading-relaxed text-[#e4e7ec]">
+        <pre key={key} className="m-0 overflow-x-auto rounded-2xl bg-navy p-6 font-mono text-[14px] leading-relaxed text-line">
           <code>{node.content?.map((c) => c.text ?? "").join("")}</code>
         </pre>
       );

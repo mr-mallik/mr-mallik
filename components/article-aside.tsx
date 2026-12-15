@@ -42,7 +42,7 @@ export function ArticleAside({ toc, url, title }: { toc: TocItem[]; url: string;
   };
 
   const shareButton =
-    "flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-accent hover:text-accent-text";
+    "flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink hover:text-muted";
 
   return (
     <aside className="flex flex-col gap-8 lg:sticky lg:top-8">

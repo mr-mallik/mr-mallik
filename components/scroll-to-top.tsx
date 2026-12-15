@@ -28,7 +28,7 @@ export function ScrollToTop() {
       title="Scroll to top"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed right-4 bottom-4 z-30 flex size-12 items-center justify-center rounded-full bg-navy text-white shadow-lg shadow-navy/20 transition-[opacity,translate] duration-300 ease-out hover:bg-accent focus-visible:bg-accent md:right-8 md:bottom-8 ${
+      className={`fixed right-4 bottom-4 z-30 flex size-12 items-center justify-center rounded-full border border-line bg-white text-ink shadow-lg shadow-ink/10 transition-[opacity,translate,background-color] duration-300 ease-out hover:bg-surface md:right-8 md:bottom-8 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
