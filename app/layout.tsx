@@ -1,57 +1,52 @@
-import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Inter } from "next/font/google";
-import { MotionConfig } from "motion/react";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Raleway } from "next/font/google";
+
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { Footer } from "@/components/footer";
-import Navigation from "@/components/navigation";
 import { PROFILE, SITE } from "@/app/constants";
-import { buildCosmokodeJsonLd, buildPersonJsonLd, buildWebSiteJsonLd, sanitizeJsonLd, SITE_DESCRIPTION, SITE_KEYWORDS } from "@/app/seo";
-import ScrollToTopButton from "@/components/scroll-to-top-button";
-import { ScrollProgressBar } from "@/components/motion/scroll-progress";
-import { SiteChrome } from "@/components/site-chrome";
+import {
+  buildCosmokodeJsonLd,
+  buildPersonJsonLd,
+  buildWebSiteJsonLd,
+  DEFAULT_OG_IMAGE_PATH,
+  sanitizeJsonLd,
+  SITE_DESCRIPTION,
+  SITE_KEYWORDS,
+} from "@/app/seo";
 
-// Body and UI text.
-const inter = Inter({
-  variable: "--font-inter",
+const raleway = Raleway({
+  variable: "--font-raleway",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-// Display serif for page and section headings; opsz keeps it crisp from 18px to 64px.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Code only: inline code chips and code blocks in articles.
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  axes: ["opsz"],
+  weight: ["500"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://www.mrmallik.com"),
+  metadataBase: new URL(PROFILE.websiteUrl),
   title: {
-    default: SITE.ownerName,
-    template: "%s | Gulger Mallik",
+    default: `${SITE.ownerName} · Explainable AI researcher and engineer`,
+    template: `%s | ${SITE.ownerName}`,
   },
   description: SITE_DESCRIPTION,
   keywords: SITE_KEYWORDS,
   applicationName: SITE.brandName,
   category: "portfolio",
-  authors: [{ name: SITE.ownerName, url: process.env.NEXT_PUBLIC_APP_URL || "https://www.mrmallik.com" }],
+  authors: [{ name: SITE.ownerName, url: PROFILE.websiteUrl }],
   creator: SITE.ownerName,
   publisher: SITE.ownerName,
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  alternates: {
-    canonical: "/",
-  },
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -65,19 +60,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: process.env.NEXT_PUBLIC_APP_URL || "https://www.mrmallik.com",
+    url: PROFILE.websiteUrl,
     siteName: SITE.ownerName,
     locale: "en_GB",
     title: SITE.ownerName,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/images/seo_image.jpg",
-        alt: "Gulger Mallik portfolio and research profile",
-        width: 1200,
-        height: 630,
-      },
-    ],
+    images: [{ url: DEFAULT_OG_IMAGE_PATH, alt: `${SITE.ownerName} portfolio and research profile`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
@@ -85,80 +73,19 @@ export const metadata: Metadata = {
     creator: PROFILE.twitterHandle,
     title: SITE.ownerName,
     description: SITE_DESCRIPTION,
-    images: ["/images/seo_image.jpg"],
+    images: [DEFAULT_OG_IMAGE_PATH],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-GB"
-      suppressHydrationWarning
-      className={`${inter.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en-GB" className={`${raleway.variable} ${jetbrainsMono.variable} antialiased`}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(() => {
-  try {
-    const stored = localStorage.getItem("theme");
-    const theme =
-      stored === "light" || stored === "dark"
-        ? stored
-        : "light";
-
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.dataset.theme = theme;
-  } catch {}
-})();`,
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: sanitizeJsonLd(buildWebSiteJsonLd()),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: sanitizeJsonLd(buildPersonJsonLd()),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: sanitizeJsonLd(buildCosmokodeJsonLd()),
-          }}
-        />
+        {[buildWebSiteJsonLd(), buildPersonJsonLd(), buildCosmokodeJsonLd()].map((data, i) => (
+          <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: sanitizeJsonLd(data) }} />
+        ))}
       </head>
-      <body className="min-h-full bg-background mx-auto text-foreground transition-colors duration-200">
-        <ThemeProvider>
-          <MotionConfig reducedMotion="user">
-            <SiteChrome>
-              <ScrollProgressBar />
-            </SiteChrome>
-            <div className="flex flex-col">
-              <SiteChrome>
-                <Navigation />
-              </SiteChrome>
-              <main className="w-full flex-1 mx-auto">
-                {children}
-              </main>
-              <SiteChrome>
-                <Footer />
-              </SiteChrome>
-            </div>
-            <SiteChrome>
-              <ScrollToTopButton />
-            </SiteChrome>
-          </MotionConfig>
-        </ThemeProvider>
-      </body>
+      <body className="min-h-dvh bg-white text-ink">{children}</body>
     </html>
   );
 }

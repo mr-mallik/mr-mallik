@@ -1,0 +1,196 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { ROUTES } from "@/app/constants";
+import {
+  buildBreadcrumbJsonLd,
+  buildCreativeWorkJsonLd,
+  createPageMetadata,
+  sanitizeJsonLd,
+} from "@/app/seo";
+import { RichText } from "@/components/rich-text";
+import { Container, Cover, Eyebrow, JsonLd } from "@/components/ui";
+import { formatDate, getArticle, getArticleAssets, withHeadingIds } from "@/lib/cms";
+import { PROJECT_NOTES } from "@/lib/content";
+import { findTestimonial, getProjects } from "@/lib/work";
+
+export const revalidate = 600;
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+async function getProject(slug: string) {
+  const article = await getArticle(slug);
+  return article && article.type === "project" ? article : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProject(slug);
+  if (!project) return { title: "Project not found" };
+  return createPageMetadata({
+    title: project.seo.metaTitle || project.title,
+    description: project.seo.metaDescription || project.excerpt,
+    path: `${ROUTES.work}/${slug}`,
+    image: project.featuredImage,
+    imageAlt: project.featuredImageAlt || project.title,
+    keywords: project.tags.map((t) => t.name),
+    type: "article",
+    publishedTime: project.publishedAt,
+    modifiedTime: project.updatedAt,
+  });
+}
+
+const LINK_LABELS: Record<string, string> = {
+  demo: "Live demo",
+  github: "Source on GitHub",
+  repo: "Source code",
+  website: "Website",
+  paper: "Paper",
+  video: "Video",
+};
+
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const [project, assets, all] = await Promise.all([getProject(slug), getArticleAssets(slug), getProjects()]);
+  if (!project) notFound();
+
+  const note = PROJECT_NOTES[slug];
+  const { doc } = withHeadingIds(project.doc);
+  const quote = findTestimonial(note?.testimonial);
+  const index = all.findIndex((p) => p.slug === slug);
+  const next = all.length > 1 ? all[(index + 1) % all.length] : undefined;
+
+  const facts =
+    note?.facts ??
+    [
+      project.tags.length > 0 && { label: "Stack", value: project.tags.map((t) => t.name).join(" · ") },
+      project.publishedAt && { label: "Published", value: formatDate(project.publishedAt, "long") },
+    ].filter((fact): fact is { label: string; value: string } => Boolean(fact));
+
+  const path = `${ROUTES.work}/${slug}`;
+
+  return (
+    <>
+      <JsonLd
+        data={sanitizeJsonLd(
+          buildCreativeWorkJsonLd({
+            title: project.title,
+            description: project.excerpt,
+            path,
+            image: project.featuredImage,
+            publishedTime: project.publishedAt,
+            modifiedTime: project.updatedAt,
+            keywords: project.tags.map((t) => t.name),
+          }),
+        )}
+      />
+      <JsonLd
+        data={sanitizeJsonLd(
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Work", path: ROUTES.work },
+            { name: project.title, path },
+          ]),
+        )}
+      />
+
+      <Container className="pt-6">
+        <Link href={ROUTES.work} className="text-[15px] text-muted hover:text-ink">← All work</Link>
+      </Container>
+
+      <Container className="flex flex-col gap-5 pt-12 pb-12">
+        <Eyebrow>Case study · {note?.eyebrow ?? project.tags.slice(0, 2).map((t) => t.name).join(" · ")}</Eyebrow>
+        <h1 className="m-0 max-w-[900px] text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
+          {note?.headline ?? project.title}
+        </h1>
+        <p className="m-0 max-w-[680px] text-[19px] leading-relaxed text-body">{project.excerpt}</p>
+      </Container>
+
+      <Container>
+        <Cover
+          src={project.featuredImage}
+          alt={project.featuredImageAlt || `${project.title} screenshot`}
+          ratio="21 / 9"
+          sizes="(min-width: 1200px) 1136px, 100vw"
+          priority
+          rounded="rounded-3xl"
+        />
+      </Container>
+
+      <Container className="flex flex-wrap items-start gap-16 pt-18">
+        <aside className="flex flex-[1_1_260px] flex-col lg:sticky lg:top-8">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col gap-1 border-b border-line py-4">
+              <span className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">{fact.label}</span>
+              <span className="text-base">{fact.value}</span>
+            </div>
+          ))}
+          {project.addonLinks.length > 0 && (
+            <div className="flex flex-col gap-2 pt-6">
+              {project.addonLinks.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-accent-text hover:underline"
+                >
+                  {link.label || LINK_LABELS[link.type] || "Visit"} →
+                </a>
+              ))}
+            </div>
+          )}
+        </aside>
+
+        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-14">
+          <RichText doc={doc} className="case-body" />
+
+          {assets.length > 0 && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {assets.map((asset) => (
+                <figure key={asset.id} className="m-0 flex flex-col gap-2">
+                  <Cover
+                    src={asset.url}
+                    alt={asset.alt || `${project.title} screenshot`}
+                    ratio="4 / 3"
+                    sizes="(min-width: 1024px) 360px, 100vw"
+                    rounded="rounded-[18px]"
+                    fit="contain"
+                  />
+                  {asset.caption && <figcaption className="text-sm text-muted">{asset.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+
+          {quote && (
+            <figure className="m-0 flex flex-col gap-[18px] rounded-3xl bg-surface p-8 sm:p-10">
+              <blockquote className="m-0 text-[clamp(22px,2.4vw,28px)] leading-[1.35]">“{quote.quote}”</blockquote>
+              <figcaption className="text-[15px] text-muted">
+                <strong className="font-semibold text-ink">{quote.name}</strong> · {quote.role}, {quote.organization}
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </Container>
+
+      {next && next.slug !== slug && (
+        <Container className="pt-24">
+          <Link
+            href={`${ROUTES.work}/${next.slug}`}
+            className="group flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-7"
+          >
+            <span className="text-sm text-muted">Next case study</span>
+            <span className="text-[clamp(26px,3vw,36px)] tracking-[-0.02em] group-hover:text-accent-text">{next.title} →</span>
+          </Link>
+        </Container>
+      )}
+    </>
+  );
+}

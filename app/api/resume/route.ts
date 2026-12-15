@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
+import { PDFDocument, type PDFFont, rgb, StandardFonts } from "pdf-lib";
 import {
   PROFILE,
   SECTION_TITLES,
   SITE,
-  STATUS_LABELS,
 } from "@/app/constants";
 
 import achievementItems from "@/data/achievements.json";
@@ -80,7 +79,7 @@ function cleanText(text: string): string {
     .replace(/[^\x20-\x7E]/g, "");
 }
 
-function wrapText(text: string, maxWidth: number, font: any, fontSize: number): string[] {
+function wrapText(text: string, maxWidth: number, font: PDFFont, fontSize: number): string[] {
   const words = text.split(" ");
   const lines: string[] = [];
   let currentLine = "";

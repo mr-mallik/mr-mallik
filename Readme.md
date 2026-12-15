@@ -1,26 +1,32 @@
-# Hi there, I'm Gulger Mallik! 👋
+# mrmallik.com
 
-Welcome to my corner of GitHub! I'm passionate about crafting clean, efficient, and scalable software solutions. I enjoy diving into new technologies and collaborating on exciting projects. Here's a glimpse into what I'm all about:
+Personal site of Gulger Mallik: PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode.
 
-## About Me
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS 4. The 2027 design is "Editorial Ink": white, Raleway, cobalt accent.
 
-I'm a software engineer with a knack for problem-solving and a love for coding. Whether it's building web applications, designing algorithms, or debugging tricky issues, I'm always up for a challenge. When I'm not coding, you can find me exploring the great outdoors, indulging in a good book, or experimenting with new recipes in the kitchen.
+## Where content lives
 
-## What I'm Into
+| Content | Source |
+| --- | --- |
+| Writing (`/writing`) | CMS One posts of type `blog` |
+| Work (`/work`) | CMS One posts of type `project`, plus outcome notes in `lib/content.ts` (`PROJECT_NOTES`) |
+| Now strip, recognition, research themes, About timeline | `lib/content.ts` |
+| Publications | `data/publications.json` |
+| Recommendations | `data/testimonials.json` |
+| CV PDF (`/api/resume`) | `data/*.json` |
 
-- **Languages**: Java, Python, JavaScript, PHP
-- **Frameworks**: Laravel, Django, React.js, Next.js
-- **Databases**: SQL, MongoDB
-- **Methodologies**: Agile, Scrum
-- **Interests**: Data visualization, Machine Learning, Software Development
+Pages re-read CMS One every 10 minutes, so publishing a post in CMS One needs no redeploy.
+A new CMS One project appears on `/work` straight away; add an entry to `PROJECT_NOTES` to give it an outcome line, filters and a homepage card title.
 
-## Let's Connect
+## Setup
 
-I'm always on the lookout for exciting collaborations and new opportunities. Whether you want to chat about tech, share project ideas, or grab a virtual coffee, feel free to reach out!
+```bash
+cp .env.example .env.local   # add CMS_ONE_API_URL and CMS_ONE_API_KEY
+npm install
+npm run dev
+```
 
-- **Email**: [gulgermallik@gmail.com](gulgermallik@gmail.com)
-- **LinkedIn**: [linkedin.com/in/mrmallik](https://www.linkedin.com/in/mrmallik)
-- **Website**: [mrmallik.com](https://www.mrmallik.com)
-- **Medium**: [mrmallik.medium.com](https://mrmallik.medium.com)
+## Routes
 
-Looking forward to connecting with you! 😊
+`/`, `/work`, `/work/[slug]`, `/research`, `/writing`, `/writing/[slug]`, `/about`, `/links` (link-in-bio with contact QR code), `/links/contact.vcf`, `/api/resume`.
+Old 2026 URLs (`/projects`, `/blogs`, `/publications`, `/experience`, `/resume`, `/contact`) redirect permanently to their new homes.

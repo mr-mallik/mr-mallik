@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { EXTERNAL_LINKS, PAGE_COPY, PROFILE, SITE } from "@/app/constants";
+import { EXTERNAL_LINKS, PROFILE, SITE } from "@/app/constants";
 
 const CONTACT_PHOTO_PATH = path.join(process.cwd(), "public", "images", "gulger-mallik@1x1.png");
 
@@ -35,7 +35,7 @@ export function buildContactVcard({ compact = false }: VcardOptions = {}): strin
     `N:${escapeText(familyName)};${escapeText(givenName)};;;`,
     `FN:${escapeText(SITE.ownerName)}`,
     `ORG:${escapeText(PROFILE.affiliationName)}`,
-    `TITLE:${escapeText(PAGE_COPY.roleTitle)}`,
+    `TITLE:${escapeText(PROFILE.roleTitle)}`,
     `TEL;TYPE=CELL:${PROFILE.phoneInternational}`,
     `EMAIL;TYPE=INTERNET,HOME,pref:${PROFILE.primaryEmail}`,
     `EMAIL;TYPE=INTERNET,WORK:${PROFILE.workEmail}`,

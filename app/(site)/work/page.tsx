@@ -1,0 +1,109 @@
+import Link from "next/link";
+
+import { ROUTES } from "@/app/constants";
+import { buildCollectionPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
+import { Container, Cover, FilterChip, JsonLd, Kicker, PageIntro } from "@/components/ui";
+import { WORK_FILTERS, type WorkGroup } from "@/lib/content";
+import { getProjects } from "@/lib/work";
+
+export const revalidate = 600;
+
+const DESCRIPTION =
+  "Research prototypes, client systems and the tools that run my own business, each told by what changed because of it.";
+
+export const metadata = createPageMetadata({
+  title: "Work",
+  description: DESCRIPTION,
+  path: ROUTES.work,
+  keywords: ["Gulger Mallik projects", "case studies", "applied AI projects"],
+});
+
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ filter?: string }> }) {
+  const { filter } = await searchParams;
+  const projects = await getProjects();
+  const active = WORK_FILTERS.find((f) => f.id === filter)?.id as WorkGroup | undefined;
+  const shown = active ? projects.filter((p) => p.note.groups.includes(active)) : projects;
+  const featured = !active ? shown.find((p) => p.note.featured) : undefined;
+  const grid = shown.filter((p) => p !== featured);
+
+  return (
+    <>
+      <JsonLd
+        data={sanitizeJsonLd(
+          buildCollectionPageJsonLd({
+            title: "Work",
+            description: DESCRIPTION,
+            path: ROUTES.work,
+            items: projects.map((p) => ({
+              name: p.title,
+              path: `${ROUTES.work}/${p.slug}`,
+              description: p.excerpt,
+              image: p.featuredImage,
+            })),
+          }),
+        )}
+      />
+      <PageIntro
+        eyebrow="Work"
+        title="Things I’ve built, and what changed because of them."
+        lede="Research prototypes, client systems and the tools that run my own business. Each one starts with a decision someone needed to make faster or with more confidence."
+      />
+
+      <Container className="flex flex-wrap gap-2.5 pb-10">
+        <FilterChip href={ROUTES.work} active={!active}>All · {projects.length}</FilterChip>
+        {WORK_FILTERS.map((f) => (
+          <FilterChip key={f.id} href={`${ROUTES.work}?filter=${f.id}`} active={active === f.id}>
+            {f.label}
+          </FilterChip>
+        ))}
+      </Container>
+
+      {featured && (
+        <Container>
+          <Link
+            href={`${ROUTES.work}/${featured.slug}`}
+            className="group flex flex-wrap items-center gap-10 rounded-[28px] bg-surface p-5 sm:p-7"
+          >
+            <Cover
+              src={featured.featuredImage}
+              alt={featured.featuredImageAlt || `${featured.title} screenshot`}
+              sizes="(min-width: 1024px) 620px, 100vw"
+              priority
+              rounded="rounded-[18px]"
+              className="min-w-0 flex-[1_1_480px]"
+            />
+            <div className="flex flex-[1_1_360px] flex-col gap-4 p-2">
+              <Kicker>Featured case study · {featured.note.eyebrow}</Kicker>
+              <h2 className="m-0 text-[clamp(32px,4vw,42px)] leading-[1.05] font-semibold tracking-[-0.02em]">{featured.title}</h2>
+              <p className="m-0 text-[17px] leading-relaxed text-body">{featured.excerpt}</p>
+              {featured.note.outcome && <p className="m-0 text-[28px] text-accent">{featured.note.outcome}</p>}
+              <span className="font-semibold text-accent-text group-hover:underline">Read the case study →</span>
+            </div>
+          </Link>
+        </Container>
+      )}
+
+      <Container className={`grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-14 ${featured ? "pt-18" : ""}`}>
+        {grid.map((project, index) => (
+          <Link key={project.slug} href={`${ROUTES.work}/${project.slug}`} className="group flex flex-col gap-3.5">
+            <Cover
+              src={project.featuredImage}
+              alt={project.featuredImageAlt || `${project.title} screenshot`}
+              ratio="4 / 3"
+              sizes="(min-width: 1024px) 360px, (min-width: 700px) 50vw, 100vw"
+              priority={!featured && index < 2}
+              rounded="rounded-[18px]"
+            />
+            <div className="flex items-center justify-between gap-3">
+              <Kicker>{project.note.eyebrow}</Kicker>
+              {project.note.status && <span className="shrink-0 text-[13px] text-muted">{project.note.status}</span>}
+            </div>
+            <h3 className="m-0 text-[26px] font-semibold tracking-[-0.01em] group-hover:text-accent-text">{project.title}</h3>
+            <p className="m-0 text-[15px] leading-relaxed text-body">{project.excerpt}</p>
+          </Link>
+        ))}
+        {shown.length === 0 && <p className="text-body">No projects in this group yet.</p>}
+      </Container>
+    </>
+  );
+}
