@@ -67,7 +67,7 @@ export default function ResearchPage() {
               <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-2">
                 <h3 className="m-0 text-[clamp(20px,2vw,24px)] leading-[1.3] font-semibold">
                   {pub.doi ? (
-                    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" className="hover:text-muted">
+                    <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noreferrer" className="hover:text-accent-text">
                       {pub.title}
                     </a>
                   ) : (
@@ -108,11 +108,11 @@ export default function ResearchPage() {
               {/* Data in, model, decision: echoing the event's own identity. */}
               <svg viewBox="0 0 360 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
                 {[30, 60, 90, 120, 150].map((y, i) => (
-                  <path key={y} d={`M0 ${y} C 110 ${y}, 140 100, 200 100`} fill="none" stroke="#9aa3af" strokeOpacity={0.25 + i * 0.1} strokeWidth="1.5" />
+                  <path key={y} d={`M0 ${y} C 110 ${y}, 140 100, 200 100`} fill="none" stroke="#afc0ff" strokeOpacity={0.25 + i * 0.1} strokeWidth="1.5" />
                 ))}
-                <circle cx="210" cy="100" r="16" fill="#f3f4f6" />
-                <path d="M226 100 H 340" stroke="#9aa3af" strokeWidth="2.5" />
-                <circle cx="340" cy="100" r="6" fill="#9aa3af" />
+                <circle cx="210" cy="100" r="16" fill="#2348d8" />
+                <path d="M226 100 H 340" stroke="#afc0ff" strokeWidth="2.5" />
+                <circle cx="340" cy="100" r="6" fill="#afc0ff" />
               </svg>
               <DotList items={["data", "model", "decision"]} className="relative font-mono text-sm text-on-dark" />
             </div>

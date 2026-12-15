@@ -179,7 +179,7 @@ export default async function ArticlePage({ params }: Props) {
               <Link key={item.slug} href={`${ROUTES.writing}/${item.slug}`} className="group flex flex-col gap-3">
                 <Cover src={item.featuredImage} alt={item.featuredImageAlt || item.title} sizes="(min-width: 1024px) 360px, 100vw" />
                 {item.tags.length > 0 && <Kicker className="font-bold"><DotList items={item.tags.slice(0, 2).map((t) => t.name)} /></Kicker>}
-                <h3 className="m-0 text-[21px] leading-[1.3] font-bold group-hover:text-muted">{item.title}</h3>
+                <h3 className="m-0 text-[21px] leading-[1.3] font-bold group-hover:text-accent-text">{item.title}</h3>
                 <span className="text-sm text-muted">{formatDate(item.publishedAt)}</span>
               </Link>
             ))}

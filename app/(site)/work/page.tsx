@@ -100,7 +100,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <Kicker><DotList items={project.note.eyebrow} /></Kicker>
               {project.note.status && <span className="shrink-0 text-[13px] text-muted">{project.note.status}</span>}
             </div>
-            <h3 className="m-0 text-[22px] font-semibold md:text-[26px] tracking-[-0.01em] group-hover:text-muted">{project.title}</h3>
+            <h3 className="m-0 text-[22px] font-semibold md:text-[26px] tracking-[-0.01em] group-hover:text-accent-text">{project.title}</h3>
             <p className="m-0 text-[15px] leading-relaxed text-body">{project.excerpt}</p>
           </Link>
         ))}

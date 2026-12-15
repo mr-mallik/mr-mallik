@@ -65,7 +65,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`border-b-2 py-1.5 transition-colors hover:text-muted ${
+              className={`border-b-2 py-1.5 transition-colors hover:text-accent-text ${
                 active ? "border-accent font-semibold" : "border-transparent"
               }`}
             >
@@ -137,7 +137,7 @@ export function SiteHeader() {
                   style={{ transitionDelay: open ? `${120 + index * 50}ms` : "0ms" }}
                   className={`py-2 text-right text-[34px] leading-tight font-semibold tracking-[-0.02em] transition-[opacity,transform,color] duration-300 ${
                     open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
-                  } ${active ? "text-accent" : "text-ink hover:text-muted"}`}
+                  } ${active ? "text-accent" : "text-ink hover:text-accent-text"}`}
                 >
                   {item.label}
                 </Link>

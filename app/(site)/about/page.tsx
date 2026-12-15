@@ -138,7 +138,7 @@ export default function AboutPage() {
               <blockquote className="m-0 text-[18px] leading-normal">“{t.quote}”</blockquote>
               <figcaption className="flex flex-col gap-0.5 text-sm text-muted">
                 {t.linkedin ? (
-                  <a href={t.linkedin} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-muted">
+                  <a href={t.linkedin} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-accent-text">
                     {t.name}
                   </a>
                 ) : (

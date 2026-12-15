@@ -31,7 +31,7 @@ export function SiteFooter() {
             href={PROFILE.linkedInUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full border border-navy-line px-6 py-4 text-base font-medium text-white transition-colors hover:border-on-dark md:px-7 md:py-[18px]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#3a4352] px-6 py-4 text-base font-medium text-white transition-colors hover:border-on-dark md:px-7 md:py-[18px]"
           >
             <Icon name="linkedin" size={20} />
             LinkedIn

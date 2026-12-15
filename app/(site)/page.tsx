@@ -129,7 +129,7 @@ export default async function HomePage() {
         <section id="work" aria-labelledby="work-title" className="scroll-mt-6">
           <div className={`flex flex-wrap items-end justify-between gap-4 ${HEADING_GAP}`}>
             <SectionTitle id="work-title">Selected work</SectionTitle>
-            <Link href={ROUTES.work} className="text-[15px] font-semibold hover:text-muted">
+            <Link href={ROUTES.work} className="text-[15px] font-semibold hover:text-accent-text">
               <IconLabel>All projects</IconLabel>
             </Link>
           </div>
@@ -170,7 +170,7 @@ export default async function HomePage() {
                       rounded="rounded-[14px]"
                     />
                     <Kicker className="tracking-[0.14em]"><DotList items={project.note.eyebrow} /></Kicker>
-                    <h3 className="m-0 text-[21px] font-semibold group-hover:text-muted">
+                    <h3 className="m-0 text-[21px] font-semibold group-hover:text-accent-text">
                       {project.note.cardTitle ?? project.title}
                     </h3>
                   </Link>
