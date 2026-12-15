@@ -1,6 +1,7 @@
 import { PROFILE, ROUTES } from "@/app/constants";
 import { buildScholarlyArticlesJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
-import { Container, JsonLd, Kicker, PageIntro, SectionTitle } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { Container, IconLabel, JsonLd, Kicker, PageIntro, SectionTitle } from "@/components/ui";
 import { EVENTS, PHD, RESEARCH_THEMES } from "@/lib/content";
 import publications from "@/data/publications.json";
 
@@ -52,7 +53,7 @@ export default function ResearchPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionTitle id="publications" className="scroll-mt-8">Publications</SectionTitle>
           <a href={PROFILE.orcidUrl} target="_blank" rel="noreferrer" className="text-[15px] font-semibold text-accent-text hover:underline">
-            ORCID profile →
+            <IconLabel icon="arrowUpRight">ORCID profile</IconLabel>
           </a>
         </div>
         <ol className="m-0 mt-4 list-none border-t border-line p-0">
@@ -76,8 +77,11 @@ export default function ResearchPage() {
                 <span className="text-sm text-muted">{pub.domains.join(" · ")}</span>
                 <details className="group mt-2">
                   <summary className="cursor-pointer list-none text-[15px] font-semibold text-accent-text marker:hidden hover:underline [&::-webkit-details-marker]:hidden">
-                    <span className="group-open:hidden">Abstract →</span>
-                    <span className="hidden group-open:inline">Hide abstract ↑</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="group-open:hidden">Abstract</span>
+                      <span className="hidden group-open:inline">Hide abstract</span>
+                      <Icon name="chevronDown" size={16} className="transition-transform group-open:rotate-180" />
+                    </span>
                   </summary>
                   <p className="m-0 mt-3 max-w-[760px] text-base leading-[1.7] text-body">{pub.abstract}</p>
                 </details>
@@ -101,7 +105,7 @@ export default function ResearchPage() {
               aria-hidden="true"
               className="relative flex aspect-video min-w-0 flex-[1_1_360px] items-end overflow-hidden rounded-2xl bg-navy p-6"
             >
-              {/* Data in → model → decision, echoing the event's own identity. */}
+              {/* Data in, model, decision: echoing the event's own identity. */}
               <svg viewBox="0 0 360 200" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
                 {[30, 60, 90, 120, 150].map((y, i) => (
                   <path key={y} d={`M0 ${y} C 110 ${y}, 140 100, 200 100`} fill="none" stroke="#afc0ff" strokeOpacity={0.25 + i * 0.1} strokeWidth="1.5" />
@@ -110,13 +114,13 @@ export default function ResearchPage() {
                 <path d="M226 100 H 340" stroke="#afc0ff" strokeWidth="2.5" />
                 <circle cx="340" cy="100" r="6" fill="#afc0ff" />
               </svg>
-              <span className="relative font-mono text-sm text-on-dark">data → model → decision</span>
+              <span className="relative font-mono text-sm text-on-dark">data · model · decision</span>
             </div>
             <div className="flex flex-[1_1_420px] flex-col gap-3">
               <Kicker>{event.label}</Kicker>
               <h3 className="m-0 text-[clamp(28px,3vw,34px)] font-semibold tracking-[-0.02em]">{event.title}</h3>
               <p className="m-0 text-base leading-relaxed text-body">{event.body}</p>
-              <span className="font-semibold text-accent-text group-hover:underline">{event.linkLabel} →</span>
+              <span className="font-semibold text-accent-text group-hover:underline"><IconLabel icon="arrowUpRight">{event.linkLabel}</IconLabel></span>
             </div>
           </a>
         ))}

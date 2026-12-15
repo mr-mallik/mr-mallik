@@ -5,7 +5,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { MAILTO_HREF, PROFILE, ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, createPageMetadata, DEFAULT_OG_IMAGE_PATH, sanitizeJsonLd } from "@/app/seo";
 import { Icon, type IconName } from "@/components/icons";
-import { JsonLd } from "@/components/ui";
+import { IconLabel, JsonLd } from "@/components/ui";
 import { buildContactVcard } from "@/lib/vcard";
 
 const DESCRIPTION = `Contact details and links for ${SITE.ownerName}: email, LinkedIn, YouTube and website.`;
@@ -90,7 +90,7 @@ export default function LinksPage() {
         </figure>
 
         <Link href={ROUTES.home} className="mt-10 text-sm font-semibold text-accent-text hover:underline">
-          {PROFILE.websiteLabel} →
+          <IconLabel>{PROFILE.websiteLabel}</IconLabel>
         </Link>
       </div>
     </main>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { PROFILE, ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, sanitizeJsonLd, SITE_DESCRIPTION } from "@/app/seo";
-import { Container, Cover, JsonLd, Kicker } from "@/components/ui";
+import { Container, Cover, IconLabel, JsonLd, Kicker } from "@/components/ui";
 import { NOW, RECOGNITION, ROLES } from "@/lib/content";
 import { findTestimonial, getProjects } from "@/lib/work";
 
@@ -106,7 +106,7 @@ export default async function HomePage() {
                 {...(role.link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                 className="mt-auto pt-2 text-[15px] font-semibold text-accent-text hover:underline"
               >
-                {role.link.label} →
+                <IconLabel icon={role.link.href.startsWith("http") ? "arrowUpRight" : "arrowRight"}>{role.link.label}</IconLabel>
               </Link>
             </article>
           ))}
@@ -118,7 +118,7 @@ export default async function HomePage() {
         <section id="work" aria-labelledby="work-title" className="scroll-mt-6">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 id="work-title" className="m-0 text-[clamp(32px,4vw,52px)] font-semibold tracking-[-0.02em]">Selected work</h2>
-            <Link href={ROUTES.work} className="text-[15px] font-semibold hover:text-accent-text">All projects →</Link>
+            <Link href={ROUTES.work} className="text-[15px] font-semibold hover:text-accent-text"><IconLabel>All projects</IconLabel></Link>
           </div>
 
           {featured ? (
@@ -196,7 +196,7 @@ export default async function HomePage() {
           )}
         </div>
         <Link href={`${ROUTES.about}#recommendations`} className="mt-7 inline-block text-[15px] font-semibold text-accent-text hover:underline">
-          Read all recommendations →
+          <IconLabel>Read all recommendations</IconLabel>
         </Link>
       </Container>
 

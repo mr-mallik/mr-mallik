@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { ROUTES } from "@/app/constants";
 import { buildCollectionPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
-import { Container, Cover, FilterChip, JsonLd, Kicker, PageIntro } from "@/components/ui";
+import { Container, Cover, FilterChip, IconLabel, JsonLd, Kicker, PageIntro } from "@/components/ui";
 import { WORK_FILTERS, type WorkGroup } from "@/lib/content";
 import { getProjects } from "@/lib/work";
 
@@ -77,7 +77,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <h2 className="m-0 text-[clamp(32px,4vw,42px)] leading-[1.05] font-semibold tracking-[-0.02em]">{featured.title}</h2>
               <p className="m-0 text-[17px] leading-relaxed text-body">{featured.excerpt}</p>
               {featured.note.outcome && <p className="m-0 text-[28px] text-accent">{featured.note.outcome}</p>}
-              <span className="font-semibold text-accent-text group-hover:underline">Read the case study →</span>
+              <span className="font-semibold text-accent-text group-hover:underline"><IconLabel>Read the case study</IconLabel></span>
             </div>
           </Link>
         </Container>

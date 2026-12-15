@@ -13,7 +13,7 @@ import {
 } from "@/app/seo";
 import { ArticleAside } from "@/components/article-aside";
 import { RichText } from "@/components/rich-text";
-import { Container, Cover, Eyebrow, JsonLd, Kicker } from "@/components/ui";
+import { Container, Cover, Eyebrow, IconLabel, JsonLd, Kicker } from "@/components/ui";
 import { formatDate, getArticle, listArticles, withHeadingIds, type ArticleSummary } from "@/lib/cms";
 
 export const revalidate = 600;
@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
       <article>
         <Container className="pt-6 sm:pt-10">
           <header className="mx-auto flex max-w-[860px] flex-col items-center gap-[22px] text-center">
-            <Link href={ROUTES.writing} className="text-[15px] text-muted hover:text-ink">← All writing</Link>
+            <Link href={ROUTES.writing} className="text-[15px] text-muted hover:text-ink"><IconLabel icon="arrowLeft" before>All writing</IconLabel></Link>
             {post.tags.length > 0 && (
               <Eyebrow className="font-bold">{post.tags.slice(0, 3).map((t) => t.name).join(" · ")}</Eyebrow>
             )}
@@ -173,7 +173,7 @@ export default async function ArticlePage({ params }: Props) {
         <Container className="pt-24">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-t-2 border-ink pt-8">
             <h2 className="m-0 text-[36px] font-bold tracking-[-0.02em]">Keep reading</h2>
-            <Link href={ROUTES.writing} className="text-[15px] font-semibold text-accent-text hover:underline">All writing →</Link>
+            <Link href={ROUTES.writing} className="text-[15px] font-semibold text-accent-text hover:underline"><IconLabel>All writing</IconLabel></Link>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-8">
             {related.map((item) => (

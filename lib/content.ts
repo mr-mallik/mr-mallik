@@ -79,7 +79,7 @@ export const PROJECT_NOTES: Record<string, ProjectNote> = {
   "llm-for-financial-audit": {
     eyebrow: "Finance · LLM · Django",
     status: "Client project",
-    outcome: "Audit prep: days → hours",
+    outcome: "Audit prep: from days to hours",
     headline: "Audit prep, from days of spreadsheets to hours.",
     cardTitle: "From days of spreadsheets to hours",
     groups: ["ai", "client", "research"],
@@ -88,7 +88,7 @@ export const PROJECT_NOTES: Record<string, ProjectNote> = {
       { label: "Role", value: "Research Technician, University of Huddersfield" },
       { label: "When", value: "Apr – Aug 2024" },
       { label: "Stack", value: "Python · Django · LLM APIs · NLP" },
-      { label: "Outcome", value: "Days of work → hours" },
+      { label: "Outcome", value: "Days of work cut to hours" },
     ],
     testimonial: "Kristian",
     featured: true,
@@ -175,7 +175,7 @@ export const FACTS = [
 
 export const PATH = [
   { when: "2026 –", icon: "degree", title: "PhD in Artificial Intelligence", where: "University of Huddersfield" },
-  { when: "2023 –", icon: "lab", title: "Research roles: R&D Engineer → UKRI Research Assistant → Research Technician", where: "University of Huddersfield" },
+  { when: "2023 –", icon: "lab", title: "Research roles: R&D Engineer, UKRI Research Assistant, Research Technician", where: "University of Huddersfield" },
   { when: "2022 – 23", icon: "degree", title: "MSc Computing, Distinction", where: "University of Huddersfield" },
   { when: "2022", icon: "job", title: "Software Engineer", where: "Trellissoft Inc." },
   { when: "2019 – 22", icon: "job", title: "Software Engineer", where: "Teaminertia Technologies" },

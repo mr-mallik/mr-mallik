@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { Icon, type IconName } from "@/components/icons";
+
 export function Container({ className = "", children }: { className?: string; children: ReactNode }) {
   return <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 ${className}`}>{children}</div>;
 }
@@ -109,6 +111,38 @@ export function Cover({
         </span>
       )}
     </div>
+  );
+}
+
+/** Link text followed (or preceded) by a line icon, in place of a text arrow. */
+export function IconLabel({
+  children,
+  icon = "arrowRight",
+  before = false,
+  size = 16,
+  className = "",
+}: {
+  children: ReactNode;
+  icon?: IconName;
+  before?: boolean;
+  size?: number;
+  className?: string;
+}) {
+  const glyph = (
+    <Icon
+      name={icon}
+      size={size}
+      className={`shrink-0 transition-transform ${
+        before ? "group-hover/il:-translate-x-0.5" : icon === "arrowUpRight" ? "group-hover/il:translate-x-0.5 group-hover/il:-translate-y-0.5" : "group-hover/il:translate-x-0.5"
+      }`}
+    />
+  );
+  return (
+    <span className={`group/il inline-flex items-center gap-1.5 ${className}`}>
+      {before && glyph}
+      {children}
+      {!before && glyph}
+    </span>
   );
 }
 

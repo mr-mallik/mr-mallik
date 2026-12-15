@@ -23,6 +23,9 @@ const PATHS: Record<string, ReactNode> = {
   mail: (<><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="3 7 12 13 21 7" /></>),
   briefcase: (<><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></>),
   youtube: (<><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><polygon points="10 9 15 12 10 15" /></>),
+  arrowRight: (<><line x1="4" y1="12" x2="20" y2="12" /><polyline points="14 6 20 12 14 18" /></>),
+  arrowLeft: (<><line x1="20" y1="12" x2="4" y2="12" /><polyline points="10 6 4 12 10 18" /></>),
+  chevronDown: (<polyline points="6 9 12 15 18 9" />),
   arrowUpRight: (<><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></>),
 };
 

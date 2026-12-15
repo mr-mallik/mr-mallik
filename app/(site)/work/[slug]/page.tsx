@@ -10,7 +10,7 @@ import {
   sanitizeJsonLd,
 } from "@/app/seo";
 import { RichText } from "@/components/rich-text";
-import { Container, Cover, Eyebrow, JsonLd } from "@/components/ui";
+import { Container, Cover, Eyebrow, IconLabel, JsonLd } from "@/components/ui";
 import { formatDate, getArticle, getArticleAssets, withHeadingIds } from "@/lib/cms";
 import { PROJECT_NOTES } from "@/lib/content";
 import { findTestimonial, getProjects } from "@/lib/work";
@@ -101,7 +101,7 @@ export default async function CaseStudyPage({ params }: Props) {
       />
 
       <Container className="pt-6">
-        <Link href={ROUTES.work} className="text-[15px] text-muted hover:text-ink">← All work</Link>
+        <Link href={ROUTES.work} className="text-[15px] text-muted hover:text-ink"><IconLabel icon="arrowLeft" before>All work</IconLabel></Link>
       </Container>
 
       <Container className="flex flex-col gap-5 pt-12 pb-12">
@@ -141,7 +141,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   rel="noreferrer"
                   className="font-semibold text-accent-text hover:underline"
                 >
-                  {link.label || LINK_LABELS[link.type] || "Visit"} →
+                  <IconLabel icon="arrowUpRight">{link.label || LINK_LABELS[link.type] || "Visit"}</IconLabel>
                 </a>
               ))}
             </div>
@@ -187,7 +187,7 @@ export default async function CaseStudyPage({ params }: Props) {
             className="group flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-7"
           >
             <span className="text-sm text-muted">Next case study</span>
-            <span className="text-[clamp(26px,3vw,36px)] tracking-[-0.02em] group-hover:text-accent-text">{next.title} →</span>
+            <span className="text-[clamp(26px,3vw,36px)] tracking-[-0.02em] group-hover:text-accent-text"><IconLabel size={30} className="gap-3">{next.title}</IconLabel></span>
           </Link>
         </Container>
       )}
