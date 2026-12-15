@@ -2,8 +2,12 @@
 
 import { useEffect, useRef, type PointerEvent, type ReactNode } from "react";
 
-/** Resting strap length in px, from the hook to the card's clip. */
-const STRAP = 56;
+/** Resting cord length in px, from the reel to the card's clip. */
+const STRAP = 40;
+/** Height of the badge reel; the cord leaves it at its bottom edge. */
+const REEL = 64;
+/** The cord starts this far inside the reel's exit, so no gap shows. */
+const TUCK = 6;
 /** Spring pull back to rest, and how quickly the bounce dies away. */
 const STIFFNESS = 60;
 const DAMPING = 7;
@@ -32,6 +36,7 @@ type Motion = {
  */
 export function Lanyard({ children }: { children: ReactNode }) {
   const strapRef = useRef<HTMLDivElement>(null);
+  const reelRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const motion = useRef<Motion>({
     x: 0,
@@ -50,13 +55,17 @@ export function Lanyard({ children }: { children: ReactNode }) {
 
   function paint() {
     const m = motion.current;
-    const length = Math.hypot(m.x, STRAP + m.y);
-    const angle = Math.atan2(m.x, STRAP + m.y);
+    const length = Math.hypot(m.x, STRAP + TUCK + m.y);
+    const angle = Math.atan2(m.x, STRAP + TUCK + m.y);
     // A little extra tilt from sideways speed makes the card feel like it has weight.
     const tilt = Math.max(-0.35, Math.min(0.35, -m.vx * 0.00012));
     if (strapRef.current) {
       strapRef.current.style.height = `${length}px`;
       strapRef.current.style.transform = `rotate(${-angle}rad)`;
+    }
+    if (reelRef.current) {
+      // The reel swivels a little towards the card, as a real one does on its clip.
+      reelRef.current.style.transform = `rotate(${-angle * 0.35}rad)`;
     }
     if (cardRef.current) {
       cardRef.current.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${-angle + tilt}rad)`;
@@ -146,13 +155,16 @@ export function Lanyard({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="lanyard-in relative z-20 w-[300px] max-w-full" style={{ paddingTop: STRAP }}>
+    <div className="lanyard-in relative z-20 w-[300px] max-w-full" style={{ paddingTop: REEL + STRAP }}>
       <div
         ref={strapRef}
         aria-hidden="true"
-        className="absolute top-0 left-1/2 -ml-3.5 w-7 origin-top border-x-2 border-dashed border-accent bg-navy"
-        style={{ height: STRAP }}
+        className="absolute left-1/2 -ml-[1.5px] w-[3px] origin-top rounded-full bg-navy"
+        style={{ top: REEL - TUCK, height: STRAP + TUCK }}
       />
+      <div ref={reelRef} aria-hidden="true" className="absolute top-0 left-1/2 z-10 -ml-[26px] origin-[26px_8px]">
+        <BadgeReel />
+      </div>
       <div
         ref={cardRef}
         title="Grab the card and give it a throw"
@@ -166,5 +178,35 @@ export function Lanyard({ children }: { children: ReactNode }) {
         {children}
       </div>
     </div>
+  );
+}
+
+/** A retractable badge reel: a belt clip on top and a round body the cord pulls out of. */
+function BadgeReel() {
+  return (
+    <svg width="52" height="64" viewBox="0 0 52 64" fill="none">
+      <defs>
+        <linearGradient id="reel-body" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#1f2a4d" />
+          <stop offset="1" stopColor="#0c1633" />
+        </linearGradient>
+        <linearGradient id="reel-metal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#eef1f5" />
+          <stop offset="1" stopColor="#98a0ac" />
+        </linearGradient>
+      </defs>
+      {/* Belt clip, sitting behind the body. */}
+      <rect x="17" y="0" width="18" height="22" rx="4" fill="url(#reel-metal)" />
+      <rect x="21" y="4" width="10" height="3" rx="1.5" fill="#c7cdd6" />
+      {/* Body. */}
+      <circle cx="26" cy="36" r="23" fill="url(#reel-body)" />
+      <circle cx="26" cy="36" r="23" stroke="#2348d8" strokeWidth="2" />
+      <circle cx="26" cy="36" r="16" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="1.5" />
+      {/* Centre cap with a soft highlight. */}
+      <circle cx="26" cy="36" r="9" fill="url(#reel-metal)" />
+      <circle cx="23.5" cy="33.5" r="3" fill="#ffffff" fillOpacity="0.55" />
+      {/* Cord exit at the bottom. */}
+      <rect x="21" y="55" width="10" height="7" rx="3" fill="#0c1633" stroke="#2348d8" strokeWidth="1.5" />
+    </svg>
   );
 }
