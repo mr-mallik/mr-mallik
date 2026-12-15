@@ -57,24 +57,8 @@
   }
 }
 
-/* Hero ID card drops in on a lanyard and settles. */
-@keyframes lanyard-drop {
-  0% { transform: translateY(-110%) rotate(-5deg); opacity: 0; }
-  45% { opacity: 1; }
-  60% { transform: translateY(0) rotate(3deg); }
-  78% { transform: translateY(0) rotate(-1.5deg); }
-  90% { transform: translateY(0) rotate(0.6deg); }
-  100% { transform: translateY(0) rotate(0); }
-}
-
-.lanyard {
-  transform-origin: 50% 0;
-  animation: lanyard-drop 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .lanyard { animation: none; }
 }
 
 /* Case-study headings are numbered 01, 02, 03. */

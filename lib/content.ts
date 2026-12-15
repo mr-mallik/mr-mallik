@@ -12,7 +12,7 @@ export type NowItem = { when: string; lead?: string; strong: string; tail?: stri
 
 /** Newest first. The first item is labelled "Now". */
 export const NOW: NowItem[] = [
-  { when: "Dec 2026", lead: "Part of the team behind", strong: "From Data to Decisions", tail: ", which welcomed 67 attendees from 15 organisations." },
+  { when: "Dec 2026", lead: "Helped organise and presented at", strong: "From Data to Decisions", tail: ", with 67 attendees from 15 organisations." },
   { when: "Nov 2026", lead: "Won", strong: "1st place at HudHackHer 2026", tail: " with Ripple." },
   { when: "Oct 2026", lead: "Started a", strong: "PhD in explainable hybrid AI", tail: "." },
   { when: "Oct 2026", lead: "Appointed", strong: "Postgraduate Researcher Rep", tail: "." },
@@ -31,7 +31,7 @@ export const ROLES = [
   },
   {
     title: "Lead",
-    body: "I’m the Postgraduate Researcher Rep, I sit on the Student Advisory Council and the SCE Research Ethics Committee, and I run events that connect research with industry.",
+    body: "I’m the Postgraduate Researcher Rep, I sit on the Student Advisory Council and the SCE Health and Safety Committee, and I help run events that connect research with industry.",
     link: { label: "Hall of Fame", href: "/hall-of-fame" },
   },
 ] as const;
@@ -42,13 +42,45 @@ export type Recognition = {
   /** What the page shows. */
   when: string;
   icon: IconName;
-  category: "Award" | "Appointed role" | "Committee" | "Funding" | "Academic";
+  category: "Award" | "Talk" | "Event" | "Appointed role" | "Committee" | "Funding" | "Academic";
   title: string;
   detail: string;
+  /** Optional link to more about it. */
+  href?: string;
+  linkLabel?: string;
 };
 
 /** The Hall of Fame. The home page shows the newest few. */
 export const RECOGNITION: Recognition[] = ([
+  {
+    date: "2026-12",
+    when: "10 Dec 2026",
+    icon: "people",
+    category: "Event",
+    title: "Organised and presented at From Data to Decisions",
+    detail:
+      "I built the event website, helped organise, coordinate and run this trustworthy AI conference, and presented a live demo of PAIR, our property asset and retrofit platform. It welcomed 67 attendees from 15 organisations.",
+    href: "https://www.fromdatatodecisions.co.uk/first-edition",
+    linkLabel: "See the first edition",
+  },
+  {
+    date: "2026-09",
+    when: "2026",
+    icon: "mic",
+    category: "Talk",
+    title: "Presented my work at AI-Ready Yorkshire",
+    detail: "I presented my research at AI-Ready Yorkshire, the University of Huddersfield programme that helps businesses in Yorkshire and the Humber put AI to work.",
+    href: "https://research.hud.ac.uk/institutes-centres/cais/ai-ready-yorkshire/",
+    linkLabel: "About AI-Ready Yorkshire",
+  },
+  {
+    date: "2026-08",
+    when: "2026",
+    icon: "shield",
+    category: "Committee",
+    title: "SCE Health and Safety Committee",
+    detail: "Member of the School of Computing and Engineering’s Health and Safety Committee.",
+  },
   {
     date: "2026-11",
     when: "Nov 2026",
@@ -71,7 +103,7 @@ export const RECOGNITION: Recognition[] = ([
     icon: "shield",
     category: "Committee",
     title: "SCE Research Ethics Committee",
-    detail: "General member of the School of Computing and Engineering’s research ethics committee.",
+    detail: "I served as a general member of the School of Computing and Engineering’s Research Ethics Committee.",
   },
   {
     date: "2024-10",
@@ -223,7 +255,7 @@ export const EVENTS = [
   {
     label: ["Showcase", "10 Dec 2026"],
     title: "From Data to Decisions",
-    body: "A trustworthy AI showcase at the University of Huddersfield. It presented live decision-support platforms from housing and energy to 67 attendees from 15 organisations.",
+    body: "A trustworthy AI conference and research showcase at the University of Huddersfield, with 67 attendees from 15 organisations. I built the website, helped organise and run the day, and presented a live demo of PAIR, our property asset and retrofit platform.",
     href: "https://fromdatatodecisions.co.uk",
     linkLabel: "fromdatatodecisions.co.uk",
   },
@@ -232,24 +264,55 @@ export const EVENTS = [
 // ─── About ────────────────────────────────────────────────────────────────────
 
 export const FACTS = [
-  { icon: "code", value: "7", label: "years building software", detail: "At Teaminertia, Trellissoft, the University of Huddersfield and Cosmokode." },
-  { icon: "paper", value: "3", label: "research papers", detail: "Two are under review and one is in preparation." },
-  { icon: "globe", value: "5", label: "languages spoken", detail: "English, Hindi, Bengali, Konkani and Marathi." },
-  { icon: "award", value: "2", label: "degrees with Distinction", detail: "A BCA from St. Xavier’s and an MSc in Computing from Huddersfield." },
+  { value: "7", label: "years building software", detail: "At Teaminertia, Trellissoft, the University of Huddersfield and Cosmokode." },
+  { value: "3", label: "research papers", detail: "Two are under review and one is in preparation." },
+  { value: "5", label: "languages spoken", detail: "English, Hindi, Bengali, Konkani and Marathi." },
+  { value: "2", label: "degrees with Distinction", detail: "A BCA from St. Xavier’s and an MSc in Computing from Huddersfield." },
 ] as const;
 
-export const PATH = [
-  { when: "2026 to now", icon: "degree", title: "PhD in Artificial Intelligence", where: "University of Huddersfield" },
-  { when: "2023 to now", icon: "lab", title: "Research roles: R&D Engineer, UKRI Research Assistant, Research Technician", where: "University of Huddersfield" },
-  { when: "2022 to 2023", icon: "degree", title: "MSc Computing, Distinction", where: "University of Huddersfield" },
-  { when: "2022", icon: "job", title: "Software Engineer", where: "Trellissoft Inc." },
-  { when: "2019 to 2022", icon: "job", title: "Software Engineer", where: "Teaminertia Technologies" },
-  { when: "2016 to 2019", icon: "degree", title: "BCA, Distinction", where: "St. Xavier’s College, Goa" },
-] as const;
+export type PathStep = { icon: IconName; title: string; when: string; where: string };
+
+/** Education and roles, grouped by the year each one started, newest first. */
+export const PATH: Array<{ year: string; steps: PathStep[] }> = [
+  {
+    year: "2026",
+    steps: [
+      { icon: "degree", title: "PhD in Artificial Intelligence", when: "Oct 2026 to now", where: "University of Huddersfield" },
+      { icon: "lab", title: "Research Technician in Applied AI", when: "Mar 2026 to now", where: "University of Huddersfield" },
+    ],
+  },
+  {
+    year: "2024",
+    steps: [
+      { icon: "lab", title: "Research Assistant in Applied AI (UKRI)", when: "Oct 2024 to Oct 2025", where: "University of Huddersfield" },
+      { icon: "lab", title: "Research Technician", when: "Apr 2024 to Aug 2024", where: "University of Huddersfield" },
+    ],
+  },
+  {
+    year: "2023",
+    steps: [{ icon: "lab", title: "Research and Development Engineer", when: "Oct 2023 to Apr 2024", where: "University of Huddersfield" }],
+  },
+  {
+    year: "2022",
+    steps: [
+      { icon: "degree", title: "MSc Computing with Distinction", when: "2022 to 2023", where: "University of Huddersfield" },
+      { icon: "job", title: "Software Engineer", when: "Mar 2022 to Aug 2022", where: "Trellissoft Inc., Goa" },
+    ],
+  },
+  {
+    year: "2019",
+    steps: [{ icon: "job", title: "Software Engineer", when: "May 2019 to Mar 2022", where: "Teaminertia Technologies, Goa" }],
+  },
+  {
+    year: "2016",
+    steps: [{ icon: "degree", title: "BCA with Distinction", when: "2016 to 2019", where: "St. Xavier’s College, Goa" }],
+  },
+];
 
 export const BEYOND = [
   { icon: "people", title: "Student voice", body: "I’m the appointed Postgraduate Researcher Rep and I sit on the Student Advisory Council." },
-  { icon: "shield", title: "Research ethics", body: "I’m a general member of the SCE Research Ethics Committee." },
+  { icon: "shield", title: "Health and safety", body: "I’m a member of the Health and Safety Committee for the School of Computing and Engineering." },
   { icon: "trophy", title: "Hackathons", body: "My team won 1st place at HudHackHer 2026 with Ripple." },
+  { icon: "compass", title: "Travel", body: "I love travelling and seeing new places." },
   { icon: "dumbbell", title: "Fitness", body: "Training is how I reset between research and building." },
 ] as const;

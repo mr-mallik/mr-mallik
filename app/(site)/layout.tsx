@@ -11,7 +11,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main">{children}</main>
+      <main id="main" className="overflow-x-clip">{children}</main>
       <SiteFooter />
     </>
   );

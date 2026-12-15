@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PROFILE, ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, sanitizeJsonLd, SITE_DESCRIPTION } from "@/app/seo";
 import { Icon } from "@/components/icons";
+import { Lanyard } from "@/components/lanyard";
 import { Container, Cover, DotList, HEADING_GAP, IconLabel, JsonLd, Kicker, SECTION_GAP, SectionTitle } from "@/components/ui";
 import { NOW, RECOGNITION, ROLES } from "@/lib/content";
 import { findTestimonial, getProjects } from "@/lib/work";
@@ -29,7 +30,7 @@ export default async function HomePage() {
       />
 
       {/* Hero: copy and both buttons sit above the fold at every size. */}
-      <Container className="grid items-start gap-12 overflow-x-clip pt-8 pb-16 md:pt-12 md:pb-24 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
+      <Container className="grid items-start gap-12 pt-8 pb-16 md:pt-12 md:pb-24 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
         <div className="flex min-w-0 flex-col gap-6">
           <DotList
             items={["PhD researcher", "Founder", "Engineer"]}
@@ -59,9 +60,7 @@ export default async function HomePage() {
         </div>
 
         <div className="flex justify-center">
-          <div className="lanyard flex w-[300px] max-w-full flex-col items-center">
-            <div aria-hidden="true" className="h-14 w-7 border-x-2 border-dashed border-accent bg-navy" />
-            <div aria-hidden="true" className="relative z-10 -mt-1 -mb-2.5 h-7 w-10 rounded-[8px_8px_14px_14px] border-4 border-[#98a0ac]" />
+          <Lanyard>
             <div className="flex w-full flex-col gap-4 rounded-[22px] bg-white px-4 pt-4 pb-5 shadow-[0_24px_50px_rgba(14,17,22,0.14)]">
               <div aria-hidden="true" className="h-2 w-14 self-center rounded-full bg-line" />
               <Image
@@ -71,6 +70,7 @@ export default async function HomePage() {
                 height={536}
                 priority
                 sizes="268px"
+                draggable={false}
                 className="aspect-square w-full object-cover object-[50%_25%] mix-blend-multiply"
               />
               <div className="flex flex-col gap-1 px-1">
@@ -81,7 +81,7 @@ export default async function HomePage() {
               </div>
               <div aria-hidden="true" className="h-1.5 rounded-full bg-accent" />
             </div>
-          </div>
+          </Lanyard>
         </div>
       </Container>
 

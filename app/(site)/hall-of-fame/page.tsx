@@ -1,11 +1,11 @@
 import { ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
 import { Icon } from "@/components/icons";
-import { Container, DotList, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
+import { Container, DotList, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
 import { RECOGNITION, type Recognition } from "@/lib/content";
 
 const DESCRIPTION =
-  "Awards, appointed roles, committees, research funding and academic results from Gulger Mallik’s work in AI research and software.";
+  "Awards, talks, events, appointed roles, committees, research funding and academic results from Gulger Mallik’s work in AI research and software.";
 
 export const metadata = createPageMetadata({
   title: "Hall of Fame",
@@ -27,6 +27,7 @@ function byYear(items: Recognition[]) {
 export default function HallOfFamePage() {
   const awards = RECOGNITION.filter((r) => r.category === "Award").length;
   const roles = RECOGNITION.filter((r) => r.category === "Appointed role" || r.category === "Committee").length;
+  const talks = RECOGNITION.filter((r) => r.category === "Talk" || r.category === "Event").length;
 
   return (
     <>
@@ -38,14 +39,14 @@ export default function HallOfFamePage() {
       <PageIntro
         eyebrow="Hall of Fame"
         title="The moments I’m proudest of."
-        lede="Awards, appointed roles, committees, funding and academic results, newest first. Each one came from work with people I’m grateful to."
+        lede="Awards, talks, events, appointed roles, committees, funding and academic results, newest first. Each one came from work with people I’m grateful to."
       />
 
       <Container>
         <dl className="m-0 grid grid-cols-3 gap-4 border-y border-line py-6 md:gap-8 md:py-8">
           {[
-            { value: RECOGNITION.length, label: "entries" },
             { value: awards, label: awards === 1 ? "award" : "awards" },
+            { value: talks, label: talks === 1 ? "talk or event" : "talks and events" },
             { value: roles, label: "roles and committees" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col gap-1">
@@ -74,6 +75,16 @@ export default function HallOfFamePage() {
                 </Kicker>
                 <h3 className="m-0 text-xl leading-snug font-semibold">{item.title}</h3>
                 <p className="m-0 text-[15px] leading-relaxed text-body">{item.detail}</p>
+                {item.href && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-auto pt-1 text-[15px] font-semibold text-accent-text hover:underline"
+                  >
+                    <IconLabel icon="arrowUpRight">{item.linkLabel ?? "Learn more"}</IconLabel>
+                  </a>
+                )}
               </li>
             ))}
           </ol>

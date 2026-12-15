@@ -79,11 +79,8 @@ export default function AboutPage() {
       <Container className={SECTION_GAP}>
         <div className="grid grid-cols-2 gap-x-5 gap-y-8 border-t-2 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-x-10 md:gap-y-12 border-ink">
           {FACTS.map((fact) => (
-            <div key={fact.label} className="flex flex-col gap-2.5 pt-8">
-              <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent-tint text-accent">
-                <Icon name={fact.icon} size={22} />
-              </span>
-              <span className="mt-2 text-[clamp(64px,8vw,120px)] leading-[0.9] font-semibold tracking-[-0.04em] text-accent">{fact.value}</span>
+            <div key={fact.label} className="flex flex-col gap-2 pt-8">
+              <span className="text-[clamp(64px,8vw,120px)] leading-[0.9] font-semibold tracking-[-0.04em] text-accent">{fact.value}</span>
               <span className="mt-3 text-lg font-semibold">{fact.label}</span>
               <span className="text-sm leading-normal text-muted">{fact.detail}</span>
             </div>
@@ -98,14 +95,20 @@ export default function AboutPage() {
           <p className="m-0 text-base leading-relaxed text-muted">Education and roles, newest first.</p>
         </div>
         <ol className="m-0 flex-[999_1_560px] list-none border-t border-line p-0">
-          {PATH.map((step) => (
-            <li key={`${step.when}-${step.title}`} className="flex flex-wrap gap-x-8 gap-y-2 border-b border-line py-[22px]">
-              <span className="flex-[0_0_110px] pt-0.5 text-sm text-muted">{step.when}</span>
-              <span className="flex flex-[1_1_360px] items-start gap-3.5 text-[17px]">
-                <Icon name={step.icon} className="mt-0.5 shrink-0 text-accent" />
-                <strong className="font-semibold">{step.title}</strong>
-              </span>
-              <span className="flex-[0_1_260px] text-[15px] text-muted">{step.where}</span>
+          {PATH.map((group) => (
+            <li key={group.year} className="grid gap-4 border-b border-line py-6 sm:grid-cols-[80px_minmax(0,1fr)] sm:gap-8">
+              <span className="text-xl font-semibold tracking-[-0.01em] sm:pt-px">{group.year}</span>
+              <ul className="m-0 flex list-none flex-col gap-5 p-0">
+                {group.steps.map((step) => (
+                  <li key={`${step.when}-${step.title}`} className="flex items-start gap-3.5">
+                    <Icon name={step.icon} className="mt-0.5 shrink-0 text-accent" />
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <strong className="text-[17px] font-semibold">{step.title}</strong>
+                      <DotList items={[step.when, step.where]} className="text-[15px] text-muted" />
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>

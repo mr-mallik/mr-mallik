@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons";
 import { EXTERNAL_LINKS, MAILTO_HREF, PROFILE, ROUTES, SITE } from "@/app/constants";
 
 const FOOTER_LINKS = [
@@ -21,16 +22,18 @@ export function SiteFooter() {
         <div className="flex flex-wrap gap-3.5">
           <a
             href={MAILTO_HREF}
-            className="rounded-full bg-on-dark px-6 py-4 md:px-7 md:py-[18px] text-base font-semibold text-ink transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2.5 rounded-full bg-on-dark px-6 py-4 text-base font-semibold text-ink transition-opacity hover:opacity-90 md:px-7 md:py-[18px]"
           >
+            <Icon name="mail" size={20} />
             {PROFILE.primaryEmail}
           </a>
           <a
             href={PROFILE.linkedInUrl}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-[#3a4352] px-6 py-4 md:px-7 md:py-[18px] text-base font-medium text-white transition-colors hover:border-on-dark"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#3a4352] px-6 py-4 text-base font-medium text-white transition-colors hover:border-on-dark md:px-7 md:py-[18px]"
           >
+            <Icon name="linkedin" size={20} />
             LinkedIn
           </a>
         </div>
