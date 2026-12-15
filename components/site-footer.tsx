@@ -25,12 +25,6 @@ export function SiteFooter() {
 
   return (
     <footer id="contact" className="relative mt-16 scroll-mt-4 overflow-hidden bg-navy text-white md:mt-24">
-      <span
-        aria-hidden="true"
-        className={`${signature.className} pointer-events-none absolute right-[-6%] bottom-[34%] -rotate-[12deg] text-[clamp(110px,22vw,320px)] leading-none whitespace-nowrap text-on-dark/15 select-none md:right-[2%] md:bottom-[22%]`}
-      >
-        mrmallik
-      </span>
       <div className="relative mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pt-16 pb-24 sm:px-8 md:pt-24 md:pb-28">
         <h2 className="max-w-[900px] text-[clamp(40px,6vw,88px)] leading-none font-semibold tracking-[-0.03em]">
           Have a decision worth getting right?
@@ -53,6 +47,12 @@ export function SiteFooter() {
             LinkedIn
           </a>
         </div>
+        <span
+          aria-hidden="true"
+          className={`${signature.className} pointer-events-none -mt-4 self-end text-[clamp(56px,7vw,96px)] leading-none whitespace-nowrap text-on-dark/50 select-none -rotate-[8deg] md:absolute md:top-[40%] md:right-8 md:mt-0`}
+        >
+          mrmallik
+        </span>
         <div className="mt-8 flex flex-wrap justify-between gap-4 md:mt-14 border-t border-navy-line pt-6 text-sm text-on-dark-muted">
           <span>
             © {year} {SITE.ownerName}
