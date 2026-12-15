@@ -12,7 +12,7 @@ import { findTestimonial, getProjects } from "@/lib/work";
 export const revalidate = 600;
 
 /** How many Hall of Fame entries the home page shows. */
-const LATEST_RECOGNITION = 3;
+const LATEST_RECOGNITION = 5;
 
 export default async function HomePage() {
   const projects = await getProjects();

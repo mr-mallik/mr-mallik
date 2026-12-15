@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 import { ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
 import { Icon } from "@/components/icons";
-import { Container, DotList, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
+import { Container, Cover, DotList, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
 import { RECOGNITION, type Recognition } from "@/lib/content";
 
 const DESCRIPTION =
@@ -67,24 +69,39 @@ export default function HallOfFamePage() {
           <ol className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-5 p-0 md:gap-6">
             {items.map((item) => (
               <li key={item.title} className="flex flex-col gap-3 rounded-[20px] bg-surface p-6 md:p-8">
-                <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent-tint text-accent">
-                  <Icon name={item.icon} size={22} />
-                </span>
+                {item.image ? (
+                  <Cover
+                    src={item.image}
+                    alt={item.imageAlt ?? item.title}
+                    sizes="(min-width: 1024px) 420px, 100vw"
+                    rounded="rounded-[14px]"
+                    className="mb-2"
+                  />
+                ) : (
+                  <span className="flex size-12 items-center justify-center rounded-[14px] bg-accent-tint text-accent">
+                    <Icon name={item.icon} size={22} />
+                  </span>
+                )}
                 <Kicker className="mt-1">
                   <DotList items={[item.category, item.when]} />
                 </Kicker>
                 <h3 className="m-0 text-xl leading-snug font-semibold">{item.title}</h3>
                 <p className="m-0 text-[15px] leading-relaxed text-body">{item.detail}</p>
-                {item.href && (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-auto pt-1 text-[15px] font-semibold text-accent-text hover:underline"
-                  >
-                    <IconLabel icon="arrowUpRight">{item.linkLabel ?? "Learn more"}</IconLabel>
-                  </a>
-                )}
+                {item.href &&
+                  (item.href.startsWith("/") ? (
+                    <Link href={item.href} className="mt-auto pt-1 text-[15px] font-semibold text-accent-text hover:underline">
+                      <IconLabel>{item.linkLabel ?? "Learn more"}</IconLabel>
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-auto pt-1 text-[15px] font-semibold text-accent-text hover:underline"
+                    >
+                      <IconLabel icon="arrowUpRight">{item.linkLabel ?? "Learn more"}</IconLabel>
+                    </a>
+                  ))}
               </li>
             ))}
           </ol>

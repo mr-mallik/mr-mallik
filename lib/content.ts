@@ -48,6 +48,9 @@ export type Recognition = {
   /** Optional link to more about it. */
   href?: string;
   linkLabel?: string;
+  /** Optional photo shown on the Hall of Fame card. */
+  image?: string;
+  imageAlt?: string;
 };
 
 /** The Hall of Fame. The home page shows the newest few. */
@@ -64,6 +67,20 @@ export const RECOGNITION: Recognition[] = ([
     linkLabel: "See the first edition",
   },
   {
+    date: "2026-09-03",
+    when: "3 Sep 2026",
+    icon: "mic",
+    category: "Talk",
+    title: "Live demo at the AI Innovation Showcase, ICMIAM 2026",
+    detail:
+      "As Research Assistant and Platform Developer, I gave a live demonstration of PAIR, the AI-enabled decision support platform we co-created with Together Housing Group.",
+    href: "/writing/success-isnt-a-destination-its-every-day-you-choose-not-to-give-up",
+    linkLabel: "Read the story",
+    image:
+      "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1793478939/cmsone/69c27846dac54dbd5bafd57e/982b9529-257a-48bd-80b0-7bac4480b616.jpg",
+    imageAlt: "Gulger Mallik presenting PAIR at the AI Innovation Showcase, ICMIAM 2026",
+  },
+  {
     date: "2026-09",
     when: "Sep 2026",
     icon: "mic",
@@ -72,6 +89,9 @@ export const RECOGNITION: Recognition[] = ([
     detail: "I presented my research at AI-Ready Yorkshire, the University of Huddersfield programme that helps businesses in Yorkshire and the Humber put AI to work.",
     href: "https://research.hud.ac.uk/institutes-centres/cais/ai-ready-yorkshire/",
     linkLabel: "About AI-Ready Yorkshire",
+    image:
+      "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1793478885/cmsone/69c27846dac54dbd5bafd57e/af4d9851-400b-4fda-ab42-e8b694df0090.png",
+    imageAlt: "Gulger Mallik speaking at AI-Ready Yorkshire",
   },
   {
     date: "2026-08",
@@ -183,13 +203,13 @@ export type ProjectNote = {
 export const PROJECT_NOTES: Record<string, ProjectNote> = {
   "llm-for-financial-audit": {
     eyebrow: ["Finance", "LLM", "Django"],
-    status: "Client project",
+    status: "University project",
     outcome: "Audit prep: from days to hours",
     headline: "Audit prep, from days of spreadsheets to hours.",
     cardTitle: "From days of spreadsheets to hours",
-    groups: ["ai", "client", "research"],
+    groups: ["ai", "research"],
     facts: [
-      { label: "Client", value: "Crowther Accountants" },
+      { label: "Partner", value: "Crowther Accountants (now BK Plus)" },
       { label: "Role", value: "Research Technician, University of Huddersfield" },
       { label: "When", value: "Apr to Aug 2024" },
       { label: "Stack", value: "Python, Django, LLM APIs and NLP" },
@@ -236,6 +256,26 @@ export const PROJECT_NOTES: Record<string, ProjectNote> = {
     eyebrow: ["PHP", "Business"],
     status: "Client project",
     groups: ["client"],
+  },
+  "sabe-ltd": {
+    eyebrow: ["OpenCart", "E-commerce"],
+    status: "Client project",
+    cardTitle: "Keeping a 50-year-old supplier’s shop running",
+    groups: ["client"],
+    facts: [
+      { label: "Client", value: "Shop & Bakery Equipment Ltd (SABE)" },
+      { label: "Work", value: "Legacy OpenCart updates and custom add-on modules" },
+      { label: "Stack", value: "OpenCart and PHP" },
+    ],
+  },
+  musclemindstories: {
+    eyebrow: ["Web design", "Cosmokode"],
+    status: "Client project",
+    groups: ["client"],
+    facts: [
+      { label: "Client", value: "MuscleMindStories, Goa" },
+      { label: "Work", value: "Website design and build by Cosmokode" },
+    ],
   },
   "blue-ocean-strategy": {
     eyebrow: ["Next.js", "Learning"],
