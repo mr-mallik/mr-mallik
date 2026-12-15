@@ -1,4 +1,4 @@
-import { Ms_Madi } from "next/font/google";
+import localFont from "next/font/local";
 
 import { Icon } from "@/components/icons";
 import { EXTERNAL_LINKS, MAILTO_HREF, PROFILE, ROUTES, SITE } from "@/app/constants";
@@ -12,12 +12,16 @@ const FOOTER_LINKS = [
 ];
 
 /**
- * Signature script for the "signed" mark behind the call to action. Ms Madi is
- * a free stand-in for Brittany Signature; to use Brittany, swap this for
- * next/font/local pointing at a licensed font file. Not preloaded, since it
- * only appears at the bottom of the page.
+ * Brittany Signature by Creatype Studio, for the "signed" mark beside the call
+ * to action. Its free licence covers personal use only; commercial use needs
+ * a licence from https://creatypestudio.co/brittany-font. Not preloaded, since
+ * it only appears at the bottom of the page.
  */
-const signature = Ms_Madi({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
+const signature = localFont({
+  src: "../app/fonts/BrittanySignature.ttf",
+  display: "swap",
+  preload: false,
+});
 
 /** The dark "Let's talk" band that closes every page. */
 export function SiteFooter() {
