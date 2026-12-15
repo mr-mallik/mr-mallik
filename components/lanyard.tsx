@@ -26,8 +26,9 @@ type Motion = {
 };
 
 /**
- * The hero ID card on its lanyard. It drops in on load, and you can grab it,
- * swing it about or throw it: a spring always brings it back to the hook.
+ * The hero ID card on its lanyard. It eases in on load (see .lanyard-in in
+ * globals.css), and you can grab it, swing it about or throw it: a spring
+ * always brings it back to the hook.
  */
 export function Lanyard({ children }: { children: ReactNode }) {
   const strapRef = useRef<HTMLDivElement>(null);
@@ -93,21 +94,10 @@ export function Lanyard({ children }: { children: ReactNode }) {
   useEffect(() => {
     const m = motion.current;
     m.calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let timer: number | undefined;
-    if (!m.calm) {
-      // Start above the hook and let the spring drop it into place.
-      m.y = -420;
-      m.x = -30;
-      paint();
-      timer = window.setTimeout(run, 200);
-    }
     return () => {
-      window.clearTimeout(timer);
       cancelAnimationFrame(m.frame);
       m.frame = 0;
     };
-    // paint and run only touch refs, so this runs once on mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -156,7 +146,7 @@ export function Lanyard({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative z-20 w-[300px] max-w-full" style={{ paddingTop: STRAP }}>
+    <div className="lanyard-in relative z-20 w-[300px] max-w-full" style={{ paddingTop: STRAP }}>
       <div
         ref={strapRef}
         aria-hidden="true"
