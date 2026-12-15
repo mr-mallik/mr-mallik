@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ROUTES, SITE } from "@/app/constants";
 import { buildWebPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
 import { Icon } from "@/components/icons";
-import { Container, Cover, DotList, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
+import { NaturalCover } from "@/components/natural-cover";
+import { Container, DotList, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
 import { RECOGNITION, type Recognition } from "@/lib/content";
 
 const DESCRIPTION =
@@ -70,7 +71,7 @@ export default function HallOfFamePage() {
             {items.map((item) => (
               <li key={item.title} className="flex flex-col gap-3 rounded-[20px] bg-surface p-6 md:p-8 reveal">
                 {item.image ? (
-                  <Cover
+                  <NaturalCover
                     src={item.image}
                     alt={item.imageAlt ?? item.title}
                     sizes="(min-width: 1024px) 420px, 100vw"

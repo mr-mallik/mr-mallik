@@ -13,6 +13,7 @@ import {
 } from "@/app/seo";
 import { ArticleAside } from "@/components/article-aside";
 import { RichText } from "@/components/rich-text";
+import { NaturalCover } from "@/components/natural-cover";
 import { Container, Cover, DotList, Eyebrow, IconLabel, JsonLd, Kicker, SECTION_GAP } from "@/components/ui";
 import { formatDate, getArticle, listArticles, withHeadingIds, type ArticleSummary } from "@/lib/cms";
 
@@ -120,10 +121,10 @@ export default async function ArticlePage({ params }: Props) {
 
         {post.featuredImage && (
           <Container className="pt-10 md:pt-12">
-            <Cover
+            <NaturalCover
               src={post.featuredImage}
               alt={post.featuredImageAlt || post.title}
-              ratio="2 / 1"
+              tallest={4 / 3}
               sizes="(min-width: 1200px) 1136px, 100vw"
               priority
               rounded="rounded-3xl"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Icon, type IconName } from "@/components/icons";
+import { smartCrop } from "@/lib/images";
 
 /**
  * One spacing scale for the whole site, so every gap matches at every size.
@@ -94,8 +95,10 @@ export function FilterChip({ href, active, children }: { href: string; active: b
 }
 
 /**
- * CMS image in a rounded frame with a fixed aspect ratio. With no image it
- * shows a quiet labelled placeholder instead of a broken frame.
+ * CMS image in a rounded frame with a fixed aspect ratio. Cloudinary images
+ * are cropped around their subject so faces and slides stay in frame. With no
+ * image it shows a quiet labelled placeholder instead of a broken frame.
+ * For a photo shown at its own shape, use NaturalCover.
  */
 export function Cover({
   src,
@@ -107,6 +110,7 @@ export function Cover({
   rounded = "rounded-2xl",
   tone = "light",
   fit = "cover",
+  crop = true,
 }: {
   src: string | null | undefined;
   alt: string;
@@ -117,6 +121,8 @@ export function Cover({
   rounded?: string;
   tone?: "light" | "dark";
   fit?: "cover" | "contain";
+  /** Crop Cloudinary images around their subject. Off when the image already fits the frame. */
+  crop?: boolean;
 }) {
   return (
     <div
@@ -125,7 +131,7 @@ export function Cover({
     >
       {src ? (
         <Image
-          src={src}
+          src={crop && fit === "cover" ? smartCrop(src, ratio) : src}
           alt={alt}
           fill
           sizes={sizes}

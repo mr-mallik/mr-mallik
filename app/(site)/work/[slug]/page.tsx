@@ -10,6 +10,7 @@ import {
   sanitizeJsonLd,
 } from "@/app/seo";
 import { RichText } from "@/components/rich-text";
+import { NaturalCover } from "@/components/natural-cover";
 import { Container, Cover, DotList, Eyebrow, IconLabel, JsonLd, SECTION_GAP } from "@/components/ui";
 import { formatDate, getArticle, getArticleAssets, withHeadingIds } from "@/lib/cms";
 import { PROJECT_NOTES } from "@/lib/content";
@@ -113,10 +114,10 @@ export default async function CaseStudyPage({ params }: Props) {
       </Container>
 
       <Container>
-        <Cover
+        <NaturalCover
           src={project.featuredImage}
           alt={project.featuredImageAlt || `${project.title} screenshot`}
-          ratio="21 / 9"
+          tallest={4 / 3}
           sizes="(min-width: 1200px) 1136px, 100vw"
           priority
           rounded="rounded-3xl"
