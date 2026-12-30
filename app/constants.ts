@@ -55,6 +55,7 @@ export const ROUTES = {
   writing: "/writing",
   about: "/about",
   hallOfFame: "/hall-of-fame",
+  ask: "/ask",
   contact: "/#contact",
   links: "/links",
   contactCard: "/links/contact.vcf",
@@ -66,6 +67,7 @@ export const NAV_ITEMS = [
   { label: "Research", href: ROUTES.research },
   { label: "Writing", href: ROUTES.writing },
   { label: "About", href: ROUTES.about },
+  { label: "Ask me", href: ROUTES.ask },
 ] as const;
 
 export const EXTERNAL_LINKS = {

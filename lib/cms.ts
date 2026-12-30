@@ -12,7 +12,7 @@ import { cmsApi } from "@/services/cms";
 
 export const REVALIDATE_SECONDS = 600;
 
-export type ArticleType = "blog" | "project";
+export type ArticleType = "blog" | "project" | "news" | "documentation";
 
 export type Tag = { name: string; slug: string };
 

@@ -5,7 +5,10 @@ import { buildWebPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/se
 import { Icon } from "@/components/icons";
 import { NaturalCover } from "@/components/natural-cover";
 import { Container, DotList, IconLabel, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
-import { RECOGNITION, type Recognition } from "@/lib/content";
+import { getRecognition } from "@/lib/collections";
+import type { Recognition } from "@/lib/content";
+
+export const revalidate = 600;
 
 const DESCRIPTION =
   "Awards, talks, events, appointed roles, committees, research funding and academic results from Gulger Mallik’s work in AI research and software.";
@@ -17,7 +20,7 @@ export const metadata = createPageMetadata({
   keywords: ["Gulger Mallik awards", "Gulger Mallik recognition", "HudHackHer", "Peer Commendation Award"],
 });
 
-/** Entries grouped by year, newest year first (RECOGNITION is already sorted). */
+/** Entries grouped by year, newest year first (entries arrive already sorted). */
 function byYear(items: Recognition[]) {
   const groups = new Map<string, Recognition[]>();
   for (const item of items) {
@@ -27,10 +30,11 @@ function byYear(items: Recognition[]) {
   return [...groups.entries()];
 }
 
-export default function HallOfFamePage() {
-  const awards = RECOGNITION.filter((r) => r.category === "Award").length;
-  const roles = RECOGNITION.filter((r) => r.category === "Appointed role" || r.category === "Committee").length;
-  const talks = RECOGNITION.filter((r) => r.category === "Talk" || r.category === "Event").length;
+export default async function HallOfFamePage() {
+  const recognition = await getRecognition();
+  const awards = recognition.filter((r) => r.category === "Award").length;
+  const roles = recognition.filter((r) => r.category === "Appointed role" || r.category === "Committee").length;
+  const talks = recognition.filter((r) => r.category === "Talk" || r.category === "Event").length;
 
   return (
     <>
@@ -62,7 +66,7 @@ export default function HallOfFamePage() {
         </dl>
       </Container>
 
-      {byYear(RECOGNITION).map(([year, items], index) => (
+      {byYear(recognition).map(([year, items], index) => (
         <Container key={year} className={`grid gap-6 md:grid-cols-[160px_minmax(0,1fr)] md:gap-10 ${index === 0 ? "pt-12 md:pt-16" : SECTION_GAP}`}>
           <h2 className="m-0 text-[clamp(30px,3.6vw,44px)] leading-none font-semibold tracking-[-0.02em] md:sticky md:top-8 md:self-start">
             {year}

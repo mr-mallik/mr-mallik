@@ -1,9 +1,11 @@
 /**
- * Hand-written site copy that does not live in CMS One: the "Now" strip,
- * the Hall of Fame, research themes, the About timeline, and per-project notes
- * that add outcomes to CMS One projects.
+ * Hand-written site copy that does not live in CMS One: what each kind of
+ * visitor sees first on Home, current work for llms.txt, research themes, the
+ * About timeline, and per-project notes that add outcomes to CMS One projects.
  *
- * Posts and projects themselves come from CMS One (see lib/cms.ts).
+ * Posts and projects come from CMS One (see lib/cms.ts). The Hall of Fame,
+ * event photos and Ask me answers do too, with copies here and in
+ * lib/questions.ts for when CMS One has none (see lib/collections.ts).
  */
 
 import type { IconName } from "@/components/icons";
@@ -18,23 +20,165 @@ export const NOW: NowItem[] = [
   { when: "Oct 2026", lead: "Appointed", strong: "Postgraduate Researcher Rep", tail: "." },
 ];
 
-export const ROLES = [
+// ─── Home: "Now ask what I can do for you" ────────────────────────────────────
+
+export type VisitorId = "hiring" | "research" | "business" | "speaking";
+
+/** One suggestion for a visitor. Use `project` for a CMS One project, or give the details for a talk. */
+export type VisitorPick = {
+  /** CMS One project slug. Its image and link come from CMS One. */
+  project?: string;
+  /** Leave out for a project to use its title from CMS One. */
+  title?: string;
+  href?: string;
+  image?: string;
+  imageAlt?: string;
+  /** One plain sentence on what it is. */
+  blurb: string;
+  /** Finishes "Why it's first:", "Why it's second:" and so on. */
+  why: string;
+};
+
+export type Visitor = {
+  id: VisitorId;
+  label: string;
+  /** In order: the first is shown large. */
+  picks: VisitorPick[];
+  /** Name of a testimonial in data/testimonials.json. */
+  quote: string;
+  /** Show the quote as the large picture, for when the first pick has no good image. */
+  quoteLeads?: boolean;
+};
+
+const PAIR_BLURB = "A platform that helps housing associations decide which homes to retrofit first, and shows them why.";
+const ORBIS_BLURB = "Accounts, compliance, timesheets, quotations and employee management in one system.";
+const AUDIT_BLURB = "AI software that turns messy spreadsheets into audit-ready data for an accountancy firm.";
+
+/** Each id also works as a link, such as mrmallik.com/#speaking. */
+export const VISITORS: Visitor[] = [
   {
-    title: "Research",
-    body: "I’m doing a PhD on explainable hybrid AI for complex decisions, alongside UKRI-funded work on AI for housing, energy and carbon capture. I have three papers so far.",
-    link: { label: "Publications", href: "/research#publications" },
+    id: "hiring",
+    label: "I’m hiring an engineer",
+    quote: "Amrit Roy",
+    picks: [
+      { project: "pair", title: "PAIR", blurb: PAIR_BLURB, why: "It is my most recent work. I built the platform’s backend and the machine learning behind it." },
+      {
+        project: "atmas", title: "ATMAS",
+        blurb: "A test management and asset scheduling system for a university research laboratory. It replaced a set of spreadsheets.",
+        why: "It is in daily use by a research group, so it shows software that people rely on.",
+      },
+      { project: "orbis", title: "ORBIS", blurb: ORBIS_BLURB, why: "I run my own company on it, so I live with every decision I made in it." },
+    ],
   },
   {
-    title: "Build",
-    body: "I co-founded Cosmokode, and I’ve spent seven years shipping full-stack and AI products for teams in the UK and India.",
-    link: { label: "Cosmokode", href: "https://cosmokode.com" },
+    id: "research",
+    label: "I need a research partner",
+    quote: "George Baryannis",
+    picks: [
+      { project: "pair", title: "PAIR", blurb: PAIR_BLURB, why: "It was funded by an EPSRC Impact Acceleration Account and built together with a housing association." },
+      {
+        project: "ml-for-carbon-capture-and-storage", title: "Explainable soil carbon",
+        blurb: "Machine learning and knowledge graphs that estimate soil carbon and explain the estimate.",
+        why: "It was funded by UKRI, and the paper is under review.",
+      },
+      { project: "llm-for-financial-audit", title: "Audit preparation, from days to hours", blurb: AUDIT_BLURB, why: "It took a university project into a working accountancy firm." },
+    ],
   },
   {
-    title: "Lead",
-    body: "I’m the Postgraduate Researcher Rep, I sit on the Student Advisory Council and the SCE Health and Safety Committee, and I help run events that connect research with industry.",
-    link: { label: "Hall of Fame", href: "/hall-of-fame" },
+    id: "business",
+    label: "I have a business problem",
+    quote: "Kristian",
+    quoteLeads: true,
+    picks: [
+      { project: "llm-for-financial-audit", title: "Audit preparation, from days to hours", blurb: AUDIT_BLURB, why: "It has the clearest business result: days of work became hours." },
+      { project: "orbis", title: "ORBIS", blurb: ORBIS_BLURB, why: "It runs my own company, from quotations to timesheets." },
+      {
+        project: "sabe-ltd", title: "Shop & Bakery Equipment",
+        blurb: "Updates and custom add-ons that keep a long-running online shop working.",
+        why: "It shows I can improve what you already have instead of starting again.",
+      },
+    ],
   },
-] as const;
+  {
+    id: "speaking",
+    label: "I’m booking a speaker",
+    quote: "Paul Grech",
+    picks: [
+      {
+        title: "From Data to Decisions",
+        href: "/writing/from-data-to-decisions-first-edition",
+        image: "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1797358167/mrmallik-site/blog/from-data-to-decisions-2026/gulger_mallik.jpg",
+        imageAlt: "Gulger Mallik presenting PAIR to an audience at From Data to Decisions",
+        blurb: "I demonstrated PAIR live, built the event website and helped run the day.",
+        why: "It is my most recent talk, at an event that welcomed 67 people from 15 organisations.",
+      },
+      {
+        title: "AI Innovation Showcase, ICMIAM 2026",
+        href: "/writing/success-isnt-a-destination-its-every-day-you-choose-not-to-give-up",
+        blurb: "I gave a live demonstration of PAIR in September 2026.",
+        why: "It shows I can demonstrate a working product live at a conference.",
+      },
+      {
+        title: "AI-Ready Yorkshire",
+        href: "/hall-of-fame",
+        blurb: "I presented my research to a programme that helps Yorkshire businesses put AI to work.",
+        why: "It shows I can present research to people who run businesses.",
+      },
+    ],
+  },
+];
+
+// ─── Home: event photos ───────────────────────────────────────────────────────
+
+export type HomePhoto = { src: string; alt: string; title: string; caption: string };
+
+const EVENT = "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1797358163/mrmallik-site/blog/from-data-to-decisions-2026";
+
+/**
+ * Shown until the "home-photos" page is published in CMS One (see
+ * lib/collections.ts). The first photo runs the full width of the page.
+ */
+export const HOME_PHOTOS: HomePhoto[] = [
+  {
+    src: `${EVENT}/group_photo.jpg`,
+    alt: "Speakers, attendees and organisers of From Data to Decisions",
+    title: "Good decisions need people in the room.",
+    caption:
+      "In December 2026, 67 people from 15 organisations came to From Data to Decisions. I built the website, helped organise the day and demonstrated PAIR live.",
+  },
+  {
+    src: `${EVENT}/gulger_mallik.jpg`,
+    alt: "Gulger Mallik presenting PAIR",
+    title: "From Data to Decisions, December 2026",
+    caption: "I showed PAIR live to housing providers, charities and councils.",
+  },
+  {
+    src: `${EVENT}/panel_adoption_ai.jpg`,
+    alt: "The Adopting AI You Can Trust panel",
+    title: "The trustworthy AI panel, December 2026",
+    caption: "I helped run the day that brought this panel together.",
+  },
+  {
+    src: "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1793478885/cmsone/69c27846dac54dbd5bafd57e/af4d9851-400b-4fda-ab42-e8b694df0090.png",
+    alt: "Gulger Mallik speaking at AI-Ready Yorkshire",
+    title: "AI-Ready Yorkshire, September 2026",
+    caption: "I presented my research to a programme for Yorkshire businesses.",
+  },
+  {
+    src: "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1793478939/cmsone/69c27846dac54dbd5bafd57e/982b9529-257a-48bd-80b0-7bac4480b616.jpg",
+    alt: "Gulger Mallik beside the AI Innovation Showcase slide",
+    title: "ICMIAM 2026, September 2026",
+    caption: "I gave a live demonstration at the AI Innovation Showcase.",
+  },
+  {
+    src: `${EVENT}/team_picture.jpg`,
+    alt: "The organising team of From Data to Decisions",
+    title: "The organising team, December 2026",
+    caption: "These are the people I organised the conference with.",
+  },
+];
+
+// ─── Hall of Fame ─────────────────────────────────────────────────────────────
 
 export type Recognition = {
   /** Year and month, used to sort newest first. */
@@ -53,7 +197,10 @@ export type Recognition = {
   imageAlt?: string;
 };
 
-/** The Hall of Fame. The home page shows the newest few. */
+/**
+ * The Hall of Fame, used until entries are published in CMS One. Read it through
+ * getRecognition() in lib/collections.ts. The home page shows the newest few.
+ */
 export const RECOGNITION: Recognition[] = ([
   {
     date: "2026-12",

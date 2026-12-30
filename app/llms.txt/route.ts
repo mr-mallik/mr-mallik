@@ -1,13 +1,19 @@
 import { NAME_VARIANTS, PROFILE, ROUTES, SITE } from "@/app/constants";
 import { clampDescription } from "@/app/seo";
 import { listArticles } from "@/lib/cms";
-import { NOW, PHD, RECOGNITION } from "@/lib/content";
+import { getQuestions, getRecognition } from "@/lib/collections";
+import { NOW, PHD } from "@/lib/content";
 import { getProjects } from "@/lib/work";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const [projects, posts] = await Promise.all([getProjects().catch(() => []), listArticles("blog").catch(() => [])]);
+  const [projects, posts, recognition, questions] = await Promise.all([
+    getProjects().catch(() => []),
+    listArticles("blog").catch(() => []),
+    getRecognition(),
+    getQuestions(),
+  ]);
   const url = (path: string) => `${PROFILE.websiteUrl}${path}`;
   const content = [
     `# ${SITE.ownerName}`,
@@ -23,13 +29,16 @@ export async function GET() {
     ...NOW.map((n) => `- ${n.when}: ${n.lead} ${n.strong}${n.tail}`.replace(/ ,/g, ",")),
     "",
     "## Recognition (newest first)",
-    ...RECOGNITION.map((r) => `- ${r.when}, ${r.category}: ${r.title}. ${r.detail}`),
+    ...recognition.map((r) => `- ${r.when}, ${r.category}: ${r.title}. ${r.detail}`),
     "",
     "## Projects",
     ...projects.map((p) => `- [${p.title}](${url(`${ROUTES.work}/${p.slug}`)}): ${clampDescription(p.excerpt, 220)}`),
     "",
     "## Writing",
     ...posts.map((p) => `- [${p.title}](${url(`${ROUTES.writing}/${p.slug}`)})${p.publishedAt ? ` (${p.publishedAt.slice(0, 10)})` : ""}`),
+    "",
+    "## Questions and answers",
+    ...questions.map((q) => `- ${q.question} ${q.text}`),
     "",
     "## Key pages",
     `${PROFILE.websiteUrl}`,
@@ -38,6 +47,7 @@ export async function GET() {
     `${PROFILE.websiteUrl}${ROUTES.research}`,
     `${PROFILE.websiteUrl}${ROUTES.writing}`,
     `${PROFILE.websiteUrl}${ROUTES.hallOfFame}`,
+    `${PROFILE.websiteUrl}${ROUTES.ask}`,
     `${PROFILE.websiteUrl}${ROUTES.cv}`,
     "",
     "## Topics",

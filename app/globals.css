@@ -160,6 +160,25 @@
   }
 }
 
+/* Swapped-in panels on Home fade in. */
+@keyframes panel-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in:not([hidden]) { animation: panel-in 0.35s ease both; }
+}
+
+/* The photo row runs edge to edge, but its first photo lines up with the page. */
+.photo-reel {
+  --edge: max(20px, calc((100vw - 1136px) / 2));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.photo-reel::-webkit-scrollbar { display: none; }
+
 /* The hero lanyard eases in from just above the hook instead of dropping. */
 @keyframes lanyard-in {
   from { opacity: 0; transform: translateY(-24px); }
