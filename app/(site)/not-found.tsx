@@ -9,8 +9,8 @@ export default function NotFound() {
       <title>Page not found | Gulger Mallik</title>
       <PageIntro
         eyebrow="404"
-        title="This page took a different decision."
-        lede="It may have moved in the redesign. Try one of these instead."
+        title="I can’t find that page."
+        lede="It may have moved when I rebuilt the site. One of these might be what you were after."
       />
       <Container className="flex flex-wrap gap-3">
         {[

@@ -51,13 +51,13 @@ export function SiteHeader() {
 
   return (
     <header className="relative z-40 mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-5 py-4 sm:px-8 md:py-6">
-      <Link href={ROUTES.home} className="text-[22px] font-semibold tracking-[-0.01em] md:text-2xl">
+      <Link href={ROUTES.home} className="text-[22px] font-semibold tracking-[-0.01em] whitespace-nowrap lg:text-2xl">
         {SITE.ownerName}
         <span className="text-accent">.</span>
       </Link>
 
       {/* Tablet and desktop */}
-      <nav aria-label="Main" className="hidden items-center gap-x-7 text-[15px] md:flex">
+      <nav aria-label="Main" className="hidden items-center gap-x-2.5 text-[15px] whitespace-nowrap md:flex lg:gap-x-7">
         {NAV_ITEMS.map((item) => {
           const active = isActive(pathname, item.href);
           return (

@@ -15,6 +15,7 @@ import { Container, Cover, DotList, Eyebrow, IconLabel, JsonLd, SECTION_GAP } fr
 import { formatDate, getArticle, getArticleAssets, withHeadingIds } from "@/lib/cms";
 import { PROJECT_NOTES } from "@/lib/content";
 import { findTestimonial, getProjects } from "@/lib/work";
+import publications from "@/data/publications.json";
 
 export const revalidate = 600;
 
@@ -64,6 +65,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const note = PROJECT_NOTES[slug];
   const { doc } = withHeadingIds(project.doc);
   const quote = findTestimonial(note?.testimonial);
+  const paper = publications.find((pub) => pub.project === slug);
   const index = all.findIndex((p) => p.slug === slug);
   const next = all.length > 1 ? all[(index + 1) % all.length] : undefined;
 
@@ -134,6 +136,16 @@ export default async function CaseStudyPage({ params }: Props) {
               </div>
             ))}
           </div>
+          {paper && (
+            <div className="flex flex-col gap-1 border-b border-line py-3.5 sm:py-4">
+              <span className="text-xs font-semibold tracking-[0.12em] text-muted uppercase">The research behind it</span>
+              <span className="text-[15px] sm:text-base">{paper.title}</span>
+              <span className="text-sm text-muted">{paper.status}</span>
+              <Link href={`${ROUTES.research}#paper-${slug}`} className="mt-1 font-semibold text-accent-text hover:underline">
+                <IconLabel>Read the abstract</IconLabel>
+              </Link>
+            </div>
+          )}
           {project.addonLinks.length > 0 && (
             <div className="flex flex-col gap-2 pt-6">
               {project.addonLinks.map((link) => (

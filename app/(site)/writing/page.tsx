@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ROUTES } from "@/app/constants";
 import { buildCollectionPageJsonLd, createPageMetadata, sanitizeJsonLd } from "@/app/seo";
 import { Container, Cover, DotList, FilterChip, JsonLd, Kicker, PageIntro, SECTION_GAP } from "@/components/ui";
-import { formatDate, listArticles, topTags } from "@/lib/cms";
+import { formatDate, listFeaturedFirst, topTags } from "@/lib/cms";
 
 export const revalidate = 600;
 
-const DESCRIPTION = "Notes on PhD life, applied AI and shipping software, from the research desk and the build room.";
+const DESCRIPTION = "Posts by Gulger Mallik about PhD life, applied AI and building software.";
 
 export const metadata = createPageMetadata({
   title: "Writing",
@@ -18,7 +18,7 @@ export const metadata = createPageMetadata({
 
 export default async function WritingPage({ searchParams }: { searchParams: Promise<{ tag?: string }> }) {
   const { tag } = await searchParams;
-  const posts = await listArticles("blog");
+  const posts = await listFeaturedFirst("blog");
   const chips = topTags(posts, 6);
   const active = tag && chips.includes(tag) ? tag : undefined;
   const shown = active ? posts.filter((p) => p.tags.some((t) => t.name === active)) : posts;
@@ -43,8 +43,8 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
       />
       <PageIntro
         eyebrow="Writing"
-        title="Notes from the research desk and the build room."
-        lede="On PhD life, applied AI and shipping software. Written for people who have to make it work on Monday."
+        title="What I’m learning, written down as I go."
+        lede="Mostly posts about applied AI and building software, including the stories behind some of my projects. A few are about getting here from Goa and starting a PhD."
       />
 
       <Container className="flex flex-wrap gap-2.5 pb-8 md:pb-10">
@@ -76,7 +76,7 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
               className="min-w-0 flex-[1_1_460px]"
             />
             <div className="flex flex-[1_1_400px] flex-col gap-3.5">
-              <Kicker><DotList items={["Latest", ...lead.tags.slice(0, 2).map((t) => t.name)]} /></Kicker>
+              <Kicker><DotList items={[lead.featured ? "Featured" : "Latest", ...lead.tags.slice(0, 2).map((t) => t.name)]} /></Kicker>
               <h2 className="m-0 text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-semibold tracking-[-0.02em] group-hover:text-accent-text">
                 {lead.title}
               </h2>

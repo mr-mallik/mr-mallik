@@ -6,7 +6,8 @@
 		"image": null,
 		"doi": null,
 		"status": "Under Review",
-		"domains": ["XAI", "Knowledge Graphs", "Agroforestry"]
+		"domains": ["XAI", "Knowledge Graphs", "Agroforestry"],
+		"project": "ml-for-carbon-capture-and-storage"
 	},
 	{
 		"title": "Bridging Organisational Data Silos through Multi-Agent Generative Systems and Integrated Relational Governance",
@@ -15,7 +16,8 @@
 		"image": null,
 		"doi": null,
 		"status": "Under Review",
-		"domains": ["Multi-Agent AI", "MCDM", "Generative AI"]
+		"domains": ["Multi-Agent AI", "MCDM", "Generative AI"],
+		"project": null
 	},
 	{
 		"title": "ATMAS: Design, Implementation, and Evaluation of an Automated Test Management and Asset Scheduling System for a University Research Engineering Laboratory",
@@ -24,6 +26,7 @@
 		"image": null,
 		"doi": null,
 		"status": "Manuscript in preparation",
-		"domains": ["Software Engineering", "Research Systems", "Automation"]
+		"domains": ["Software Engineering", "Research Systems", "Automation"],
+		"project": "atmas"
 	}
 ]

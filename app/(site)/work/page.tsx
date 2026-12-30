@@ -9,7 +9,7 @@ import { getProjects } from "@/lib/work";
 export const revalidate = 600;
 
 const DESCRIPTION =
-  "Research prototypes, client systems and the tools that run my own business, each told by what changed because of it.";
+  "Projects by Gulger Mallik, from university research and client systems to the software that runs his own company.";
 
 export const metadata = createPageMetadata({
   title: "Work",
@@ -23,8 +23,10 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   const projects = await getProjects();
   const active = WORK_FILTERS.find((f) => f.id === filter)?.id as WorkGroup | undefined;
   const shown = active ? projects.filter((p) => p.note.groups.includes(active)) : projects;
-  const featured = !active ? shown.find((p) => p.note.featured) : undefined;
-  const grid = shown.filter((p) => p !== featured);
+  // The first project is the featured one, or else the newest.
+  const [top, ...others] = shown;
+  const lead = active ? undefined : top;
+  const grid = active ? shown : others;
 
   return (
     <>
@@ -46,7 +48,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <PageIntro
         eyebrow="Work"
         title="Things I’ve built, and what changed because of them."
-        lede="Research prototypes, client systems and the tools that run my own business. Each one starts with a decision someone needed to make faster or with more confidence."
+        lede="Some of these began as university research and some came from clients. Others I built because I needed them myself. Open any of them to see what the problem was and how I went about it."
       />
 
       <Container className="flex flex-wrap gap-2.5 pb-8 md:pb-10">
@@ -60,32 +62,32 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
         ))}
       </Container>
 
-      {featured && (
+      {lead && (
         <Container>
           <Link
-            href={`${ROUTES.work}/${featured.slug}`}
+            href={`${ROUTES.work}/${lead.slug}`}
             className="group flex flex-wrap items-center gap-6 rounded-[28px] bg-surface p-5 md:gap-10 md:p-6 reveal transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_40px_-20px_rgba(12,22,51,0.35)]"
           >
             <Cover
-              src={featured.featuredImage}
-              alt={featured.featuredImageAlt || `${featured.title} screenshot`}
+              src={lead.featuredImage}
+              alt={lead.featuredImageAlt || `${lead.title} screenshot`}
               sizes="(min-width: 1024px) 620px, 100vw"
               priority
               rounded="rounded-[18px]"
               className="min-w-0 flex-[1_1_480px]"
             />
             <div className="flex flex-[1_1_360px] flex-col gap-4 p-2">
-              <Kicker><DotList items={["Featured case study", ...featured.note.eyebrow]} /></Kicker>
-              <h2 className="m-0 text-[clamp(32px,4vw,42px)] leading-[1.05] font-semibold tracking-[-0.02em]">{featured.title}</h2>
-              <p className="m-0 text-[17px] leading-relaxed text-body">{featured.excerpt}</p>
-              {featured.note.outcome && <p className="m-0 text-2xl text-accent md:text-[28px]">{featured.note.outcome}</p>}
+              <Kicker><DotList items={[lead.featured ? "Featured" : "Latest", ...lead.note.eyebrow]} /></Kicker>
+              <h2 className="m-0 text-[clamp(32px,4vw,42px)] leading-[1.05] font-semibold tracking-[-0.02em]">{lead.title}</h2>
+              <p className="m-0 text-[17px] leading-relaxed text-body">{lead.excerpt}</p>
+              {lead.note.outcome && <p className="m-0 text-2xl text-accent md:text-[28px]">{lead.note.outcome}</p>}
               <span className="font-semibold text-accent-text group-hover:underline"><IconLabel>Read the case study</IconLabel></span>
             </div>
           </Link>
         </Container>
       )}
 
-      <Container className={`grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-14 ${featured ? SECTION_GAP : ""}`}>
+      <Container className={`grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-14 ${lead ? SECTION_GAP : ""}`}>
         {grid.map((project, index) => (
           <Link key={project.slug} href={`${ROUTES.work}/${project.slug}`} className="group flex flex-col gap-3.5 reveal">
             <Cover
@@ -93,7 +95,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               alt={project.featuredImageAlt || `${project.title} screenshot`}
               ratio="4 / 3"
               sizes="(min-width: 1024px) 360px, (min-width: 700px) 50vw, 100vw"
-              priority={!featured && index < 2}
+              priority={!lead && index < 2}
               rounded="rounded-[18px]"
             />
             <div className="flex items-center justify-between gap-3">

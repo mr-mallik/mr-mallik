@@ -8,7 +8,7 @@ import { BEYOND, FACTS, PATH } from "@/lib/content";
 import { TESTIMONIALS } from "@/lib/work";
 
 const DESCRIPTION =
-  "From Goa to Huddersfield: Gulger Mallik’s story, education and roles, and what he does beyond the work.";
+  "How Gulger Mallik went from writing software in Goa to a PhD in explainable AI at Huddersfield, with his education, roles and recommendations.";
 
 export const metadata = createPageMetadata({
   title: "About",
@@ -31,16 +31,17 @@ export default function AboutPage() {
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-[22px]">
           <p className="m-0 text-[13px] font-semibold tracking-[0.16em] text-accent-text uppercase">About</p>
           <h1 className="m-0 text-[clamp(40px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.025em]">
-            Researcher, founder and engineer, one decision at a time.
+            I came to Huddersfield for a Master’s and stayed for the research.
           </h1>
           <p className="m-0 text-[17px] leading-[1.65] md:text-[19px] text-body">
-            I grew up in Goa, studied computer applications at St. Xavier’s, and spent three years shipping software before
-            moving to the UK for an MSc in Computing. I stayed for the research.
+            I’m from Goa. I studied computer applications at St. Xavier’s, then spent three years as a software engineer,
+            building web and mobile apps for businesses. In September 2022 I packed a couple of suitcases and moved to the UK
+            for an MSc in Computing.
           </p>
           <p className="m-0 text-[17px] leading-[1.65] md:text-[19px] text-body">
-            Today I split my time between a PhD in explainable AI, applied research with housing and energy partners, and
-            Cosmokode, the studio I co-founded. The common thread: helping people make better decisions with data they can
-            trust.
+            On a placement during that MSc I helped build ATMAS, a system the research group still uses every day, and I found I
+            liked working somewhere between research and industry. I’m still there. I’m doing a PhD in explainable AI, I work
+            with housing providers on real decisions, and I run Cosmokode, the studio I co-founded.
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
             <a
@@ -88,8 +89,8 @@ export default function AboutPage() {
       {/* Path */}
       <Container className={`flex flex-wrap gap-6 md:gap-14 ${SECTION_GAP}`}>
         <div className="flex-[1_1_280px]">
-          <SectionTitle className="mb-3">Path</SectionTitle>
-          <p className="m-0 text-base leading-relaxed text-muted">Education and roles, newest first.</p>
+          <SectionTitle className="mb-3">How I got here</SectionTitle>
+          <p className="m-0 text-base leading-relaxed text-muted">My degrees and jobs, newest first.</p>
         </div>
         <ol className="m-0 flex-[999_1_560px] list-none border-t border-line p-0">
           {PATH.map((group) => (
@@ -114,7 +115,8 @@ export default function AboutPage() {
       {/* Beyond the work */}
       <Container className={`flex flex-wrap gap-6 md:gap-14 ${SECTION_GAP}`}>
         <div className="flex-[1_1_280px]">
-          <SectionTitle>Beyond the work</SectionTitle>
+          <SectionTitle className="mb-3">Away from the desk</SectionTitle>
+          <p className="m-0 text-base leading-relaxed text-muted">What I do around the research and the building.</p>
         </div>
         <div className="grid flex-[999_1_560px] grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
           {BEYOND.map((item) => (
@@ -131,7 +133,7 @@ export default function AboutPage() {
 
       {/* Recommendations */}
       <Container className={SECTION_GAP}>
-        <SectionTitle id="recommendations" className={`scroll-mt-8 ${HEADING_GAP}`}>Recommendations</SectionTitle>
+        <SectionTitle id="recommendations" className={`scroll-mt-8 ${HEADING_GAP}`}>What it’s like to work with me</SectionTitle>
         <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
           {TESTIMONIALS.map((t) => (
             <figure key={t.name} className="m-0 mb-6 flex break-inside-avoid flex-col gap-4 rounded-[20px] bg-surface p-6 md:p-8">
