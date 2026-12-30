@@ -66,6 +66,7 @@ export const NAV_ITEMS = [
   { label: "Work", href: ROUTES.work },
   { label: "Research", href: ROUTES.research },
   { label: "Writing", href: ROUTES.writing },
+  { label: "Hall of Fame", href: ROUTES.hallOfFame },
   { label: "About", href: ROUTES.about },
   { label: "Ask me", href: ROUTES.ask },
 ] as const;

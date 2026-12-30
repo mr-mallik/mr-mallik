@@ -211,6 +211,34 @@ export const listArticles = cache(async (type: ArticleType): Promise<ArticleSumm
   return collected;
 });
 
+/**
+ * The slug of the list in CMS One that holds featured work and posts. It can
+ * mix projects and posts, and its order is the order they show in.
+ */
+const FEATURED_LIST = "featured";
+
+/** Slugs in the featured list, in order. [] when the list is missing, empty or unreachable. */
+const getFeaturedSlugs = cache(async (): Promise<string[]> => {
+  try {
+    const res = await cmsApi.get<{ data?: { items?: RawArticle[] } }>(`/lists/${FEATURED_LIST}`, cacheOptions);
+    return (res.data?.items ?? []).map((item) => str(item.slug)).filter(Boolean);
+  } catch (err) {
+    if (!(err instanceof ApiError && err.status === 404)) console.error("[cms] Could not read the featured list:", err);
+    return [];
+  }
+});
+
+export type RankedArticle = ArticleSummary & { featured: boolean };
+
+/** Published articles of a type for the site's top spots: featured first, then newest. */
+export async function listFeaturedFirst(type: ArticleType): Promise<RankedArticle[]> {
+  const [articles, featured] = await Promise.all([listArticles(type), getFeaturedSlugs()]);
+  const place = (slug: string) => (featured.includes(slug) ? featured.indexOf(slug) : featured.length);
+  return articles
+    .map((article) => ({ ...article, featured: featured.includes(article.slug) }))
+    .sort((a, b) => place(a.slug) - place(b.slug) || (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+}
+
 /** One article by slug, or null when it does not exist. */
 export const getArticle = cache(async (slug: string): Promise<Article | null> => {
   const clean = slug.trim();

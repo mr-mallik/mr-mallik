@@ -9,7 +9,7 @@ import { Lanyard } from "@/components/lanyard";
 import { PhotoReel } from "@/components/photo-reel";
 import { Container, Cover, DotList, HEADING_GAP, IconLabel, JsonLd, Kicker, SECTION_GAP, SectionTitle } from "@/components/ui";
 import { getHomePhotos, getRecognition } from "@/lib/collections";
-import { VISITORS, type Visitor } from "@/lib/content";
+import { VISITORS, type Recognition, type Visitor, type VisitorPick } from "@/lib/content";
 import { findTestimonial, getProjects, type Project } from "@/lib/work";
 
 export const revalidate = 600;
@@ -17,11 +17,16 @@ export const revalidate = 600;
 /** How many Hall of Fame entries the home page shows. */
 const LATEST_RECOGNITION = 5;
 
+/** Talks and events are already in the photos above the list, and committees are on the full page. */
+const NOT_ON_HOME: Array<Recognition["category"]> = ["Talk", "Event", "Committee"];
+
 export default async function HomePage() {
   const [projects, recognition, photos] = await Promise.all([getProjects(), getRecognition(), getHomePhotos()]);
   const [leadPhoto, ...reel] = photos;
-  const lead = findTestimonial("George Baryannis");
-  const supporting = ["Paul Grech", "Kristian"].map(findTestimonial).filter(Boolean);
+  const latest = recognition.filter((item) => !NOT_ON_HOME.includes(item.category)).slice(0, LATEST_RECOGNITION);
+  // People who aren’t already quoted in the visitor choices above (see VISITORS).
+  const lead = findTestimonial("Ashley Cusack");
+  const supporting = ["Gary Allen", "Veda Salkar"].map(findTestimonial).filter(Boolean);
 
   return (
     <>
@@ -39,11 +44,12 @@ export default async function HomePage() {
             className="text-xs font-semibold tracking-[0.14em] text-muted uppercase md:text-[13px] md:tracking-[0.16em]"
           />
           <h1 className="m-0 text-[clamp(40px,5.4vw,76px)] leading-[1.04] font-semibold tracking-[-0.025em]">
-            I build AI people can trust with <em className="highlight text-accent not-italic">real decisions</em>.
+            I research AI that explains itself.{" "}
+            <span className="block"><em className="highlight text-accent not-italic">Then I build it</em>.</span>
           </h1>
           <p className="m-0 max-w-[600px] text-[17px] leading-relaxed text-body md:text-[19px]">
-            I’m a PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode. Most of my
-            projects start with someone who has messy data and a decision they’ll have to defend.
+            I’m a PhD researcher at the University of Huddersfield, and the engineer who turns that research into software
+            people use. Most of my projects start with someone who has messy data and a decision they’ll have to defend.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -140,13 +146,13 @@ export default async function HomePage() {
       <Container className={`flex flex-wrap gap-8 md:gap-14 ${SECTION_GAP}`}>
         <div className="flex flex-[1_1_300px] flex-col items-start gap-3">
           <SectionTitle>Hall of Fame</SectionTitle>
-          <p className="m-0 text-base leading-relaxed text-muted">A few of those days are in here too. These are my latest awards, talks and roles.</p>
+          <p className="m-0 text-base leading-relaxed text-muted">The talks are in the photos above. These are my latest awards, roles and funded research.</p>
           <Link href={ROUTES.hallOfFame} className="mt-2 text-[15px] font-semibold text-accent-text hover:underline">
             <IconLabel>See the full Hall of Fame</IconLabel>
           </Link>
         </div>
         <ol className="m-0 flex flex-[999_1_560px] list-none flex-col border-t border-line p-0">
-          {recognition.slice(0, LATEST_RECOGNITION).map((item) => (
+          {latest.map((item) => (
             <li key={item.title} className="flex items-start gap-4 border-b border-line py-5">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent">
                 <Icon name={item.icon} size={20} />
@@ -165,8 +171,8 @@ export default async function HomePage() {
       <Container className={SECTION_GAP}>
         <SectionTitle>Ask the people I’ve worked with.</SectionTitle>
         <p className="mt-4 mb-8 max-w-[640px] text-[17px] leading-relaxed text-body md:mb-10 md:text-[19px]">
-          So far you’ve only heard from me. Here are my PhD supervisor, the housing association I worked with on PAIR, and the
-          accountants who used the audit software.
+          So far you’ve mostly heard from me. Here are a research fellow and a senior lecturer at the university, and my
+          co-founder at Cosmokode.
         </p>
         {lead && (
           <figure className="m-0 flex flex-col gap-5 rounded-3xl bg-accent p-6 text-white md:p-12">
@@ -199,8 +205,8 @@ export default async function HomePage() {
       <Container className={SECTION_GAP}>
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-accent-tint p-6 md:p-12">
           <div className="flex flex-col gap-3">
-            <h2 className="m-0 text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">Or ask me directly.</h2>
-            <p className="m-0 text-[17px] leading-relaxed text-body">If there’s something you still want to know, I may have answered it already.</p>
+            <h2 className="m-0 text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">Still have a question?</h2>
+            <p className="m-0 text-[17px] leading-relaxed text-body">I may have answered it already.</p>
           </div>
           <Link
             href={ROUTES.ask}
@@ -218,9 +224,26 @@ const PLACES = ["first", "second", "third", "fourth", "fifth"];
 
 type Shown = { title: string; href: string; image?: string | null; imageAlt?: string; blurb: string; why: string };
 
+/** Puts the top project in CMS One (featured, or else the newest) ahead of the hand-picked ones. */
+function orderPicks(visitor: Visitor, projects: Project[]): VisitorPick[] {
+  const [top] = projects;
+  if (!visitor.leadsWithTopProject || !top) return visitor.picks;
+  const own = visitor.picks.find((pick) => pick.project === top.slug);
+  // A project that isn't one of this visitor's picks may still have a title and blurb written elsewhere.
+  const written = own ?? VISITORS.flatMap((v) => v.picks).find((pick) => pick.project === top.slug);
+  const reason = top.featured ? "It’s the work I’m featuring at the moment." : "It’s my most recent work.";
+  const lead: VisitorPick = {
+    project: top.slug,
+    title: written?.title,
+    blurb: written?.blurb ?? top.excerpt,
+    why: [reason, own?.why].filter(Boolean).join(" "),
+  };
+  return [lead, ...visitor.picks.filter((pick) => pick !== own)].slice(0, visitor.picks.length);
+}
+
 /** One visitor's picks. A project that isn't published in CMS One is left out. */
 function VisitorPanel({ visitor, projects }: { visitor: Visitor; projects: Project[] }) {
-  const picks = visitor.picks.flatMap((pick): Shown[] => {
+  const picks = orderPicks(visitor, projects).flatMap((pick): Shown[] => {
     const { blurb, why } = pick;
     if (!pick.project) return pick.title && pick.href ? [{ ...pick, title: pick.title, href: pick.href }] : [];
     const project = projects.find((p) => p.slug === pick.project);

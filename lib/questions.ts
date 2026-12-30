@@ -51,7 +51,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-what-difference-has-your-work-made-to-a-business",
     question: "What difference has your work made to a business?",
     answer:
-      "The clearest one is an accountancy firm that spent days cleaning up spreadsheets before an audit. I built software that turns them into audit-ready data, and the same job now takes hours.",
+      "The clearest one is an accountancy firm that had to clean up messy spreadsheets before every audit. I built software that does the cleaning, and every step can be traced, so the auditors can check where a figure came from.",
     link: { label: "Read the audit project", href: "/work/llm-for-financial-audit" },
     visitors: ["business"],
     quote: "Kristian",
@@ -64,8 +64,8 @@ export const QUESTIONS: WrittenQuestion[] = [
     link: { label: "See my talks", href: "/hall-of-fame" },
     visitors: ["speaking"],
     image:
-      "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1797358167/mrmallik-site/blog/from-data-to-decisions-2026/gulger_mallik.jpg",
-    imageAlt: "Gulger Mallik presenting to an audience at From Data to Decisions",
+      "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1793478939/cmsone/69c27846dac54dbd5bafd57e/982b9529-257a-48bd-80b0-7bac4480b616.jpg",
+    imageAlt: "Gulger Mallik beside the AI Innovation Showcase slide at ICMIAM 2026",
   },
   {
     slug: "ask-what-is-your-phd-about",

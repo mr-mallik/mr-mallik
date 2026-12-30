@@ -44,6 +44,8 @@ export type Visitor = {
   label: string;
   /** In order: the first is shown large. */
   picks: VisitorPick[];
+  /** Always lead with the top project in CMS One (featured, or else the newest), then these picks. */
+  leadsWithTopProject?: boolean;
   /** Name of a testimonial in data/testimonials.json. */
   quote: string;
   /** Show the quote as the large picture, for when the first pick has no good image. */
@@ -59,9 +61,10 @@ export const VISITORS: Visitor[] = [
   {
     id: "hiring",
     label: "I’m hiring an engineer",
+    leadsWithTopProject: true,
     quote: "Amrit Roy",
     picks: [
-      { project: "pair", title: "PAIR", blurb: PAIR_BLURB, why: "It’s my most recent work, and I built both the backend and the machine learning." },
+      { project: "pair", title: "PAIR", blurb: PAIR_BLURB, why: "I built both the backend and the machine learning." },
       {
         project: "atmas", title: "ATMAS",
         blurb: "A university research lab was booking its equipment and planning its tests in spreadsheets. ATMAS replaced them.",
@@ -81,7 +84,7 @@ export const VISITORS: Visitor[] = [
         blurb: "It estimates how much carbon is in the soil using machine learning, then uses a knowledge graph to explain the estimate.",
         why: "It was a UKRI-funded project with an industry partner, and the paper is now under review.",
       },
-      { project: "llm-for-financial-audit", title: "Audit preparation, from days to hours", blurb: AUDIT_BLURB, why: "It was a university project that ended up in use at an accountancy firm." },
+      { project: "llm-for-financial-audit", title: "AI for audit preparation", blurb: AUDIT_BLURB, why: "It was a university project that ended up in use at an accountancy firm." },
     ],
   },
   {
@@ -90,7 +93,7 @@ export const VISITORS: Visitor[] = [
     quote: "Kristian",
     quoteLeads: true,
     picks: [
-      { project: "llm-for-financial-audit", title: "Audit preparation, from days to hours", blurb: AUDIT_BLURB, why: "The result is easy to measure. Work that took days now takes hours." },
+      { project: "llm-for-financial-audit", title: "Audit preparation, from days to hours", blurb: AUDIT_BLURB, why: "The result is easy to measure, and you can read what the firm thought of it in their own words." },
       { project: "orbis", title: "ORBIS", blurb: ORBIS_BLURB, why: "I built it for my own company, so I know what it’s like to be the customer as well as the developer." },
       {
         project: "sabe-ltd", title: "Shop & Bakery Equipment",
@@ -110,7 +113,7 @@ export const VISITORS: Visitor[] = [
         image: "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1797358167/mrmallik-site/blog/from-data-to-decisions-2026/gulger_mallik.jpg",
         imageAlt: "Gulger Mallik presenting PAIR to an audience at From Data to Decisions",
         blurb: "A conference about AI people can trust. I showed PAIR live, and I also built the website and helped run the day.",
-        why: "It’s my most recent talk, and the audience was a real mix: 67 people from 15 organisations.",
+        why: "It’s my most recent talk, and the room was full of people who make real decisions with data.",
       },
       {
         title: "AI Innovation Showcase, ICMIAM 2026",
@@ -220,7 +223,7 @@ export const RECOGNITION: Recognition[] = ([
     category: "Talk",
     title: "Live demo at the AI Innovation Showcase, ICMIAM 2026",
     detail:
-      "I demonstrated PAIR, the platform we developed with Together Housing Group, as its Research Assistant and Platform Developer.",
+      "I demonstrated PAIR, the retrofit platform I built, with Together Housing Group as our partner.",
     href: "/writing/success-isnt-a-destination-its-every-day-you-choose-not-to-give-up",
     linkLabel: "Read the story",
     image:
@@ -343,7 +346,7 @@ export type ProjectNote = {
   eyebrow: string[];
   /** Short status shown next to the eyebrow, such as "In daily use". */
   status?: string;
-  /** One-line outcome for the featured card. */
+  /** One-line outcome, shown when the project is in the top spot on Work. */
   outcome?: string;
   /** Case-study page headline (falls back to the CMS title). */
   headline?: string;
@@ -353,12 +356,12 @@ export type ProjectNote = {
   facts?: Array<{ label: string; value: string }>;
   /** Name of a testimonial in data/testimonials.json to quote on the case study. */
   testimonial?: string;
-  featured?: boolean;
 };
 
 /**
  * Keyed by CMS One slug. Projects published in CMS One without a note still
- * appear, labelled with their CMS tags. Order here sets the order on the site.
+ * appear, labelled with their CMS tags. The order here doesn’t matter: projects
+ * featured in CMS One come first on the site, then the newest.
  */
 export const PROJECT_NOTES: Record<string, ProjectNote> = {
   "llm-for-financial-audit": {
@@ -373,10 +376,8 @@ export const PROJECT_NOTES: Record<string, ProjectNote> = {
       { label: "Role", value: "Research Technician, University of Huddersfield" },
       { label: "When", value: "Apr to Aug 2024" },
       { label: "Stack", value: "Python, Django, LLM APIs and NLP" },
-      { label: "Outcome", value: "Days of work cut to hours" },
     ],
     testimonial: "Kristian",
-    featured: true,
   },
   pair: {
     eyebrow: ["Research", "EPSRC IAA", "Explainable AI"],
@@ -386,7 +387,7 @@ export const PROJECT_NOTES: Record<string, ProjectNote> = {
     facts: [
       { label: "Partners", value: "University of Huddersfield and Together Housing Group" },
       { label: "Funding", value: "EPSRC Impact Acceleration Account (UKRI)" },
-      { label: "Role", value: "Research Assistant and Platform Developer" },
+      { label: "Role", value: "Research Technician and Developer" },
       { label: "Stack", value: "Django, XGBoost, Prophet and LLMs" },
     ],
   },
@@ -471,21 +472,11 @@ export const RESEARCH_THEMES = [
   { title: "Sustainability", body: "With UKRI funding, I used machine learning to estimate soil carbon in a way that holds up when someone has to report and verify it." },
 ];
 
-export const EVENTS = [
-  {
-    label: ["Showcase", "10 Dec 2026"],
-    title: "From Data to Decisions",
-    body: "This conference at the University of Huddersfield put researchers in the same room as the people who might use their work, 67 of them from 15 organisations. I helped organise and run it, built the website and gave a live demo of PAIR.",
-    href: "https://fromdatatodecisions.co.uk",
-    linkLabel: "fromdatatodecisions.co.uk",
-  },
-];
-
 // ─── About ────────────────────────────────────────────────────────────────────
 
 export const FACTS = [
   { value: "7", label: "years building software", detail: "First in Goa at Teaminertia and Trellissoft, then at the University of Huddersfield and Cosmokode." },
-  { value: "3", label: "research papers", detail: "Two are under review and one is in preparation." },
+  { value: "3", label: "systems in use", detail: "ATMAS in a university lab, ORBIS at Cosmokode, and CMS One behind this website." },
   { value: "5", label: "languages spoken", detail: "English, Hindi, Bengali, Konkani and Marathi." },
   { value: "2", label: "degrees with Distinction", detail: "A BCA from St. Xavier’s and an MSc in Computing from Huddersfield." },
 ] as const;
