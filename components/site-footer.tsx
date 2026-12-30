@@ -33,6 +33,9 @@ export function SiteFooter() {
         <h2 className="max-w-[900px] text-[clamp(40px,6vw,88px)] leading-none font-semibold tracking-[-0.03em]">
           Have a decision worth getting right?
         </h2>
+        <p className="m-0 max-w-[600px] text-[17px] leading-relaxed text-balance text-on-dark md:text-[19px]">
+          Tell me what you’re trying to decide, and I’ll tell you whether I can help.
+        </p>
         <div className="flex flex-wrap gap-3.5">
           <a
             href={MAILTO_HREF}

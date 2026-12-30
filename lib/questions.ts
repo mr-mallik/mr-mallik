@@ -22,7 +22,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-what-do-you-actually-do",
     question: "What do you actually do?",
     answer:
-      "I do three things. I research explainable AI for a PhD at the University of Huddersfield, I build software at Cosmokode, the company I co-founded, and I represent postgraduate researchers at the university.",
+      "Mostly research. I’m doing a PhD in explainable AI at the University of Huddersfield. I also build software through Cosmokode, the company I co-founded, and I represent postgraduate researchers at the university.",
     link: { label: "More about me", href: "/about" },
     visitors: [],
   },
@@ -30,7 +30,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-can-i-trust-the-ai-you-build",
     question: "Can I trust the AI you build?",
     answer:
-      "You should be able to question it. In PAIR, my housing retrofit platform, every recommended home comes with the reasons behind it, so an asset manager can agree with it or challenge it.",
+      "I’d rather you could check it than take it on trust. PAIR is a good example. When it recommends a home for retrofit it gives the reasons too, so an asset manager can agree or push back.",
     link: { label: "Read about PAIR", href: "/work/pair" },
     visitors: ["research", "business"],
     image: "https://res.cloudinary.com/dl1jpvy4k/image/upload/v1797340798/mrmallik-site/projects/pair-home.png",
@@ -40,7 +40,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-what-have-you-built-that-people-use",
     question: "What have you built that people use?",
     answer:
-      "ATMAS is in daily use by a university research group. ORBIS runs my own company. CMS One publishes the projects and articles on this website.",
+      "A research group at the university uses ATMAS every day to plan tests and book equipment. I run my own company on ORBIS. And you’re using one now: the projects and articles on this website come from CMS One, which I also built.",
     link: { label: "See all my work", href: "/work" },
     visitors: ["hiring"],
     image:
@@ -51,7 +51,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-what-difference-has-your-work-made-to-a-business",
     question: "What difference has your work made to a business?",
     answer:
-      "I built software that turns messy spreadsheets into audit-ready data for an accountancy firm. Days of preparation became hours.",
+      "The clearest one is an accountancy firm that spent days cleaning up spreadsheets before an audit. I built software that turns them into audit-ready data, and the same job now takes hours.",
     link: { label: "Read the audit project", href: "/work/llm-for-financial-audit" },
     visitors: ["business"],
     quote: "Kristian",
@@ -60,7 +60,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-will-you-speak-at-my-event",
     question: "Will you speak at my event?",
     answer:
-      "Yes, I’d like to hear about it. In 2026 I spoke at From Data to Decisions, AI-Ready Yorkshire and the AI Innovation Showcase at ICMIAM. At two of them I gave a live demonstration.",
+      "Yes, please tell me about it. In 2026 I spoke at From Data to Decisions, the AI Innovation Showcase at ICMIAM, and AI-Ready Yorkshire. At the first two I gave a live demo.",
     link: { label: "See my talks", href: "/hall-of-fame" },
     visitors: ["speaking"],
     image:
@@ -71,14 +71,14 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-what-is-your-phd-about",
     question: "What is your PhD about?",
     answer:
-      "It is about helping people make complex decisions with AI that can explain itself. I test the methods on supply chain decisions. My supervisors are Prof George Baryannis and Dr Emmanuel Papadakis.",
+      "Helping people make complicated decisions with AI that can explain itself. I’m testing the methods on supply chains, where there are always several things to weigh up at once. My supervisors are Prof George Baryannis and Dr Emmanuel Papadakis.",
     link: { label: "See my research", href: "/research" },
     visitors: ["research"],
   },
   {
     slug: "ask-what-have-you-published",
     question: "What have you published?",
-    answer: "Nothing is published yet. I have written three papers: two are under review and one is in preparation.",
+    answer: "Nothing yet. Two papers are under review and I’m still writing a third.",
     link: { label: "See the papers", href: "/research#publications" },
     visitors: ["research"],
   },
@@ -86,7 +86,7 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-who-can-vouch-for-you",
     question: "Who can vouch for you?",
     answer:
-      "Eight people I’ve worked with have written recommendations, from professors to clients. This one is from my PhD supervisor.",
+      "Eight people I’ve worked with have written recommendations, including professors, colleagues and clients. This one is from my PhD supervisor.",
     link: { label: "Read all eight", href: "/about#recommendations" },
     visitors: ["hiring"],
     quote: "George Baryannis",
@@ -95,14 +95,14 @@ export const QUESTIONS: WrittenQuestion[] = [
     slug: "ask-what-did-you-do-before-huddersfield",
     question: "What did you do before Huddersfield?",
     answer:
-      "I worked as a software engineer in Goa, first at Teaminertia Technologies and then at Trellissoft. I came to Huddersfield for my MSc in 2022.",
-    link: { label: "See my path", href: "/about" },
+      "I was a software engineer in Goa for about three years, first at Teaminertia Technologies and then at Trellissoft. I moved to Huddersfield for my MSc in September 2022.",
+    link: { label: "See how I got here", href: "/about" },
     visitors: ["hiring"],
   },
   {
     slug: "ask-what-do-you-do-when-youre-not-working",
     question: "What do you do when you’re not working?",
-    answer: "I train, I travel, and I speak five languages: English, Hindi, Bengali, Konkani and Marathi.",
+    answer: "Usually training or travelling. I also speak five languages: English, Hindi, Bengali, Konkani and Marathi.",
     link: { label: "More about me", href: "/about" },
     visitors: [],
   },

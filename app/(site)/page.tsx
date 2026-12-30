@@ -42,8 +42,8 @@ export default async function HomePage() {
             I build AI people can trust with <em className="highlight text-accent not-italic">real decisions</em>.
           </h1>
           <p className="m-0 max-w-[600px] text-[17px] leading-relaxed text-body md:text-[19px]">
-            I’m a PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode. I turn
-            messy data into decisions organisations can defend, in housing, energy and supply chains.
+            I’m a PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode. Most of my
+            projects start with someone who has messy data and a decision they’ll have to defend.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
@@ -92,7 +92,7 @@ export default async function HomePage() {
         <section id="for-you" aria-labelledby="for-you-title" className="scroll-mt-6">
           <SectionTitle id="for-you-title">Now ask what I can do for you.</SectionTitle>
           <p className="mt-4 mb-8 max-w-[640px] text-[17px] leading-relaxed text-body md:text-[19px]">
-            Tell me what brings you here. I’ll put my most relevant work first and give you the reason for every choice.
+            That depends on why you’re here. Pick the one that sounds like you, and I’ll show you three things I’d want you to see and why I chose them.
           </p>
           <ForYou
             panels={VISITORS.map((visitor) => ({
@@ -122,7 +122,7 @@ export default async function HomePage() {
       )}
       {reel.length > 0 && (
         <section aria-labelledby="reel-title" className={SECTION_GAP}>
-          <PhotoReel heading={<SectionTitle id="reel-title">Where I’ve been lately.</SectionTitle>}>
+          <PhotoReel heading={<SectionTitle id="reel-title">From that day, and a few before it.</SectionTitle>}>
             {reel.map((photo) => (
               <figure key={photo.src} className="m-0 w-[min(84vw,620px)] shrink-0 snap-start">
                 <Cover src={photo.src} alt={photo.alt} ratio="3 / 2" sizes="(min-width: 740px) 620px, 84vw" rounded="rounded-[18px]" />
@@ -140,7 +140,7 @@ export default async function HomePage() {
       <Container className={`flex flex-wrap gap-8 md:gap-14 ${SECTION_GAP}`}>
         <div className="flex flex-[1_1_300px] flex-col items-start gap-3">
           <SectionTitle>Hall of Fame</SectionTitle>
-          <p className="m-0 text-base leading-relaxed text-muted">My latest awards, roles and committees.</p>
+          <p className="m-0 text-base leading-relaxed text-muted">A few of those days are in here too. These are my latest awards, talks and roles.</p>
           <Link href={ROUTES.hallOfFame} className="mt-2 text-[15px] font-semibold text-accent-text hover:underline">
             <IconLabel>See the full Hall of Fame</IconLabel>
           </Link>
@@ -163,7 +163,11 @@ export default async function HomePage() {
 
       {/* Recommendations */}
       <Container className={SECTION_GAP}>
-        <SectionTitle className={HEADING_GAP}>Ask the people I’ve worked with.</SectionTitle>
+        <SectionTitle>Ask the people I’ve worked with.</SectionTitle>
+        <p className="mt-4 mb-8 max-w-[640px] text-[17px] leading-relaxed text-body md:mb-10 md:text-[19px]">
+          So far you’ve only heard from me. Here are my PhD supervisor, the housing association I worked with on PAIR, and the
+          accountants who used the audit software.
+        </p>
         {lead && (
           <figure className="m-0 flex flex-col gap-5 rounded-3xl bg-accent p-6 text-white md:p-12">
             <blockquote className="m-0 text-[clamp(23px,3vw,37px)] leading-[1.28] font-medium tracking-[-0.01em]">“{lead.quote}”</blockquote>
@@ -196,13 +200,13 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-accent-tint p-6 md:p-12">
           <div className="flex flex-col gap-3">
             <h2 className="m-0 text-[clamp(30px,3.6vw,44px)] leading-[1.1] font-semibold tracking-[-0.02em]">Or ask me directly.</h2>
-            <p className="m-0 text-[17px] leading-relaxed text-body">I’ve answered the questions people usually ask in person.</p>
+            <p className="m-0 text-[17px] leading-relaxed text-body">If there’s something you still want to know, I may have answered it already.</p>
           </div>
           <Link
             href={ROUTES.ask}
             className="rounded-full bg-navy px-6 py-4 text-[15px] font-medium text-white transition-[opacity,scale] duration-150 hover:opacity-90 active:scale-[0.97]"
           >
-            Ask me a question
+            See the questions
           </Link>
         </div>
       </Container>

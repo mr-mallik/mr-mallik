@@ -11,7 +11,7 @@ import type { Recognition } from "@/lib/content";
 export const revalidate = 600;
 
 const DESCRIPTION =
-  "Awards, talks, events, appointed roles, committees, research funding and academic results from Gulger Mallik’s work in AI research and software.";
+  "Gulger Mallik’s awards, talks, events, committee roles, research funding and degrees, newest first.";
 
 export const metadata = createPageMetadata({
   title: "Hall of Fame",
@@ -46,7 +46,7 @@ export default async function HallOfFamePage() {
       <PageIntro
         eyebrow="Hall of Fame"
         title="The moments I’m proudest of."
-        lede="Awards, talks, events, appointed roles, committees, funding and academic results, newest first. Each one came from work with people I’m grateful to."
+        lede="They go back to my first degree in Goa, with the newest at the top. I’m grateful to the people behind each of them, because many of these took a team."
       />
 
       <Container>

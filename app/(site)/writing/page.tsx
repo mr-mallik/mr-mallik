@@ -7,7 +7,7 @@ import { formatDate, listArticles, topTags } from "@/lib/cms";
 
 export const revalidate = 600;
 
-const DESCRIPTION = "Notes on PhD life, applied AI and shipping software, from the research desk and the build room.";
+const DESCRIPTION = "Posts by Gulger Mallik about PhD life, applied AI and building software.";
 
 export const metadata = createPageMetadata({
   title: "Writing",
@@ -43,8 +43,8 @@ export default async function WritingPage({ searchParams }: { searchParams: Prom
       />
       <PageIntro
         eyebrow="Writing"
-        title="Notes from the research desk and the build room."
-        lede="On PhD life, applied AI and shipping software. Written for people who have to make it work on Monday."
+        title="What I’m learning, written down as I go."
+        lede="Mostly posts about applied AI and building software, including the stories behind some of my projects. A few are about getting here from Goa and starting a PhD."
       />
 
       <Container className="flex flex-wrap gap-2.5 pb-8 md:pb-10">

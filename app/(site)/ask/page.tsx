@@ -13,7 +13,7 @@ import { findTestimonial } from "@/lib/work";
 export const revalidate = 600;
 
 const DESCRIPTION =
-  "Straight answers from Gulger Mallik about explainable AI, software, research, speaking and working together, with a search box to find yours.";
+  "Gulger Mallik answers common questions about his AI research, software, speaking and working together.";
 
 export const metadata = createPageMetadata({
   title: "Ask me",
@@ -66,8 +66,8 @@ export default async function AskPage() {
               Ask me what you’d ask in person.
             </h1>
             <p className="m-0 max-w-[600px] text-[17px] leading-relaxed text-body md:text-[19px]">
-              I’m Gulger. I build AI people can trust with real decisions. Search for a question, or tell me why you’re here
-              and I’ll put the right ones first.
+              These are my own written answers, so there’s no chatbot to get past. Search for something, or tell me why you’re
+              here and I’ll move the right questions to the top.
             </p>
           </>
         }

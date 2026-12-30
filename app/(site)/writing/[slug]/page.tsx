@@ -158,7 +158,7 @@ export default async function ArticlePage({ params }: Props) {
               <div className="flex flex-[1_1_300px] flex-col gap-1.5">
                 <span className="text-lg font-bold">{SITE.ownerName}</span>
                 <p className="m-0 text-[15px] leading-relaxed text-body">
-                  PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode.
+                  I’m a PhD researcher in explainable AI at the University of Huddersfield and co-founder of Cosmokode. I write about both.
                 </p>
               </div>
               <Link href={ROUTES.about} className="rounded-full border border-ink px-5 py-3 text-[15px] font-semibold hover:bg-ink hover:text-white">

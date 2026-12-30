@@ -97,11 +97,11 @@ export function AskList({
         ))}
         {shown.length === 0 && (
           <p className="m-0 py-10 text-lg leading-relaxed text-body">
-            I haven’t answered that one yet. Email me at{" "}
+            I haven’t written an answer to that one yet. Email me at{" "}
             <a href={MAILTO_HREF} className="font-semibold text-accent-text underline underline-offset-4">
               {PROFILE.primaryEmail}
             </a>{" "}
-            and I will.
+            and ask me there.
           </p>
         )}
       </section>

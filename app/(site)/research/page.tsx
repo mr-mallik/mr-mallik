@@ -6,7 +6,7 @@ import { EVENTS, PHD, RESEARCH_THEMES } from "@/lib/content";
 import publications from "@/data/publications.json";
 
 const DESCRIPTION =
-  "PhD research on explainable hybrid AI and multi-criteria decision support, research themes, publications and events.";
+  "Gulger Mallik’s PhD research on explainable hybrid AI and multi-criteria decision support, with publications and events.";
 
 export const metadata = createPageMetadata({
   title: "Research",
@@ -25,8 +25,8 @@ export default function ResearchPage() {
       <JsonLd data={sanitizeJsonLd(buildScholarlyArticlesJsonLd(publications, ROUTES.research))} />
       <PageIntro
         eyebrow="Research"
-        title="Explainable AI for decisions that have to be defended."
-        lede="I research how knowledge representation, neuro-symbolic AI and decision-making can be combined so that AI recommendations come with reasons people can check."
+        title="If AI helps you decide, it should be able to explain itself."
+        lede="Someone has to stand behind every decision, and “the model said so” isn’t much of a defence. I research how knowledge representation, neuro-symbolic AI and decision-making methods can work together to give people reasons they can check."
       />
 
       <Container>
@@ -38,7 +38,7 @@ export default function ResearchPage() {
       </Container>
 
       <Container className={SECTION_GAP}>
-        <SectionTitle className={HEADING_GAP}>Themes</SectionTitle>
+        <SectionTitle className={HEADING_GAP}>What I keep coming back to</SectionTitle>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5">
           {RESEARCH_THEMES.map((theme) => (
             <div key={theme.title} className="flex flex-col gap-2.5 rounded-[20px] bg-surface p-6 md:p-8">

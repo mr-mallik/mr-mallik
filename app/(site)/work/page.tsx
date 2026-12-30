@@ -9,7 +9,7 @@ import { getProjects } from "@/lib/work";
 export const revalidate = 600;
 
 const DESCRIPTION =
-  "Research prototypes, client systems and the tools that run my own business, each told by what changed because of it.";
+  "Projects by Gulger Mallik, from university research and client systems to the software that runs his own company.";
 
 export const metadata = createPageMetadata({
   title: "Work",
@@ -46,7 +46,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       <PageIntro
         eyebrow="Work"
         title="Things I’ve built, and what changed because of them."
-        lede="Research prototypes, client systems and the tools that run my own business. Each one starts with a decision someone needed to make faster or with more confidence."
+        lede="Some of these began as university research and some came from clients. Others I built because I needed them myself. Open any of them to see what the problem was and how I went about it."
       />
 
       <Container className="flex flex-wrap gap-2.5 pb-8 md:pb-10">
